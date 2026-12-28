@@ -589,3 +589,52 @@ body.compact-mode .compact-banner {
   padding: 0.7rem 1rem;
   font-size: 0.84rem;
 }
+
+/* Пошаговые выводы в теоретических карточках */
+.deriv-btn {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--ocean);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.deriv-btn:hover { text-decoration: underline; }
+.deriv-panel { margin-top: 0.75rem; }
+.deriv-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.deriv-step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 0.85rem;
+}
+.deriv-step-head { display: flex; align-items: center; gap: 0.55rem; }
+.deriv-badge {
+  flex: none;
+  border-radius: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  background: #e2e8f0;
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.deriv-step-title { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+.deriv-step-text { margin-top: 0.4rem; color: var(--text-soft); font-size: 0.88rem; }
+.deriv-eq {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+  font: 1.1rem/1.6 'STIX Two Text', Georgia, serif;
+  color: var(--navy);
+  background: white;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+.deriv-badge.result, .deriv-eq.final { color: #065f46; background: #ecfdf5; }
+
+/* Сохраняем минимальную ширину холста 240 px на узких экранах. */
+@media (max-width: 360px) {
+  body[data-page="day03"] .chapter-card { padding-inline: 0.75rem; }
+  body[data-page="day03"] .sim-box { padding-inline: 0.45rem; }
+}

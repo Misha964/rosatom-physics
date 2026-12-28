@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <script>
+    if (window.tailwind) window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { navy: '#1B365D', ocean: '#0077B6' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <title>День 3. Потенциал, разность потенциалов и энергия взаимодействия — Физика без магии</title>
+</head>
+<body data-page="day03" data-compact-supported="true">
+
+  <header class="chapter-hero">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div class="text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">
+        День 3 · Неделя 1: Электростатика · 2,5 часа
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight max-w-2xl">
+        Потенциал, разность потенциалов и энергия взаимодействия
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-sky-100/90 max-w-2xl leading-relaxed">
+        Два маршрута, одна работа. Две свободные частицы, одна скорость в момент наибольшего сближения.
+        Научимся предсказывать движение частицы по графику потенциала.
+      </p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="lesson-grid">
+      <div class="lesson-col">
+
+        <div class="compact-banner">
+          <span><strong>Режим конспекта:</strong> показаны только строгая теория, формулы, задачи и шпаргалка.</span>
+          <button id="exit-compact-btn" type="button" class="text-xs font-bold underline shrink-0">Вернуть полный учебник</button>
+        </div>
+        <section id="sec-work" data-toc="1. Путь и работа" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">1</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Зачем придумали потенциал?</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Сколько энергии отдаст поле на извилистой дороге</p>
+            </div>
+          </div>
+          <div class="story-only">
+            <div class="callout callout-intuition">
+              <div class="stage-label"><span class="stage-dot"></span>1 · Простая идея</div>
+              <p class="prose-text">Ты несёшь санки на гору. Можно идти прямо или долго петлять. На вершине санки в обоих случаях подняты на одну и ту же высоту. Сила тяжести отняла у них поровну энергии. Ты мог устать сильнее на длинном пути из-за трения и работы мышц.</p>
+            </div>
+            <div class="stage-label"><span class="stage-dot"></span>2 · Реальное электричество</div>
+            <p class="prose-text">Вместо тяжести возьмём силу неподвижных зарядов. Сложить их поля <span class="vec">E</span> можно, но придётся следить за углами. Для вопроса «сколько энергии получит частица?» хватит двух чисел на карте. Эти числа называются потенциалами. Проверим, почему промежуточные точки удаётся вычеркнуть.</p>
+          </div>
+          <div class="predict-box" data-predict data-explain="Вклад петли равен нулю. Если есть трение, его работу надо считать отдельно.">
+            <div class="text-xs font-bold uppercase text-slate-500">Угадай до клика</div>
+            <p class="my-2 text-sm font-semibold text-navy">Добавим к пути замкнутую петлю. Как изменится работа электростатических сил?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Вырастет</button>
+              <button type="button" class="predict-opt" data-predict-opt="correct">Останется прежней</button>
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Уменьшится</button>
+          </div>
+            <div class="hidden mt-2 text-sm" data-predict-feedback aria-live="polite"></div>
+          </div>
+          <div class="sim-box">
+            <div class="stage-label"><span class="stage-dot sim"></span>3 · Путь не важен</div>
+            <div class="sim-goal"><strong>Опыт.</strong> Тяни точки 1, 2, 3. Заведи вторую левее первой, затем пересекай участки. Сравни четыре слагаемых с работой по прямой.</div>
+            <p class="text-xs text-slate-600 mb-2">Поле направлено вправо, E = 2 В/м. Заряд +1 мкКл. От A до B по горизонтали 4 м.</p>
+            <div><canvas class="sim-canvas draggable-canvas" id="path" aria-label="Путь заряда в однородном поле">Путь заряда в однородном поле</canvas></div>
+            <div class="flex flex-wrap gap-2 my-2"><button type="button" class="tab-btn rounded-lg px-3 py-2 text-sm font-bold" id="straight">По прямой</button> <button type="button" class="tab-btn rounded-lg px-3 py-2 text-sm font-bold" id="loop">Петля</button></div>
+            <div id="parts" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm"></div>
+            <div class="bg-navy text-white rounded-xl p-3 mt-2 text-sm font-semibold tabular-nums" id="work-sum"></div>
+          </div>
+          <div class="callout callout-theory">
+            <div class="callout-title"><span class="stage-dot theory"></span>4 · Работа электростатического поля</div>
+            <p class="prose-text">Работа <i>A</i> измеряет передачу энергии силой, 1 Дж = 1 Н·м. <button data-term="потенциальное поле">Потенциальное поле</button> даёт одну и ту же работу между двумя точками по любому пути. Поэтому можно завести запас энергии взаимодействия <i>W</i> (Дж). Сколько поле отдало, на столько запас уменьшился.</p>
+            <div class="formula-box"><i>A</i><sub>AB</sub> = <i>W</i><sub>A</sub> − <i>W</i><sub>B</sub> = <i>q</i>(<i>φ</i><sub>A</sub> − <i>φ</i><sub>B</sub>)</div>
+          <p class="prose-text">Здесь <i>q</i> — переносимый заряд со знаком (Кл), <i>φ</i> — запас на кулон (В). В однородном поле <i>A</i><sub>AB</sub> = <i>qEd</i> cos α, где <i>d</i> — длина прямого перемещения AB, α — угол между ним и полем. Для меняющихся во времени магнитных полей вывод о замкнутом пути в общем случае неверен.</p>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-work" data-label-open="Свернуть вывод ▲">Почему исчезает маршрут ▼</button>
+            <div class="deriv-panel answer-body" id="proof-work">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Сила и направление</span>
+                  </div>
+                  <p class="deriv-step-text">Из Дня 2А сила равна заряду, умноженному на поле. В работе участвует только проекция перемещения на направление поля. <a class="math-ref" href="math-toolkit.html#sec-vectors">Проекции</a></p>
+                  <div class="deriv-eq"><span class="vec">F</span> = q<span class="vec">E</span>, &nbsp; A₁ = qEℓ₁ cos α₁</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Повернём ось x по полю</span>
+                  </div>
+                  <p class="deriv-step-text">Заменим длину участка с косинусом его горизонтальной тенью со знаком. Сдвиг влево даёт отрицательное Δx.</p>
+                  <div class="deriv-eq">ℓ₁ cos α₁ = x₁ − x<sub>A</sub></div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Склеим участки</span>
+                  </div>
+                  <p class="deriv-step-text">Рассмотрим два участка в одном и том же поле. Каждая промежуточная координата входит один раз с плюсом и один раз с минусом.</p>
+                  <div class="deriv-eq">A = qE[(<span class="cancel">x₁</span> − x<sub>A</sub>) + (x<sub>B</sub> − <span class="cancel">x₁</span>)]</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">4</span>
+                    <span class="deriv-step-title">Сверим с прямой</span>
+                  </div>
+                  <p class="deriv-step-text">Разность крайних координат есть проекция вектора AB. Петля начинается и заканчивается при одном x.</p>
+                  <div class="deriv-eq">A = qE(x<sub>B</sub> − x<sub>A</sub>) = qEd cos α</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">5</span>
+                    <span class="deriv-step-title">А если поле неоднородно?</span>
+                  </div>
+                  <p class="deriv-step-text">У точечного источника Q сила радиальна. На малом шаге остаётся только приращение радиуса dr. Первообразная для 1/r² равна −1/r. Это верно и при движении обратно, когда dr отрицательно. <a class="math-ref" href="math-toolkit.html#sec-integral">Интеграл</a></p>
+                  <div class="deriv-eq">dA = kQq dr/r², &nbsp; A = kQq(1/r<sub>A</sub> − 1/r<sub>B</sub>)</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">6</span>
+                    <span class="deriv-step-title">Сложим источники</span>
+                  </div>
+                  <p class="deriv-step-text">Для каждого неподвижного источника важны только концы. По суперпозиции то же верно для их суммы. Возьмём общую опорную точку O и назовём энергией в A работу поля до O.</p>
+                  <div class="deriv-eq">W<sub>A</sub> = A<sub>AO</sub> = A<sub>AB</sub> + A<sub>BO</sub></div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Перенесём последнее слагаемое</span>
+                  </div>
+                  <p class="deriv-step-text">Работа до O пропорциональна q. Обозначим коэффициент через φ. При возврате в A обе разности исчезнут.</p>
+                  <div class="deriv-eq final">A<sub>AB</sub> = W<sub>A</sub> − W<sub>B</sub> = q(φ<sub>A</sub> − φ<sub>B</sub>), &nbsp; ∮ dA = 0</div>
+                </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <section id="sec-potential" data-toc="2. Горы и ямы" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">2</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Энергия W и потенциал φ</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Почему электрон разгоняется в горку</p>
+            </div>
+          </div>
+          <div class="story-only">
+            <div class="callout callout-intuition">
+              <div class="stage-label"><span class="stage-dot"></span>1 · Простая идея</div>
+              <p class="prose-text">У подножия горы и на вершине стоят таблички с высотой. Если заменить лёгкие санки тяжёлыми, надписи останутся прежними. А чтобы поднять новые санки, придётся передать им больше энергии.</p>
+            </div>
+            <div class="stage-label"><span class="stage-dot"></span>2 · Реальное электричество</div>
+            <p class="prose-text">В <a href="day02a.html#sec-field" class="math-ref">Дне 2А</a> мы делили силу на пробный заряд, чтобы получить поле. Теперь разделим энергию на тот же заряд. Получим <button data-term="потенциал">потенциал</button> <i>φ</i> — отметку высоты, общую для всех пробных частиц. В отличие от массы, заряд бывает отрицательным. Поэтому у электрона карта <i>W</i> перевёрнута относительно карты <i>φ</i>.</p>
+          </div>
+          <p class="prose-text">Уровень моря выбираем сами. Для конечной группы зарядов удобно положить φ(∞) = 0, ведь на огромном расстоянии взаимодействие исчезает. Тогда плюс создаёт гору, минус — яму. Для бесконечного однородного поля выбери конечную опорную точку.</p>
+          <div class="predict-box" data-predict data-explain="При q = −e рост φ уменьшает W = −eφ. Освободившаяся энергия переходит в движение.">
+            <div class="text-xs font-bold uppercase text-slate-500">Угадай до клика</div>
+            <p class="my-2 text-sm font-semibold text-navy">Электрон отпустили из покоя там, где φ растёт вправо. Куда он тронется?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Влево</button>
+              <button type="button" class="predict-opt" data-predict-opt="correct">Вправо</button>
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Останется на месте</button>
+          </div>
+            <div class="hidden mt-2 text-sm" data-predict-feedback aria-live="polite"></div>
+          </div>
+          <div class="sim-box">
+            <div class="stage-label"><span class="stage-dot sim"></span>3 · Горы и ямы потенциала</div>
+            <div class="sim-goal"><strong>Опыт.</strong> Перетащи шарик на склон, отпусти кнопкой. Сравни оба знака на одном склоне. Между двумя плюсами попробуй стартовать рядом с серединой.</div>
+            <div class="flex flex-wrap items-center gap-2 text-sm mb-3">
+              <label>Источники <select class="tab-btn rounded-lg p-2" id="profile">
+                <option value="one">Один заряд ±Q</option><option value="pair">Два плюса</option><option value="dipole">Диполь +Q и −Q</option>
+              </select></label>
+              <label>Знак Q <select id="sign" class="tab-btn rounded-lg p-2"><option value="1">+</option><option value="-1">−</option></select></label>
+              <label>Проба <select id="probe" class="tab-btn rounded-lg p-2"><option value="1">+q</option><option value="-1">−e</option></select></label>
+            </div>
+            <div><canvas class="sim-canvas draggable-canvas" id="hill" aria-label="Потенциал вдоль прямой и пробный заряд">Потенциал вдоль прямой и пробный заряд</canvas></div>
+            <label class="text-xs font-bold text-navy">Положение x, см <input type="range" min="-4" max="4" value="-1.5" step="0.01" class="nice-range w-full" id="position" /></label>
+            <div class="flex flex-wrap gap-2 my-2"><button type="button" class="tab-btn rounded-lg px-3 py-2 text-sm font-bold" id="release">Отпустить!</button> <button type="button" class="tab-btn rounded-lg px-3 py-2 text-sm font-bold" id="back">К старту</button></div>
+            <div class="bg-navy text-white rounded-xl p-3 mt-2 text-sm font-semibold tabular-nums" id="hill-values"></div>
+            <div><canvas class="sim-canvas" id="energies" aria-label="Кинетическая, потенциальная и полная энергии в электронвольтах">Кинетическая, потенциальная и полная энергии в электронвольтах</canvas></div>
+            <p class="text-xs mt-2 text-slate-600">Шарик отмечает значение φ, его настоящая траектория — прямая x. Источники на 1 см в стороне от неё, k|Q| = 1 В·см. Направляющая без трения. Обе пробы имеют массу электрона и |q| = e. Время замедлено, на краю графика показ останавливается.</p>
+          </div>
+          <div class="story-only">
+          <p class="prose-text"><strong>Почему птица сидит на проводе?</strong> Обе лапки рядом на одном проводе. Потенциал относительно земли может быть огромным, но между лапками падение напряжения мало, поэтому через тело проходит слабый ток. Если коснуться ещё и опоры, картина изменится. При обрыве линии разные точки земли тоже могут иметь разный потенциал. Напряжение между ступнями называют шаговым. К оборванным проводам приближаться опасно.</p>
+          </div>
+          <div class="callout callout-theory">
+            <div class="callout-title"><span class="stage-dot theory"></span>4 · Потенциал и напряжение</div>
+            <p class="prose-text">Источники неподвижны, проба не меняет их расположения. Для заряда <i>q</i> в заданном поле <i>W</i> = <i>qφ</i>. Потенциал — скаляр, единица СИ — вольт, 1 В = 1 Дж/Кл. <button data-term="разность потенциалов">Разность потенциалов</button> показывает, сколько джоулей поле отдаст на каждый положительный кулон при переходе 1 → 2. Сдвиг всех отметок на одну константу ничего в работе не меняет.</p>
+            <div class="formula-box"><i>φ</i> = <span class="frac"><span>W</span><span>q₀</span></span>, &nbsp; U₁₂ = φ₁ − φ₂ = <span class="frac"><span>A₁₂</span><span>q</span></span> = −Δφ</div>
+          <p class="prose-text">Если работает только поле, кинетическая энергия <i>K</i> = <i>m</i><i>v</i><sup>2</sup>/2 меняется на <i>qU</i>₁₂. Поэтому из покоя плюс движется к меньшему φ, электрон — к большему. В обоих случаях <i>K + W</i> постоянно. Уже разогнанная частица может по инерции идти и против силы.</p>
+          <p class="prose-text">Для частиц джоуль неудобно велик. Один <button data-term="электронвольт">электронвольт</button> — прибавка K электрона при росте потенциала на 1 В. Получаем (−e)·(−1 В) = 1 эВ ≈ 1,602·10⁻¹⁹ Дж. Это энергия, вольт же измеряет энергию на заряд.</p>
+          <p class="prose-text">В вакууме k = 1/(4πε₀) ≈ 9·10⁹ Н·м²/Кл². При нуле на бесконечности для точечного Q имеем φ = kQ/r (r &gt; 0). Для нескольких источников складываются числа со знаками, φ = Σ kQᵢ/rᵢ.</p>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-point" data-label-open="Свернуть вывод ▲">От кулоновской силы к потенциалу точки ▼</button>
+            <div class="deriv-panel answer-body" id="proof-point">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Выберем нуль</span>
+                  </div>
+                  <p class="deriv-step-text">Запас энергии равен работе поля при уходе из точки r на бесконечность. Для двух зарядов это энергия пары.</p>
+                  <div class="deriv-eq">W(r) = A<sub>r→∞</sub>, &nbsp; W(∞) = 0</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Посчитаем работу</span>
+                  </div>
+                  <p class="deriv-step-text">Берём радиальный путь из первого вывода. На расстоянии s сила имеет проекцию kQq₀/s². У верхнего предела обратное расстояние стремится к нулю.</p>
+                  <div class="deriv-eq">W = kQq₀ [−1/s]<sub>r</sub><sup>∞</sup> = kQq₀/r</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Сменим пробу</span>
+                  </div>
+                  <p class="deriv-step-text">Удвоение q₀ удваивает работу. Чтобы получить характеристику места, делим на ненулевой заряд с его знаком.</p>
+                  <div class="deriv-eq">φ = <span class="frac"><span>W</span><span>q₀</span></span> = <span class="frac"><span>kQ<span class="cancel">q₀</span></span><span>r<span class="cancel">q₀</span></span></span></div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Проверим знак</span>
+                  </div>
+                  <p class="deriv-step-text">Отрицательное Q даёт отрицательную отметку для любой пробы. В единицах СИ Н·м/Кл даёт вольт.</p>
+                  <div class="deriv-eq final">φ(r) = <span class="frac"><span>kQ</span><span>r</span></span></div>
+                </div>
+            </div>
+            </div>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-ring" data-label-open="Свернуть вывод ▲">Кольцо на оси без проекций ▼</button>
+            <div class="deriv-panel answer-body" id="proof-ring">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Нарежем кольцо</span>
+                  </div>
+                  <p class="deriv-step-text">Возьмём тонкое кольцо радиуса R с суммарным зарядом Q. Каждый малый участок создаёт в точке наблюдения вклад как точечный заряд.</p>
+                  <div class="deriv-eq">dφ = k dq/r</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Найдём гипотенузу</span>
+                  </div>
+                  <p class="deriv-step-text">От центра до участка идём на R в плоскости кольца, до точки наблюдения — на z по перпендикуляру. Расстояние от любого участка одинаково.</p>
+                  <div class="deriv-eq">r² = R² + z²</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Вынесем общее</span>
+                  </div>
+                  <p class="deriv-step-text">Потенциалы складываем без стрелок. От положения кусочка зависит только dq, а k и знаменатель постоянны.</p>
+                  <div class="deriv-eq">φ = Σ dφ = (k/√(R² + z²)) Σ dq</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Вернём целый заряд</span>
+                  </div>
+                  <p class="deriv-step-text">Сумма всех кусочков равна Q. В центре получаем kQ/R, далеко от кольца — примерно kQ/|z|.</p>
+                  <div class="deriv-eq final">φ(z) = <span class="frac"><span>kQ</span><span>√(R² + z²)</span></span></div>
+                </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <section id="sec-slope" data-toc="3. Поле и потенциал" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">3</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Где поле сильнее?</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Горизонтали на карте, крутизна и плато внутри сферы</p>
+            </div>
+          </div>
+          <div class="story-only">
+            <div class="callout callout-intuition">
+              <div class="stage-label"><span class="stage-dot"></span>1 · Простая идея</div>
+              <p class="prose-text">Две дорожки поднимаются на один холм. На первой линии одинаковой высоты на карте тесно прижаты друг к другу, на второй между ними много места. На первой ты быстрее набираешь высоту с каждым шагом. А если идти вдоль линии, высота вообще не изменится.</p>
+            </div>
+            <div class="stage-label"><span class="stage-dot"></span>2 · Реальное электричество</div>
+            <p class="prose-text"><button data-term="эквипотенциальная поверхность">Эквипотенциальная поверхность</button> объединяет точки с одной отметкой φ. У одиночного заряда это сферы. Между соседними уровнями с одинаковым перепадом потенциала самое сильное поле там, где зазор мал. Направление поля показывает, куда потенциал убывает быстрее всего. Высота сама по себе о крутизне ничего не говорит.</p>
+          </div>
+          <div class="predict-box" data-predict data-explain="Везде внутри та же отметка, что на поверхности. Равен нулю наклон.">
+            <div class="text-xs font-bold uppercase text-slate-500">Угадай до клика</div>
+            <p class="my-2 text-sm font-semibold text-navy">Внутри равномерно заряженной полой сферы поле нулевое. Что с потенциалом при Q &gt; 0 и нуле на бесконечности?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Нулевой</button>
+              <button type="button" class="predict-opt" data-predict-opt="correct">Положительный и постоянный</button>
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Растёт к центру</button>
+          </div>
+            <div class="hidden mt-2 text-sm" data-predict-feedback aria-live="polite"></div>
+          </div>
+          <div class="predict-box" data-predict data-explain="Скалярные вклады противоположны, а обе стрелки поля направлены от плюса к минусу.">
+            <div class="text-xs font-bold uppercase text-slate-500">Угадай до клика</div>
+            <p class="my-2 text-sm font-semibold text-navy">А посередине между +Q и −Q потенциал равен нулю. Есть ли поле?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Нет</button>
+              <button type="button" class="predict-opt" data-predict-opt="correct">Да, к минусу</button>
+          </div>
+            <div class="hidden mt-2 text-sm" data-predict-feedback aria-live="polite"></div>
+          </div>
+          <div class="sim-box">
+            <div class="stage-label"><span class="stage-dot sim"></span>3 · Плато и склон · E(r) и φ(r)</div>
+            <div class="sim-goal"><strong>Опыт.</strong> Поставь точку в центр и смени оболочку на шар. Затем проведи её через поверхность. Какой график может иметь скачок?</div>
+            <label class="text-sm font-bold text-navy">Заряд +Q
+              <select id="shape" class="tab-btn rounded-lg p-2 mb-2"><option value="shell">Полая оболочка</option><option value="solid">Сплошной шар</option></select>
+            </label>
+            <div><canvas class="sim-canvas" id="sphere" aria-label="Сверху поле, снизу потенциал в зависимости от расстояния до центра">Сверху поле, снизу потенциал в зависимости от расстояния до центра</canvas></div>
+            <label class="text-sm font-bold text-navy">Радиус r от 0 до 3R <input type="range" class="nice-range w-full" id="radius" min="0" max="3" step="0.01" value="0.5" /></label>
+            <div class="bg-navy text-white rounded-xl p-3 mt-2 text-sm font-semibold tabular-nums" id="sphere-values"></div>
+            <p class="text-xs mt-2 text-slate-600">Единицы по вертикали — E₀ = kQ/R² и φ₀ = kQ/R. У идеальной оболочки на границе показаны оба односторонних предела поля.</p>
+          </div>
+          <div class="callout callout-theory">
+            <div class="callout-title"><span class="stage-dot theory"></span>4 · От перепада к проекции</div>
+            <p class="prose-text">Проекция поля равна скорости убывания потенциала по выбранной координате при фиксированных остальных. В СИ 1 В/м = 1 Н/Кл. Вдоль эквипотенциали Δφ = 0, поэтому работа −qΔφ равна нулю. Значит, у поля нет касательной составляющей и при E ≠ 0 оно перпендикулярно поверхности.</p>
+            <div class="formula-box">E<sub>x</sub> = −<span class="frac"><span>d<i>φ</i></span><span>dx</span></span>, &nbsp; U₁₂ = Ed &nbsp; (однородное поле, шаг вдоль поля)</div>
+          <p class="prose-text">У равномерно заряженной тонкой оболочки радиуса R без других источников внутри E = 0 и φ = kQ/R. У равномерно заряженного по объёму шара внутри E<sub>r</sub> = kQr/R³ и φ = kQ(3 − r²/R²)/(2R). Снаружи обоих тел φ = kQ/r. Везде используем вакуум и φ(∞) = 0.</p>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-gradient" data-label-open="Свернуть вывод ▲">Откуда минус и когда U = Ed ▼</button>
+            <div class="deriv-panel answer-body" id="proof-gradient">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Сделаем малый шаг</span>
+                  </div>
+                  <p class="deriv-step-text">Двинем пробу q только по оси x. Поперечные силы перпендикулярны перемещению и не дают работы.</p>
+                  <div class="deriv-eq">dA = qE<sub>x</sub> dx</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Опишем тот же шаг через энергию</span>
+                  </div>
+                  <p class="deriv-step-text">Приращение dφ считаем как конец минус начало. Работа поля равна убыли энергии qφ, поэтому меняем знак.</p>
+                  <div class="deriv-eq">dA = −dW = −q dφ</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Уберём пробу</span>
+                  </div>
+                  <p class="deriv-step-text">Приравниваем выражения и сокращаем одинаковый ненулевой множитель. Деление на шаг в пределе даёт <a class="math-ref" href="math-toolkit.html#sec-deriv">производную</a>.</p>
+                  <div class="deriv-eq"><span class="cancel">q</span>E<sub>x</sub> dx = −<span class="cancel">q</span> dφ &nbsp; ⇒ &nbsp; E<sub>x</sub> = −dφ/dx</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">4</span>
+                    <span class="deriv-step-title">Сложим шаги</span>
+                  </div>
+                  <p class="deriv-step-text">Направим x вдоль постоянного поля. Каждый метр отнимает одно и то же число вольт. При движении против поля знак меняется.</p>
+                  <div class="deriv-eq">φ₂ − φ₁ = −E(x₂ − x₁)</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Вернём порядок индексов</span>
+                  </div>
+                  <p class="deriv-step-text">При d = x₂ − x₁ &gt; 0 получаем напряжение. Для наклонного перемещения вместо d нужна его проекция.</p>
+                  <div class="deriv-eq final">U₁₂ = φ₁ − φ₂ = Ed</div>
+                </div>
+            </div>
+            </div>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-plateau" data-label-open="Свернуть вывод ▲">Почему плато не на нуле ▼</button>
+            <div class="deriv-panel answer-body" id="proof-plateau">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Начнём снаружи</span>
+                  </div>
+                  <p class="deriv-step-text">Из <a href="day02b.html#sec-shapes" class="math-ref">закона Гаусса</a> и сферической симметрии поле снаружи такое же, как у точки Q. Работа до бесконечности та же.</p>
+                  <div class="deriv-eq">E<sub>r</sub> = kQ/r², &nbsp; φ(r) = kQ/r</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Дойдём до границы</span>
+                  </div>
+                  <p class="deriv-step-text">При проходе бесконечно тонкого слоя конечное поле не успевает совершить конечную работу. Потенциал непрерывен, хотя наклон меняется скачком.</p>
+                  <div class="deriv-eq">φ(R−) = φ(R+) = kQ/R</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Заглянем внутрь</span>
+                  </div>
+                  <p class="deriv-step-text">Внутри гауссовой сферы нет заряда. Поле по симметрии везде на ней радиально и одинаково по модулю. Для 0 &lt; r &lt; R делим поток на площадь, в центре используем симметрию.</p>
+                  <div class="deriv-eq">4πr²E<sub>r</sub> = 0 &nbsp; ⇒ &nbsp; dφ/dr = 0</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Пройдём от стенки к центру</span>
+                  </div>
+                  <p class="deriv-step-text">Нулевое поле не совершает работы ни на одном шаге. Значение константы берём с поверхности.</p>
+                  <div class="deriv-eq final">φ(r) = φ(R) = kQ/R &nbsp; (0 ≤ r ≤ R)</div>
+                </div>
+            </div>
+            </div>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-solid" data-label-open="Свернуть вывод ▲">Для сравнения · что меняет заполненный объём ▼</button>
+            <div class="deriv-panel answer-body" id="proof-solid">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Посчитаем долю</span>
+                  </div>
+                  <p class="deriv-step-text">У сплошного шара плотность постоянна. Доля заряда равна доле объёма.</p>
+                  <div class="deriv-eq">Q<sub>внутр</sub> = Q(r/R)³</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Подставим в закон Гаусса</span>
+                  </div>
+                  <p class="deriv-step-text">После деления на квадрат радиуса одна степень r остаётся.</p>
+                  <div class="deriv-eq">E<sub>r</sub> = kQ(r/R)³/r² = kQr/R³</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Найдём площадь под прямой</span>
+                  </div>
+                  <p class="deriv-step-text">Разность φ(r) − φ(R) равна интегралу поля от r до R. Это площадь трапеции с высотами E(r) и E(R).</p>
+                  <div class="deriv-eq">φ(r) − φ(R) = kQ(R + r)(R − r)/(2R³)</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Прибавим уровень поверхности</span>
+                  </div>
+                  <p class="deriv-step-text">Собираем под общим знаменателем. В центре наклон нулевой, а потенциал в полтора раза выше поверхностного при положительном Q.</p>
+                  <div class="deriv-eq final">φ(r) = kQ(3 − r²/R²)/(2R)</div>
+                </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <section id="sec-energy" data-toc="4. Энергия и импульс" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">4</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Сколько стоит собрать систему?</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Откуда берётся половина и что останавливается при сближении</p>
+            </div>
+          </div>
+          <div class="story-only">
+            <div class="callout callout-intuition">
+              <div class="stage-label"><span class="stage-dot"></span>1 · Простая идея</div>
+              <p class="prose-text">У троих друзей каждый пожал руку каждому. Если попросить каждого назвать число рукопожатий, услышишь три раза «два». Но рук друг другу они пожали всего три раза. В списках одно событие записано у обоих участников.</p>
+            </div>
+            <div class="stage-label"><span class="stage-dot"></span>2 · Реальное электричество</div>
+            <p class="prose-text">Взаимодействие тоже принадлежит паре. Сближая два плюса, ты как будто сжимаешь пружину. Только у такой «пружины» нет контакта, а у разноимённых зарядов энергия при сближении вообще убывает. Если отпустить оба плюса, запас перейдёт в движение обоих. Если один закрепить, опора заберёт импульс, но неподвижная точка крепления не совершит работы.</p>
+          </div>
+          <div class="predict-box" data-predict data-explain="Перестаёт меняться расстояние, а центр масс продолжает двигаться с неизменной скоростью.">
+            <div class="text-xs font-bold uppercase text-slate-500">Угадай до клика</div>
+            <p class="my-2 text-sm font-semibold text-navy">Одинаковые массы. Первый заряд налетает со скоростью v₀, второй свободен и покоится. Каковы скорости при самом тесном сближении?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Обе нулевые</button>
+              <button type="button" class="predict-opt" data-predict-opt="correct">Обе v₀/2</button>
+              <button type="button" class="predict-opt" data-predict-opt="wrong">Первый уже отскочил</button>
+          </div>
+            <div class="hidden mt-2 text-sm" data-predict-feedback aria-live="polite"></div>
+          </div>
+          <div class="sim-box">
+            <div class="stage-label"><span class="stage-dot sim"></span>3 · Сближение зарядов</div>
+            <div class="sim-goal"><strong>Опыт.</strong> Запусти опыт с опорой и без неё при одной скорости. В точке поворота показ остановится. Сравни скорости и запусти разлёт. Увеличь M и повтори.</div>
+            <div class="flex flex-wrap gap-3 items-center text-sm mb-3">
+              <label>Заряд +Q <select id="target" class="tab-btn rounded-lg p-2"><option value="fixed">Закреплён</option><option value="free">Свободен</option></select></label>
+              <label>Масса M <output id="mass-out"></output><input type="range" class="nice-range" id="mass" min="0.5" max="5" step="0.5" value="1" /></label>
+              <label>Скорость v₀ <output id="speed-out"></output><input type="range" class="nice-range" id="speed" min="1" max="3" step="0.1" value="2" /></label>
+            </div>
+            <div><canvas class="sim-canvas" id="approach" aria-label="Положительные заряды, скорости и расстояние">Положительные заряды, скорости и расстояние</canvas></div>
+            <div class="flex flex-wrap gap-2 mt-3"><button type="button" class="tab-btn rounded-lg px-3 py-2 text-sm font-bold" id="launch">Запустить</button> <button type="button" class="tab-btn rounded-lg px-3 py-2 text-sm font-bold" id="reset">Сбросить</button></div>
+            <div class="bg-navy text-white rounded-xl p-3 mt-2 text-sm font-semibold tabular-nums" id="motion"></div>
+            <div><canvas class="sim-canvas" id="balance" aria-label="Кинетические энергии двух тел и энергия их взаимодействия">Кинетические энергии двух тел и энергия их взаимодействия</canvas></div>
+            <p class="text-xs text-slate-600 mt-2">Модель в СИ. m = 1 кг, kqQ = 6 Дж·м, старт с r₀ = 6 м, v₂ = 0. Камера следует за парой. Стрелки показывают скорости в лаборатории. Разлёт показан до возврата к r₀.</p>
+          </div>
+          <div class="callout callout-theory">
+            <div class="callout-title"><span class="stage-dot theory"></span>4 · Сборка из бесконечности</div>
+            <p class="prose-text">Считаем только энергию взаимодействия различных точечных зарядов в вакууме. Нуль соответствует бесконечному удалению друг от друга. При медленной сборке изменение K пренебрежимо. Работа внешних сил равна приросту W в джоулях. В φᵢ входит поле всех зарядов, кроме самого i-го.</p>
+            <div class="formula-box">W = Σ<sub>i&lt;j</sub> kqᵢqⱼ/rᵢⱼ = ½ Σ<sub>i</sub> qᵢφᵢ</div>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-assembly" data-label-open="Свернуть вывод ▲">Соберём три заряда и найдём двойной счёт ▼</button>
+            <div class="deriv-panel answer-body" id="proof-assembly">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Первый заряд</span>
+                  </div>
+                  <p class="deriv-step-text">Пока нет других источников, перемещать первый заряд можно без работы против их поля. Собственную энергию заряда мы не считаем.</p>
+                  <div class="deriv-eq">A₁<sup>внеш</sup> = 0</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Второй заряд</span>
+                  </div>
+                  <p class="deriv-step-text">Первый уже закреплён. В точке назначения второго он даёт потенциал kq₁/r₁₂. Умножим на переносимый заряд.</p>
+                  <div class="deriv-eq">A₂<sup>внеш</sup> = kq₁q₂/r₁₂ = W₁₂</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Третий заряд</span>
+                  </div>
+                  <p class="deriv-step-text">Теперь работают два источника. Складываем их потенциалы и лишь затем умножаем на q₃.</p>
+                  <div class="deriv-eq">A₃<sup>внеш</sup> = q₃(kq₁/r₁₃ + kq₂/r₂₃) = W₁₃ + W₂₃</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">4</span>
+                    <span class="deriv-step-title">Сложим затраты</span>
+                  </div>
+                  <p class="deriv-step-text">Каждая пара возникла ровно однажды, когда появился второй её участник. Знаки зарядов сохраняем.</p>
+                  <div class="deriv-eq">W = W₁₂ + W₁₃ + W₂₃</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">5</span>
+                    <span class="deriv-step-title">Перепишем через готовые потенциалы</span>
+                  </div>
+                  <p class="deriv-step-text">После сборки каждый заряд видит обоих соседей. Пара 12 записана и у первого, и у второго. Так же устроены остальные пары.</p>
+                  <div class="deriv-eq">Σ qᵢφᵢ = (W₁₂ + W₁₃) + (W₁₂ + W₂₃) + (W₁₃ + W₂₃) = 2W</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Разделим на два</span>
+                  </div>
+                  <p class="deriv-step-text">Аргумент работает для любого числа зарядов. У одной пробы во внешнем поле такого повторного счёта нет.</p>
+                  <div class="deriv-eq final">W = ½ Σ qᵢφᵢ</div>
+                </div>
+            </div>
+            </div>
+          <p class="prose-text"><strong>Лобовое сближение.</strong> Два одноимённых заряда, только кулоновское взаимодействие, скорости малы по сравнению со скоростью света, излучением пренебрегаем. Пусть C = kqQ &gt; 0 (Дж·м). Частица массы m стартует со скоростью v₀ с расстояния r₀, мишень массы M изначально покоится. В симуляторе полную энергию показывает Σ. Закон сохранения энергии (ЗСЭ) даёт K₁ + K₂ + C/r = const. Для свободной пары сохраняется и импульс (ЗСИ), измеряемый в кг·м/с.</p>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-fixed" data-label-open="Свернуть вывод ▲">Минимальное расстояние · мишень закреплена ▼</button>
+            <div class="deriv-panel answer-body" id="proof-fixed">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Учтём начальную энергию</span>
+                  </div>
+                  <p class="deriv-step-text">При запуске с конечного расстояния поле уже хранит энергию. Слагаемое C/r₀ исчезает только для старта из бесконечности.</p>
+                  <div class="deriv-eq">K₀ + W₀ = mv₀²/2 + C/r₀</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Найдём момент разворота</span>
+                  </div>
+                  <p class="deriv-step-text">Второй заряд неподвижен. В ближайшей точке первый перестаёт двигаться вперёд и ещё не начал двигаться назад.</p>
+                  <div class="deriv-eq">v₁ = 0, &nbsp; K₁ = K₂ = 0</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Приравняем энергии</span>
+                  </div>
+                  <p class="deriv-step-text">Опора может передать импульс, но её перемещение равно нулю. Делим ЗСЭ на положительную величину C.</p>
+                  <div class="deriv-eq">C/r<sub>min</sub> = mv₀²/2 + C/r₀</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Обратим сумму</span>
+                  </div>
+                  <p class="deriv-step-text">Размерность расстояния получаем делением Дж·м на Дж. При r₀ → ∞ остаётся 2C/(mv₀²).</p>
+                  <div class="deriv-eq final">r<sub>min</sub> = <span class="frac"><span>C</span><span>C/r₀ + mv₀²/2</span></span></div>
+                </div>
+            </div>
+            </div>
+            <button type="button" class="deriv-btn" data-spoiler-btn="proof-free" data-label-open="Свернуть вывод ▲">Минимальное расстояние · обе частицы свободны ▼</button>
+            <div class="deriv-panel answer-body" id="proof-free">
+              <div class="deriv-steps">
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">1</span>
+                    <span class="deriv-step-title">Что именно обращается в нуль?</span>
+                  </div>
+                  <p class="deriv-step-text">На прямой r = x₂ − x₁. У минимума производная расстояния нулевая. Это условие относится к относительной скорости.</p>
+                  <div class="deriv-eq">dr/dt = v₂ − v₁ = 0 &nbsp; ⇒ &nbsp; v₁ = v₂ = V</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">2</span>
+                    <span class="deriv-step-title">Сохраним импульс</span>
+                  </div>
+                  <p class="deriv-step-text">Силы пары взаимно противоположны. Общая скорость в этот миг равна скорости центра масс, то есть полному импульсу, делённому на общую массу.</p>
+                  <div class="deriv-eq">mv₀ = (m + M)V &nbsp; ⇒ &nbsp; V = mv₀/(m + M)</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">3</span>
+                    <span class="deriv-step-title">Вычтем движение центра масс</span>
+                  </div>
+                  <p class="deriv-step-text">В момент сближения сохраняется кинетическая энергия общего движения. В рост W пойдёт только разность кинетических энергий.</p>
+                  <div class="deriv-eq">C/r<sub>min</sub> − C/r₀ = mv₀²/2 − (m + M)V²/2</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">4</span>
+                    <span class="deriv-step-title">Подставим V и сократим</span>
+                  </div>
+                  <p class="deriv-step-text">При возведении скорости в квадрат знаменатель тоже возводится в квадрат. Один множитель уйдёт с массой перед V².</p>
+                  <div class="deriv-eq">K<sub>цм</sub> = <span class="frac"><span><span class="cancel">(m + M)</span>m²v₀²</span><span>2<span class="cancel">(m + M)</span>(m + M)</span></span></div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge">5</span>
+                    <span class="deriv-step-title">Выделим приведённую массу</span>
+                  </div>
+                  <p class="deriv-step-text">Вынесем mv₀²/2. В скобках остаётся 1 − m/(m + M) = M/(m + M). Массу, отвечающую за относительное движение, удобно назвать μ.</p>
+                  <div class="deriv-eq">ΔW = μv₀²/2, &nbsp; μ = mM/(m + M)</div>
+                </div>
+                <div class="deriv-step">
+                  <div class="deriv-step-head">
+                    <span class="deriv-badge result">Итог</span>
+                    <span class="deriv-step-title">Решим относительно расстояния</span>
+                  </div>
+                  <p class="deriv-step-text">При старте из бесконечности получим 2C/(μv₀²). Так как μ &lt; m, при свободной мишени расстояние в точке поворота больше, а при M → ∞ получается ответ с опорой.</p>
+                  <div class="deriv-eq final">r<sub>min</sub> = <span class="frac"><span>C</span><span>C/r₀ + μv₀²/2</span></span></div>
+                </div>
+            </div>
+            </div>
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">Осторожно, грабли!</div>
+            <ul class="list-disc pl-5 text-sm space-y-2">
+              <li>E = 0 говорит о наклоне, φ = 0 — об отметке. Вспомни оболочку и середину диполя.</li>
+              <li>В сумме qᵢφᵢ нужна ½, а при подсчёте уникальных пар каждая уже учтена один раз.</li>
+              <li>В лобовом сближении свободных частиц равны скорости. Обе нулевые только при нулевом полном импульсе. При пролёте сбоку исчезает лишь радиальная составляющая относительной скорости.</li>
+              <li>U₁₂ = φ₁ − φ₂, тогда как Δφ = φ₂ − φ₁. И ещё один знак даёт отрицательный заряд.</li>
+            </ul>
+          </div>
+        </section>
+        <section id="sec-tasks" data-toc="5. Разбор задач" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">5</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Остановись и подумай</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Сначала ответь вслух, затем открой разбор</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <p class="prose-text"><strong>1.</strong> Можно ли узнать скорость электрона по одной отметке 500 В?</p>
+            <button type="button" class="text-sm text-ocean font-bold" data-spoiler-btn="think-1">Сверить мысль ▼</button>
+            <div class="answer-body text-sm mt-2 text-slate-600" id="think-1">Нет. Понадобятся начальная скорость и разность отметок. При смене нуля число 500 изменится, а скорость останется той же.</div>
+          </div>
+          <div class="mb-4">
+            <p class="prose-text"><strong>2.</strong> На эквипотенциали сила обязательно равна нулю?</p>
+            <button type="button" class="text-sm text-ocean font-bold" data-spoiler-btn="think-2">Сверить мысль ▼</button>
+            <div class="answer-body text-sm mt-2 text-slate-600" id="think-2">Нет. На сфере вокруг точечного заряда сила радиальна. Перемещение по поверхности поперечно силе, и работа равна нулю.</div>
+          </div>
+          <div class="mb-4">
+            <p class="prose-text"><strong>3.</strong> Почему два одинаковых свободных заряда не обязаны остановиться вместе?</p>
+            <button type="button" class="text-sm text-ocean font-bold" data-spoiler-btn="think-3">Сверить мысль ▼</button>
+            <div class="answer-body text-sm mt-2 text-slate-600" id="think-3">При ненулевом начальном импульсе это нарушило бы ЗСИ. Увидеть обе мгновенные остановки при лобовом сближении можно из системы центра масс.</div>
+          </div>
+          <div class="space-y-3 mt-6 pt-5 border-t border-slate-200" data-step-group>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-navy">А · Два кольца в одной плоскости</h3>
+              <button type="button" data-steps-toggle-all class="text-xs font-semibold text-slate-500 underline">Открыть все шаги</button>
+            </div>
+            <p class="prose-text">У двух неподвижных тонких колец общий центр и общая ось. На кольце радиуса R равномерно распределён заряд +Q, на кольце радиуса 2R заряд −Q. Какую работу совершает поле при переносе пробы +q из центра на расстояние h вдоль оси? Заряды колец сохраняют распределение.</p>
+            <div class="step-card">
+              <button type="button" class="step-trigger">1. Выбери общий нуль<span class="step-arrow">▼</span></button>
+              <div class="step-body">Нуль возьмём на бесконечности для обоих источников. В центре все точки малого кольца удалены на R, большого — на 2R. Поэтому φ₁ = kQ/R − kQ/(2R) = kQ/(2R).</div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">2. Найди две гипотенузы<span class="step-arrow">▼</span></button>
+              <div class="step-body">На оси расстояния равны √(R² + h²) и √(4R² + h²). Для отрицательного кольца сохраняем минус. Получаем φ₂ = kQ[1/√(R² + h²) − 1/√(4R² + h²)].</div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">3. Вычти в порядке движения<span class="step-arrow">▼</span></button>
+              <div class="step-body">A = q(φ₁ − φ₂). Вторая скобка меняет оба знака.<div class="formula-box">A = kQq [1/(2R) − 1/√(R² + h²) + 1/√(4R² + h²)]</div></div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">4. Проверь пределы и размерность<span class="step-arrow">▼</span></button>
+              <div class="step-body">При h = 0 получаем ½ − 1 + ½ = 0 в единицах kQq/R. При h → ∞ остаётся kQq/(2R). Множитель kQq имеет размерность Н·м², скобка — 1/м, произведение — Дж. <a class="math-ref" href="math-toolkit.html#sec-checks">Проверки</a></div>
+            </div>
+          </div>
+          <div class="space-y-3 mt-6 pt-5 border-t border-slate-200" data-step-group>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-navy">Б · Разворот до или после сближения?</h3>
+              <button type="button" data-steps-toggle-all class="text-xs font-semibold text-slate-500 underline">Открыть все шаги</button>
+            </div>
+            <p class="prose-text">Две свободные частицы с одинаковым зарядом +q и массами m и 3m движутся по одной прямой в вакууме. Издалека первая налетает со скоростью v₀ на покоящуюся вторую. Найди наименьшее расстояние, расстояние в момент остановки первой в лаборатории и конечные скорости. Какое событие произойдёт раньше? Начальным взаимодействием пренебреги.</p>
+            <div class="step-card">
+              <button type="button" class="step-trigger">1. Запиши два ограничения<span class="step-arrow">▼</span></button>
+              <div class="step-body">Положительное направление совпадает с начальной скоростью. Обозначим C = kq². По ЗСИ v₁ + 3v₂ = v₀. По ЗСЭ m(v₁² + 3v₂²)/2 + C/r = mv₀²/2.</div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">2. Поймай минимум расстояния<span class="step-arrow">▼</span></button>
+              <div class="step-body">При v₁ = v₂ из уравнения импульса получаем v₀/4. На общее движение уходит 4m(v₀/4)²/2 = mv₀²/8. Остаётся C/r<sub>min</sub> = 3mv₀²/8. Значит, r<sub>min</sub> = 8C/(3mv₀²).</div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">3. Поймай остановку первой<span class="step-arrow">▼</span></button>
+              <div class="step-body">Теперь v₁ = 0, значит, v₂ = v₀/3. Энергия второй равна mv₀²/6. После вычитания из начальной имеем C/r = mv₀²/3, то есть r = 3C/(mv₀²).</div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">4. Установи порядок<span class="step-arrow">▼</span></button>
+              <div class="step-body">В ближайшей точке первая ещё движется вправо. Сила отталкивания всё время направлена влево, значит, остановка произойдёт позже. Проверка по расстояниям даёт r/r<sub>min</sub> = 9/8.</div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">5. Исключи скорость при разлёте<span class="step-arrow">▼</span></button>
+              <div class="step-body">Вдали C/r → 0. Подставим v₁ = v₀ − 3v₂ в ЗСЭ. Тогда (v₀ − 3v₂)² + 3v₂² = v₀². Вычитаем v₀², выносим 6v₂ и получаем 6v₂(2v₂ − v₀) = 0.</div>
+            </div>
+            <div class="step-card">
+              <button type="button" class="step-trigger">6. Различи два корня<span class="step-arrow">▼</span></button>
+              <div class="step-body">Нулевой корень описывает старт. При разлёте v₂ = v₀/2, v₁ = −v₀/2. Импульс равен (−1 + 3)mv₀/2 = mv₀, суммарная энергия движения равна 4mv₀²/8 = mv₀²/2. Оба расстояния имеют размерность Дж·м/Дж = м.</div>
+            </div>
+          </div>
+        </section>
+        <section id="sec-practice" data-toc="6. Практика и шпаргалка" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">6</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Самостоятельная практика</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Две задачи из сборника И. Е. Иродова. Нумерация по Problems in General Physics, Mir, 1988.</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
+            <h3 class="text-base font-bold text-navy">1 · Соосные кольца</h3>
+            <div class="text-xs text-slate-500 mb-2">И. Е. Иродов, № 3.30</div>
+            <p class="prose-text">Два тонких кольца радиуса R имеют общую ось. Расстояние между центрами a. По первому кольцу равномерно распределён заряд +q, по второму −q. Найди разность потенциалов φ₁ − φ₂ между центрами колец в вакууме.</p>
+            <label class="flex items-start gap-2 cursor-pointer text-sm mt-2"><input type="checkbox" class="mt-1 accent-[#1B365D]" data-check-id="d3-t1-1" /><span>На рисунке отмечены оба центра.</span></label>
+            <label class="flex items-start gap-2 cursor-pointer text-sm mt-2"><input type="checkbox" class="mt-1 accent-[#1B365D]" data-check-id="d3-t1-2" /><span>Порядок точек в ответе совпадает с условием.</span></label>
+            <label class="flex items-start gap-2 cursor-pointer text-sm mt-2"><input type="checkbox" class="mt-1 accent-[#1B365D]" data-check-id="d3-t1-3" /><span>Размерность результата проверена.</span></label>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
+            <h3 class="text-base font-bold text-navy">2 · Четыре вершины</h3>
+            <div class="text-xs text-slate-500 mb-2">И. Е. Иродов, № 3.127, рис. 3.29</div>
+            <p class="prose-text">В вершинах квадрата со стороной a в вакууме находятся точечные заряды. Определи энергию их взаимодействия в каждом из трёх случаев. Заряды перечислены по обходу квадрата от левой верхней вершины по часовой стрелке.</p>
+            <p class="math-serif">а) +q, +q, +q, +q<br />б) +q, −q, +q, −q<br />в) +q, +q, −q, −q</p>
+            <label class="flex items-start gap-2 cursor-pointer text-sm mt-2"><input type="checkbox" class="mt-1 accent-[#1B365D]" data-check-id="d3-t2-1" /><span>Схемы соответствуют условию.</span></label>
+            <label class="flex items-start gap-2 cursor-pointer text-sm mt-2"><input type="checkbox" class="mt-1 accent-[#1B365D]" data-check-id="d3-t2-2" /><span>Записаны три отдельных результата.</span></label>
+            <label class="flex items-start gap-2 cursor-pointer text-sm mt-2"><input type="checkbox" class="mt-1 accent-[#1B365D]" data-check-id="d3-t2-3" /><span>Проверены знаки и единицы энергии.</span></label>
+          </div>
+          <div class="bg-[#162E50] text-white rounded-2xl p-5">
+            <div class="text-sm font-extrabold uppercase tracking-wider text-sky-200 mb-3">Шпаргалка Дня 3</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-sky-50">
+              <div class="bg-white/10 rounded-xl p-3"><strong class="text-white block mb-0.5">Работа</strong>U₁₂ = φ₁ − φ₂. A₁₂ = qU₁₂ = −ΔW. При работе только поля A₁₂ = ΔK.</div>
+              <div class="bg-white/10 rounded-xl p-3"><strong class="text-white block mb-0.5">Отметка</strong>φ = W/q = Σ kQᵢ/rᵢ. На оси кольца φ = kQ/√(R² + z²).</div>
+              <div class="bg-white/10 rounded-xl p-3"><strong class="text-white block mb-0.5">Склон</strong>Eₓ = −dφ/dx. Вдоль однородного поля U = Ed. Внутри оболочки φ = kQ/R.</div>
+              <div class="bg-white/10 rounded-xl p-3"><strong class="text-white block mb-0.5">Энергия</strong>W = ½ Σ qᵢφᵢ без собственного поля. Для пары W = kq₁q₂/r.</div>
+              <div class="bg-white/10 rounded-xl p-3"><strong class="text-white block mb-0.5">Лобовой налёт издалека</strong>r<sub>min</sub> = 2kqQ/(μv₀²). Для покоящейся свободной мишени μ = mM/(m + M), для закреплённой подставь m.</div>
+              <div class="bg-white/10 rounded-xl p-3"><strong class="text-white block mb-0.5">Единицы</strong>1 В = 1 Дж/Кл. 1 В/м = 1 Н/Кл. 1 эВ ≈ 1,602·10⁻¹⁹ Дж.</div>
+          </div>
+          </div>
+        </section>
+        <div id="lesson-footer-nav"></div>
+      </div>
+
+      <aside id="chapter-toc" class="chapter-toc"></aside>
+    </div>
+  </main>
+
+  <script src="course-data.js"></script>
+  <script src="sim-utils.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { fmt, fitCanvas, drawArrow, drawBall } = window.SIM;
+      const navy = '#1B365D', blue = '#0077B6', orange = '#D97706';
+      const green = '#059669', red = '#E11D48', grid = '#CBD5E1';
+      const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+      const signed = (x, n = 2) => (x > 0 ? '+' : '') + fmt(x, n);
+      const path = document.getElementById('path');
+      const hill = document.getElementById('hill');
+      const sphere = document.getElementById('sphere');
+      const approach = document.getElementById('approach');
+
+      function line(ctx, x, y, X, Y, color = grid, width = 1) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(X, Y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+
+      function label(ctx, text, x, y, color = navy, align = 'center') {
+        ctx.fillStyle = color;
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.textAlign = align;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y);
+      }
+
+      // Одна шкала для всех энергий опыта. Отрицательные значения идут влево.
+      function bars(canvas, names, values, limit, unit, bipolar) {
+        const { ctx, w, h } = fitCanvas(canvas, 0.3, 122, 122);
+        ctx.clearRect(0, 0, w, h);
+        const zero = bipolar ? (w - 28) / 2 : 46;
+        const scale = (w - 74 - zero) / limit;
+        values.forEach((value, i) => {
+          const y = 22 + i * 39;
+          label(ctx, names[i], 6, y, navy, 'left');
+          ctx.fillStyle = '#F1F5F9';
+          ctx.fillRect(46, y - 7, w - 120, 14);
+          ctx.fillStyle = [blue, orange, green][i];
+          ctx.fillRect(zero, y - 7, value * scale, 14);
+          label(ctx, fmt(value, 2) + ' ' + unit, w - 4, y, navy, 'right');
+        });
+        line(ctx, zero, 7, zero, h - 7, navy);
+      }
+
+      function drag(canvas, pick, move) {
+        let active = null;
+        function point(e) {
+          const r = canvas.getBoundingClientRect();
+          return [e.clientX - r.left - 1, e.clientY - r.top - 1];
+        }
+        canvas.onpointerdown = e => {
+          if (active !== null) return;
+          active = pick(...point(e));
+          if (active === null) return;
+          canvas.setPointerCapture(e.pointerId);
+          move(active, ...point(e));
+        };
+        canvas.onpointermove = e => {
+          if (active !== null && canvas.hasPointerCapture(e.pointerId)) move(active, ...point(e));
+        };
+        canvas.onlostpointercapture = () => { active = null; };
+      }
+
+      // 1. Горизонтальные координаты в метрах, вертикальные — в долях высоты.
+      const zigzag = [[0, .5], [2.8, .2], [1.2, .8], [1.2, .2], [4, .5]];
+      let route = zigzag.slice();
+      let routePixels;
+      function drawPath() {
+        const { ctx, w, h } = fitCanvas(path, .43, 230, 290);
+        ctx.clearRect(0, 0, w, h);
+        for (let j = 0; j < 5; j++) {
+          const y = 24 + j * (h - 48) / 4;
+          for (let i = 0; i < 4; i++) drawArrow(ctx, 10 + i*w/4, y, (i+1)*w/4 - 10, y, grid, 1.5);
+        }
+        label(ctx, 'E →', 26, 12);
+        routePixels = route.map(([x, y]) => [22 + x*(w - 44)/4, h*y]);
+        const parts = document.getElementById('parts');
+        parts.replaceChildren();
+        let total = 0;
+        const names = ['A', '1', '2', '3', 'B'];
+        for (let i = 1; i < route.length; i++) {
+          const work = 2 * (route[i][0] - route[i-1][0]);
+          total += work;
+          const color = work < 0 ? red : work > 0 ? green : navy;
+          const [x, y] = routePixels[i-1], [X, Y] = routePixels[i];
+          line(ctx, x, y, X, Y, color, 2.5);
+          drawArrow(ctx, x, y, (x + X)/2, (y + Y)/2, color);
+          const cell = document.createElement('span');
+          cell.style.color = color;
+          cell.textContent = names[i-1] + '→' + names[i] + ' ' + signed(work) + ' мкДж ';
+          parts.append(cell);
+        }
+        routePixels.forEach(([x, y], i) => drawBall(ctx, x, y, 13, names[i], i && i < 4 ? blue : navy));
+        document.getElementById('work-sum').innerHTML =
+          'A<sub>AB</sub> = q(φ<sub>A</sub> − φ<sub>B</sub>) = 1 мкКл · 8 В = ' + fmt(total, 2) + ' мкДж';
+      }
+      drag(path, (x, y) => {
+        let best = 30, result = null;
+        for (let i = 1; i <= 3; i++) {
+          const d = Math.hypot(routePixels[i][0] - x, routePixels[i][1] - y);
+          if (d < best) { best = d; result = i; }
+        }
+        return result;
+      }, (i, x, y) => {
+        const point = [clamp(x, 15, path.clientWidth - 15), clamp(y, 17, path.clientHeight - 17)];
+        if (routePixels.some(([a,b], j) => i !== j && Math.hypot(a-point[0], b-point[1]) < 28)) return;
+        route[i] = [Math.round(400*(point[0]-22)/(path.clientWidth-44))/100, point[1]/path.clientHeight];
+        drawPath();
+      });
+      document.getElementById('loop').onclick = () => { route = zigzag.slice(); drawPath(); };
+      document.getElementById('straight').onclick = () => {
+        route = [0,1,2,3,4].map(x => [x, .5]);
+        drawPath();
+      };
+
+      // 2. Смещение источников поперёк прямой равно 1 см.
+      // Единица времени выбрана так, что K в эВ равно v²/2 при x в см.
+      const profile = document.getElementById('profile');
+      const sign = document.getElementById('sign');
+      const probe = document.getElementById('probe');
+      const position = document.getElementById('position');
+      const release = document.getElementById('release');
+      const energies = document.getElementById('energies');
+      let sources, charge, startX = -1.5, x, velocity, totalEnergy;
+      let hillFrame, hillTime, edge;
+      function potential(s) {
+        return sources.reduce((sum, [a, q]) => sum + q / Math.hypot(s - a, 1), 0);
+      }
+      function acceleration(s) {
+        return charge * sources.reduce((sum, [a, q]) =>
+          sum + q * (s - a) / Math.pow(1 + (s - a)**2, 1.5), 0);
+      }
+      function drawHill() {
+        const { ctx, w, h } = fitCanvas(hill, .48, 260, 340);
+        ctx.clearRect(0, 0, w, h);
+        const X = s => 34 + (s + 4)*(w - 54)/8;
+        const Y = v => h/2 - v*(h - 66)/3;
+        for (let v = -1; v <= 1; v++) {
+          line(ctx, X(-4), Y(v), X(4), Y(v), v ? grid : navy);
+          label(ctx, String(v), 17, Y(v));
+        }
+        label(ctx, 'φ, В', 5, 14, navy, 'left');
+        for (let s = -4; s <= 4; s += 2) {
+          line(ctx, X(s), 28, X(s), h-34);
+          label(ctx, String(s), X(s), h-22);
+        }
+        label(ctx, 'x, см', w-4, h-9, navy, 'right');
+        for (const [a, q] of sources) {
+          const color = q > 0 ? orange : blue;
+          label(ctx, q > 0 ? '+Q' : '−Q', X(a), 14, color);
+          ctx.setLineDash([3,4]);
+          line(ctx, X(a), 25, X(a), h-34, color);
+          ctx.setLineDash([]);
+        }
+        ctx.beginPath();
+        for (let i = 0; i <= w; i++) {
+          const s = 8*i/w - 4;
+          ctx.lineTo(X(s), Y(potential(s)));
+        }
+        ctx.strokeStyle = navy;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        const phi = potential(x), K = velocity**2/2, W = charge*phi;
+        drawBall(ctx, X(x), Y(phi), 12, charge > 0 ? '+' : '−', charge > 0 ? orange : blue);
+        position.value = x;
+        document.getElementById('hill-values').textContent = 'x = ' + fmt(x, 2) + ' см · φ = ' +
+          fmt(phi, 2) + ' В · K + W = ' + fmt(K+W, 3) + ' эВ' + (edge ? ' · Край графика' : '');
+        bars(energies, ['K', 'W', 'K+W'], [K, W, K+W], 2, 'эВ', true);
+      }
+      function stopHill() {
+        cancelAnimationFrame(hillFrame);
+        hillFrame = null;
+        release.textContent = edge ? 'Повторить' : 'Продолжить';
+      }
+      function resetHill(s) {
+        stopHill();
+        startX = x = s;
+        velocity = 0;
+        edge = false;
+        sign.disabled = profile.value !== 'one';
+        sources = profile.value === 'one' ? [[0, Number(sign.value)]] :
+          [[-1.6, 1], [1.6, profile.value === 'pair' ? 1 : -1]];
+        charge = Number(probe.value);
+        totalEnergy = charge * potential(x);
+        release.textContent = 'Отпустить!';
+        drawHill();
+      }
+      function advanceHill(now) {
+        const dt = clamp((now - hillTime)/1000, 0, .05)*2;
+        hillTime = now;
+        // Схема Верле с малым шагом. Энергии вычисляются независимо.
+        const steps = Math.ceil(dt/.003);
+        for (let i = 0; i < steps; i++) {
+          const step = dt/steps;
+          velocity += acceleration(x)*step/2;
+          x += velocity*step;
+          if (Math.abs(x) >= 4) {
+            x = clamp(x, -4, 4);
+            velocity = Math.sign(velocity)*Math.sqrt(Math.max(0, 2*(totalEnergy-charge*potential(x))));
+            edge = true;
+            stopHill();
+            break;
+          }
+          velocity += acceleration(x)*step/2;
+        }
+        drawHill();
+        if (!edge) hillFrame = requestAnimationFrame(advanceHill);
+      }
+      release.onclick = () => {
+        if (hillFrame != null) return stopHill();
+        if (edge) resetHill(startX);
+        if (!velocity && Math.abs(acceleration(x)) < 1e-12) {
+          drawHill();
+          document.getElementById('hill-values').textContent += ' · Равновесие. Сдвинь пробу.';
+          return;
+        }
+        release.textContent = 'Пауза';
+        hillTime = performance.now();
+        hillFrame = requestAnimationFrame(advanceHill);
+      };
+      for (const el of [profile, sign, probe]) el.onchange = () => resetHill(startX);
+      document.getElementById('back').onclick = () => resetHill(startX);
+      position.oninput = () => resetHill(Number(position.value));
+      drag(hill, () => true, (_, px) => resetHill(clamp(8*(px-34)/(hill.clientWidth-54)-4, -4, 4)));
+
+      // 3. Безразмерные графики по обе стороны поверхности.
+      const shape = document.getElementById('shape');
+      const radius = document.getElementById('radius');
+      function drawSphere() {
+        const { ctx, w, h } = fitCanvas(sphere, .65, 360, 410);
+        ctx.clearRect(0, 0, w, h);
+        const u = Number(radius.value), shell = shape.value === 'shell';
+        const X = r => 28 + r*(w-48)/3;
+        const field = r => r >= 1 ? 1/r**2 : shell ? 0 : r;
+        const phi = r => r >= 1 ? 1/r : shell ? 1 : (3-r*r)/2;
+        for (const [i, f] of [field, phi].entries()) {
+          const top = i*h/2;
+          const Y = v => top + h/2 - 30 - v*(h/2 - 62)/(i ? 1.5 : 1);
+          ctx.fillStyle = shell ? '#ECFDF5' : '#F0F9FF';
+          ctx.fillRect(X(0), top+25, X(1)-X(0), Y(0)-top-25);
+          label(ctx, i ? 'φ / φ₀' : 'E / E₀', 8, top+13, navy, 'left');
+          if (shell && i) label(ctx, 'плато', X(.5), Y(1)+20, green);
+          for (let n = 0; n <= 3; n++) {
+            line(ctx, X(n), top+25, X(n), Y(0));
+            label(ctx, ['0','R','2R','3R'][n], X(n), Y(0)+16);
+          }
+          for (const v of i ? [1,1.5] : [1]) {
+            line(ctx, X(0), Y(v), X(3), Y(v));
+            label(ctx, String(v).replace('.',','), 12, Y(v));
+          }
+          line(ctx, X(0), Y(0), X(3), Y(0), navy);
+          line(ctx, X(u), top+25, X(u), Y(0), '#FDA4AF', 1.5);
+          // В точке скачка не соединяем ветви фиктивным вертикальным отрезком.
+          for (const [left, right] of [[0,1],[1,3]]) {
+            ctx.beginPath();
+            for (let j = 0; j <= 180; j++) {
+              const r = left + (right-left)*j/180;
+              ctx.lineTo(X(r), Y(shell && !i && !left ? 0 : f(r)));
+            }
+            ctx.strokeStyle = i ? green : blue;
+            ctx.lineWidth = 2.7;
+            ctx.stroke();
+          }
+          drawBall(ctx, X(u), Y(f(u)), 6, '', red);
+          if (shell && !i && u === 1) drawBall(ctx, X(u), Y(0), 6, '', red);
+        }
+        document.getElementById('sphere-values').textContent = 'r/R = ' + fmt(u,2) +
+          ' · E/E₀ = ' + (shell && u === 1 ? '0 слева, 1 справа' : fmt(field(u),3)) +
+          ' · φ/φ₀ = ' + fmt(phi(u),3);
+      }
+      shape.onchange = radius.oninput = drawSphere;
+
+      // 4. Точное решение относительного движения от поворота до r₀.
+      // r = r_min cosh²(s), dr/dt = v∞ tanh(s). Интегрируя dt/ds = 2r/v∞,
+      // получаем монотонную функцию времени, которую обращаем делением пополам.
+      const target = document.getElementById('target');
+      const mass = document.getElementById('mass');
+      const speed = document.getElementById('speed');
+      const launch = document.getElementById('launch');
+      const balance = document.getElementById('balance');
+      const C = 6, r0 = 6;
+      let free, M, v0, mu, V, rMin, vInf, limit, duration, time, phase, frame, last;
+      function elapsed(s) {
+        return rMin/vInf * (s + Math.sinh(2*s)/2);
+      }
+      function drawMotion() {
+        let lo = 0, hi = limit;
+        for (let i = 0; i < 40; i++) {
+          const mid = (lo+hi)/2;
+          if (elapsed(mid) < Math.abs(time)) lo = mid;
+          else hi = mid;
+        }
+        const s = Math.sign(time)*(lo+hi)/2;
+        const r = rMin*Math.cosh(s)**2, relative = vInf*Math.tanh(s);
+        const v1 = V - mu*relative, v2 = free ? V + mu*relative/M : 0;
+        const K1 = v1*v1/2, K2 = M*v2*v2/2, W = C/r;
+        const { ctx, w, h } = fitCanvas(approach, .28, 155, 176);
+        ctx.clearRect(0, 0, w, h);
+        const scale = (w-54)/r0, a = (w-r*scale)/2, b = w-a;
+        const y = h/2 - 4;
+        label(ctx, 'r = ' + fmt(r,3) + ' м', w/2, 17);
+        line(ctx, a, 34, b, 34, navy);
+        for (const p of [a,b]) line(ctx, p, 29, p, y, grid);
+        line(ctx, 10, y, w-10, y);
+        if (!free) {
+          ctx.fillStyle = grid;
+          ctx.fillRect(b+13, y-19, 7, 38);
+        }
+        drawBall(ctx, a, y, 14, '+q', orange);
+        drawBall(ctx, b, y, 14, '+Q', orange);
+        for (const [px, v, dy, name] of [[a,v1,25,'v₁'],[b,v2,51,'v₂']]) {
+          const end = clamp(px+v*w/10, 8, w-8);
+          drawArrow(ctx, px, y+dy, end, y+dy, blue);
+          label(ctx, name, px, y+dy+13, blue);
+        }
+        const clean = v => fmt(Math.abs(v) < .0005 ? 0 : v,3);
+        document.getElementById('motion').textContent =
+          (time === 0 ? 'Поворот · ' : '') + 'Минимум r = ' + clean(rMin) + ' м · v₁ = ' +
+          clean(v1) + ' м/с · v₂ = ' + clean(v2) + ' м/с · Σ = ' + clean(K1+K2+W) + ' Дж';
+        bars(balance, ['K₁','K₂','W'], [K1,K2,W], C/r0 + v0*v0/2, 'Дж', false);
+      }
+      function resetMotion() {
+        cancelAnimationFrame(frame);
+        free = target.value === 'free';
+        mass.disabled = !free;
+        M = Number(mass.value);
+        v0 = Number(speed.value);
+        document.getElementById('mass-out').textContent = free ? fmt(M) + ' кг' : 'фикс.';
+        document.getElementById('speed-out').textContent = fmt(v0) + ' м/с';
+        mu = free ? M/(1+M) : 1;
+        V = free ? v0/(1+M) : 0;
+        rMin = C/(C/r0 + mu*v0*v0/2);
+        vInf = Math.sqrt(2*C/(mu*rMin));
+        limit = Math.acosh(Math.sqrt(r0/rMin));
+        duration = elapsed(limit);
+        time = -duration;
+        phase = 'ready';
+        launch.textContent = 'Запустить';
+        drawMotion();
+      }
+      function tick(now) {
+        const end = phase === 'in' ? 0 : duration;
+        time = Math.min(end, time + clamp(now-last,0,50)/1000);
+        last = now;
+        drawMotion();
+        if (time < end) frame = requestAnimationFrame(tick);
+        else {
+          phase = end ? 'done' : 'turn';
+          launch.textContent = end ? 'Повторить' : 'Показать разлёт';
+        }
+      }
+      launch.onclick = () => {
+        if (phase === 'done') resetMotion();
+        if (phase === 'in' || phase === 'out') {
+          cancelAnimationFrame(frame);
+          phase = 'paused';
+          launch.textContent = 'Продолжить';
+          return;
+        }
+        phase = time < 0 ? 'in' : 'out';
+        last = performance.now();
+        launch.textContent = 'Пауза';
+        frame = requestAnimationFrame(tick);
+      };
+      document.getElementById('reset').onclick = resetMotion;
+      target.onchange = mass.oninput = speed.oninput = resetMotion;
+
+      resetHill(startX);
+      resetMotion();
+      drawPath();
+      drawSphere();
+      const redraws = new Map([[path,drawPath],[hill,drawHill],[sphere,drawSphere],[approach,drawMotion]]);
+      const observer = new ResizeObserver(entries => {
+        for (const entry of entries) {
+          if (entry.contentRect.width > 0) redraws.get(entry.target.firstElementChild)();
+        }
+      });
+      for (const canvas of redraws.keys()) {
+        observer.observe(canvas.parentElement);
+      }
+    })();
+  </script>
+</body>
+</html>
