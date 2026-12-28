@@ -3,677 +3,800 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>День 1. Электрический заряд и закон Кулона — Физика без магии</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: { navy: '#1B365D', ocean: '#0077B6', amberfx: '#D97706', tealsoft: '#0F766E' }
+          colors: { navy: '#1B365D', ocean: '#0077B6' }
         }
       }
     };
   </script>
   <link rel="stylesheet" href="style.css" />
+  <title>День 1. Электрический заряд, микромир и закон Кулона — Физика без магии</title>
 </head>
-<body data-page="day01" class="font-sans antialiased">
+<body data-page="day01" data-compact-supported="true">
 
-  <!-- HERO -->
-  <header class="bg-gradient-to-br from-navy via-[#1d4578] to-ocean text-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-11">
-      <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full mb-4">
-        <span>⚡ День 1 • Неделя 1: Электростатика</span>
-        <span class="opacity-60">•</span>
-        <span>2,5–3 часа (теория + практика)</span>
+  <header class="chapter-hero">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div class="text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">
+        День 1 · Неделя 1: Электростатика · 2–2,5 часа
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-        Электрический заряд, закон Кулона и секрет «минусовой шубы»
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight max-w-2xl">
+        Электрический заряд, микромир и закон Кулона
       </h1>
-      <p class="mt-3 text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed">
-        Начинаем с самого фундамента. Разберёмся, что такое заряд внутри атомов, откуда в законе Кулона взялись
-        <i>1/r</i>², коэффициент <i>k</i> и странная буква <i>ε</i>₀, зачем диэлектрики надевают на заряд «шубу» (и при чём тут растворение соли в супе!),
-        а заодно научимся скрещивать электричество с механикой.
+      <p class="mt-2.5 text-sm sm:text-base text-sky-100/90 max-w-2xl leading-relaxed">
+        Заглянем внутрь атомов, увидим живую разницу между металлом и пластиком, разберём закон Кулона до последнего винтика
+        (<i>1/r²</i>, <i>k</i>, <i>ε₀</i> и «минусовую шубу» <i>ε</i>) и научимся связывать электричество с механикой.
       </p>
-      <nav class="mt-6 flex flex-wrap gap-2">
-        <a href="#sec-charge" class="text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition px-3 py-2 rounded-xl">1. Заряд и касание</a>
-        <a href="#sec-coulomb" class="text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition px-3 py-2 rounded-xl shadow">2. Кулон, k, ε₀ и «шуба» ε</a>
-        <a href="#sec-eq" class="text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition px-3 py-2 rounded-xl">3. Суперпозиция и механика</a>
-        <a href="#sec-tasks" class="text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition px-3 py-2 rounded-xl">4. Разбор задач А и Б</a>
-        <a href="#sec-practice" class="text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition px-3 py-2 rounded-xl">5. Самостоятельная</a>
-      </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-8 sm:space-y-10">
+  <main class="page-shell">
+    <div class="lesson-grid">
+      <div class="lesson-col">
 
-    <!-- ЗАЧЕМ ЭТО НА РОСАТОМЕ -->
-    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
-      <h2 class="text-lg sm:text-xl font-extrabold text-navy mb-2">Зачем эта тема нужна на «Росатоме»?</h2>
-      <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-        Электростатика кажется темой, где всё держится на одной формуле. На самом деле закон Кулона — это только входной билет.
-        На финале «Росатома» электричество почти всегда замаскировано под механику: два шарика висят на нитях, колечко скользит по шнуру,
-        бусинка падает в гладкой трубке. Электрическая часть занимает одну строчку, а дальше работает чистая логика сил, симметрии и устойчивости.
-      </p>
-      <div class="mt-4 bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700">
-        <strong class="text-navy">Маршрут дня:</strong> понять природу и сохранение заряда → увидеть вживую, как делятся заряды при касании →
-        разложить закон Кулона на три понятных винтика (<i>1/r</i>², <i>k</i>/<i>ε</i>₀ и <i>ε</i>) → освоить векторную суперпозицию, устойчивость и связку с механикой →
-        разобрать 2 опорные и решить 2 олимпиадные задачи.
-      </div>
-    </section>
-
-    <!-- ==================== 1. ЗАРЯД И КАСАНИЕ ШАРИКОВ ==================== -->
-    <section id="sec-charge" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">1</span>
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-navy">Что такое заряд и почему он никуда не исчезает</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Заглядываем внутрь атомов — и сразу всё становится простым</p>
-        </div>
-      </div>
-
-      <p class="text-slate-700 leading-relaxed mb-3">
-        Если потереть пластиковую линейку о свитер, она начинает притягивать кусочки бумаги без всякого клея и верёвок.
-        Откуда взялась эта сила? Внутри любого предмета — стола, линейки, тебя самого — живут триллионы атомов.
-        В центре каждого атома сидит тяжёлое <strong>положительное ядро</strong> (с протонами), а вокруг кружатся лёгкие <strong>отрицательные электроны</strong>.
-      </p>
-      <p class="text-slate-700 leading-relaxed mb-4">
-        В обычном «нейтральном» теле заряды вовсе не отсутствуют — их там чудовищно много, просто <strong>плюсов и минусов ровно поровну</strong>, как равный счёт 1000 : 1000.
-        Когда ты трёшь линейку о свитер, часть лёгких электронов перескакивает со свитера на линейку. Счёт нарушается!
-        На линейке образовался <em>избыток</em> электронов (она стала отрицательной), а на свитере — <em>нехватка</em> (он стал положительным).
-      </p>
-
-      <div class="callout callout-hood">
-        <div class="callout-title">🔬 Под капотом: «копейки» электричества и закон сохранения</div>
-        <p class="text-sm text-slate-700 leading-relaxed">
-          Электрон нельзя распилить пополам. Его заряд — самая маленькая «монетка» электричества в природе:
-          <strong><i>e</i> ≈ 1,6 · 10<sup>−19</sup> Кл</strong> (у электрона −<i>e</i>, у протона +<i>e</i>).
-          Любой заряд в природе — это целое число таких монеток: <strong><i>q = N · e</i></strong>.
-          А так как при трении и контактах электроны не рождаются из воздуха и не испаряются, а просто переходят с одного тела на другое,
-          работает <strong>закон сохранения заряда</strong>: в замкнутой системе сумма зарядов <strong>с учётом знаков</strong> всегда постоянна:
-          <strong><i>q</i><sub>1</sub> + <i>q</i><sub>2</sub> + … = const</strong>.
-        </p>
-      </div>
-
-      <h3 class="text-lg font-extrabold text-navy mt-6 mb-2">Что происходит при касании одинаковых металлических шариков?</h3>
-      <p class="text-slate-700 leading-relaxed mb-3">
-        В <strong>диэлектрике (изоляторе)</strong> — пластике, стекле, резине — электроны крепко привязаны к своим атомам. Посадил туда заряд, и он сидит на том же пятне.
-        В <strong>металле (проводнике)</strong> электроны «отпущены на свободу» — они носятся по всему куску металла, как толпа людей по просторному залу.
-      </p>
-      <p class="text-slate-700 leading-relaxed mb-4">
-        Представь два абсолютно одинаковых металлических шарика с зарядами <i>q</i><sub>1</sub> и <i>q</i><sub>2</sub>. Как только мы касаемся ими друг друга (или соединяем проводом),
-        они на мгновение становятся единой «двухкомнатной квартирой» из двух одинаковых комнат. Поскольку одноимённые заряды терпеть друг друга не могут и отталкиваются,
-        они мгновенно разбегаются так, чтобы «теснота» в обеих одинаковых комнатах стала строго равной (физики скажут: <em>выровнялись потенциалы</em>).
-        Значит, после разъединения на каждом шарике останется ровно половина их <strong>алгебраической суммы</strong>:
-      </p>
-
-      <div class="formula-box text-lg sm:text-xl font-extrabold text-navy">
-        <i>q′</i><sub>1</sub> = <i>q′</i><sub>2</sub> = <span class="frac"><span><i>q</i><sub>1</sub> + <i>q</i><sub>2</sub></span><span>2</span></span>
-      </div>
-
-      <!-- ИНТЕРАКТИВ 1: КАСАНИЕ ШАРИКОВ -->
-      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-          <div>
-            <div class="text-sm font-extrabold text-navy">🧪 Интерактив 1: Попробуй соединить два шарика!</div>
-            <div class="text-xs text-slate-500">Задай любые заряды (например +5 и −1, как в задаче А) и нажми кнопку контакта</div>
-          </div>
-          <div class="flex gap-2">
-            <button id="touch-btn" type="button" class="text-xs sm:text-sm font-bold px-4 py-2 rounded-xl bg-ocean hover:bg-sky-700 text-white shadow-sm transition">
-              ⚡ Соединить проводом
-            </button>
-            <button id="touch-reset-btn" type="button" class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-white border border-slate-300 hover:border-navy text-slate-700 transition">
-              Сбросить
-            </button>
-          </div>
+        <div class="compact-banner">
+          <span><strong>Режим конспекта:</strong> показаны только строгая теория, формулы, задачи и шпаргалка.</span>
+          <button id="exit-compact-btn" type="button" class="text-xs font-bold underline shrink-0">Вернуть полный учебник</button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-7">
-            <canvas id="touch-canvas" class="sim-canvas border border-slate-200"></canvas>
-          </div>
-          <div class="lg:col-span-5 space-y-3">
-            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
-              <div>
-                <div class="flex justify-between text-xs font-bold text-navy mb-1">
-                  <label for="t-q1">Начальный заряд <i>q</i><sub>1</sub>:</label>
-                  <span id="t-q1-val" class="text-amber-700">+5q</span>
-                </div>
-                <input id="t-q1" type="range" min="-8" max="8" step="1" value="5" class="nice-range amber w-full" />
-              </div>
-              <div>
-                <div class="flex justify-between text-xs font-bold text-navy mb-1">
-                  <label for="t-q2">Начальный заряд <i>q</i><sub>2</sub>:</label>
-                  <span id="t-q2-val" class="text-ocean">−1q</span>
-                </div>
-                <input id="t-q2" type="range" min="-8" max="8" step="1" value="-1" class="nice-range w-full" />
-              </div>
-            </div>
-
-            <div class="bg-navy text-white rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5">
-              <div class="flex justify-between"><span class="text-sky-200">Общий заряд <i>q</i><sub>1</sub> + <i>q</i><sub>2</sub>:</span><strong id="t-sum">+4q</strong></div>
-              <div class="flex justify-between"><span class="text-sky-200">Сила ДО (в усл. ед.):</span><strong id="t-f0">5,0 (притяжение)</strong></div>
-              <div class="flex justify-between"><span class="text-sky-200">Сила ПОСЛЕ:</span><strong id="t-f1" class="text-emerald-300">4,0 (отталкивание)</strong></div>
-              <div class="pt-1.5 border-t border-white/15 flex justify-between text-sm">
-                <span class="text-amber-300 font-bold">Отношение <i>F</i><sub>после</sub> / <i>F</i><sub>до</sub>:</span>
-                <strong id="t-ratio">0,80 (4/5)</strong>
-              </div>
+        <!-- ==================== 1. МИКРОМИР: ОТКУДА БЕРЁТСЯ ЗАРЯД ==================== -->
+        <section id="sec-micro" data-toc="1. Микромир и заряд" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">1</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Откуда вообще берётся электрический заряд?</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Счёт внутри атомов, сохранение заряда и разница между металлом и пластиком</p>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="callout callout-warn mt-4">
-        <div class="callout-title">⚠️ Граница применимости</div>
-        <p class="text-sm text-slate-700">
-          Формула деления ровно пополам работает <strong>только для одинаковых проводящих шариков</strong>.
-          Если один шарик больше другого, то у большего «комната» просторнее — в равновесии туда поместится больше заряда (мы выведем это в Дне 4).
-          А если шарики из пластика — заряд при касании вообще почти не перетечёт!
-        </p>
-      </div>
-    </section>
+          <div class="story-only">
+            <div class="stage-label"><span class="stage-dot"></span>Шаг 1 · Простая идея</div>
+            <p class="prose-text">
+              Если потереть пластиковую линейку о шерстяной свитер, она начинает притягивать кусочки бумаги без клея и верёвок.
+              Кажется, что мы «создали» электричество из ничего. На самом деле внутри любого обычного предмета — стола, линейки, тебя самого —
+              зарядов уже чудовищно много, просто <strong>плюсов и минусов там ровно поровну</strong>, как равный счёт 1000 : 1000.
+              Снаружи предмет кажется «нейтральным», пока этот счёт не нарушен.
+            </p>
 
-    <!-- ==================== 2. ЗАКОН КУЛОНА, k, ε0 И ШУБА ε ==================== -->
-    <section id="sec-coulomb" class="bg-white rounded-3xl shadow-md border border-sky-200 p-5 sm:p-8">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center shrink-0">2</span>
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-navy">Закон Кулона без магии: откуда 1/<i>r</i>², буква <i>k</i>, зверь <i>ε</i>₀ и «шуба» <i>ε</i></h2>
-          <p class="text-xs sm:text-sm text-slate-500">Разбираем самую известную формулу электростатики до последнего винтика</p>
-        </div>
-      </div>
-
-      <!-- Шаг 1: Опыт Кулона и геометрия 1/r^2 -->
-      <div class="callout callout-exp">
-        <div class="callout-title">🏛️ Как это открыли: крутильные весы Шарля Кулона (1785 г.)</div>
-        <p class="text-sm text-slate-700 leading-relaxed">
-          Закон Кулона <strong>не «вывели» из других формул — его измерили руками</strong>. В 1785 году французский инженер Шарль Кулон
-          подвесил на тончайшей серебряной нити лёгкое коромысло с заряженным шариком и подносил к нему второй такой же шарик.
-          Шарики отталкивались и закручивали нить. По углу закручивания Кулон измерил силу и обнаружил простой закон природы:
-          сила прямо пропорциональна каждому заряду и <strong>обратно пропорциональна квадрату расстояния</strong>:
-          <strong><i>F</i> ∝ |<i>q</i><sub>1</sub><i>q</i><sub>2</sub>| / <i>r</i>²</strong>.
-        </p>
-      </div>
-
-      <p class="text-slate-700 leading-relaxed mt-4 mb-3">
-        <strong>А почему в природе именно 1/<i>r</i>², а не 1/<i>r</i> или 1/<i>r</i>³?</strong>
-        Тут работает чистая геометрия нашего трёхмерного мира! Представь точечную лампочку, от которой равномерно во все стороны летят лучи света.
-        Окружи её мысленной сферой радиуса <i>r</i> — все лучи протыкают её поверхность площадью <strong><i>S</i> = 4<i>πr</i>²</strong>.
-        Отойдём в <strong>2 раза</strong> дальше (сфера радиуса 2<i>r</i>). Лучей столько же, а площадь сферы выросла в <strong>2² = 4 раза</strong>!
-        Лучи «размазались» в 4 раза реже — значит, и сила действия на другой заряд упала в 4 раза. Отойдём в 3 раза дальше — сила упадёт в 9 раз!
-      </p>
-
-      <!-- Шаг 2 и 3: k и ε0 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-ocean mb-1.5">Откуда взялась буква <i>k</i>?</div>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Люди придумали метры, ньютоны и кулоны независимо друг от друга. Если поставить два гигантских заряда по 1 Кл на расстоянии 1 м в пустоте,
-            природа не обязана выдать ровно 1 Н — она выдаёт чудовищную силу <strong>8,99 · 10⁹ Н</strong> (вес тысячи поездов!).
-            Поэтому <strong><i>k</i> ≈ 9 · 10⁹ Н·м²/Кл²</strong> — это просто <strong>«курс обмена валют» (перевод единиц)</strong> в системе СИ, точный двойник гравитационной постоянной <i>G</i>.
-          </p>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-1.5">Зачем тогда придумали <i>k</i> = 1 / (4<i>πε</i>₀)?</div>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Посмотри на закон Кулона с <i>ε</i>₀: <strong><i>F</i> = (1/<i>ε</i>₀) · |<i>q</i><sub>1</sub><i>q</i><sub>2</sub>| / (4<i>πr</i>²)</strong>.
-            В знаменателе прямо перед глазами стоит <strong>площадь сферы 4<i>πr</i>²</strong>! Физики заранее вынесли геометрическое 4<i>π</i> в закон Кулона,
-            чтобы потом самые важные формулы (закон Гаусса <i>Φ = Q/ε</i>₀ и ёмкость конденсатора <i>C = ε</i>₀<i>S/d</i>) были идеально чистыми, без мешающегося 4<i>π</i>.
-            <strong><i>ε</i>₀ ≈ 8,85 · 10<sup>−12</sup> Ф/м</strong> — не «волшебство вакуума», а просто перевёрнутый и очищенный от 4<i>π</i> коэффициент перевода единиц!
-          </p>
-        </div>
-      </div>
-
-      <!-- Вопрос про диэлектрик ε -->
-      <h3 class="text-lg sm:text-xl font-extrabold text-navy mt-6 mb-2">Что такое диэлектрическая проницаемость <i>ε</i>? («Минусовая шуба»)</h3>
-      <p class="text-slate-700 leading-relaxed mb-3">
-        Представь два заряда +<i>Q</i> и +<i>q</i>. В пустоте (вакууме) между ними ничего нет, и +<i>q</i> видит «голый» заряд +<i>Q</i> во всю его мощь.
-        А теперь опустим их в <strong>диэлектрик</strong> — например, в масло, стекло или чистую воду.
-      </p>
-      <p class="text-slate-700 leading-relaxed mb-4">
-        Свободных электронов в диэлектрике нет — все заряды сидят на коротком поводке внутри своих молекул. Но в каждой молекуле всё равно есть плюсы и минусы!
-        Как только в воде появляется +<i>Q</i>, молекулы воды (маленькие «магнитики-диполи», у которых один бок чуть плюсовой, другой чуть минусовой) мгновенно
-        <strong>разворачиваются к нему минусовыми боками</strong>! Это называется <strong>поляризацией</strong>.
-        Заряд +<i>Q</i> оказывается укутан плотной <strong>«минусовой шубой»</strong> из чужих молекул, которая частично гасит (экранирует) его действие.
-        Второй заряд +<i>q</i> издалека чувствует уже ослабленный толчок!
-      </p>
-
-      <div class="formula-box text-base sm:text-xl font-extrabold text-navy">
-        <i>F</i><sub>в среде</sub> = <span class="frac"><span><i>F</i><sub>вакуум</sub></span><span><i>ε</i></span></span>
-        &nbsp;=&nbsp;
-        <span class="frac"><span><i>k</i> · |<i>q</i><sub>1</sub><i>q</i><sub>2</sub>|</span><span><i>ε</i> · <i>r</i>²</span></span>
-        &nbsp;=&nbsp;
-        <span class="frac"><span>1</span><span>4<i>πε</i>₀<i>ε</i></span></span> · <span class="frac"><span>|<i>q</i><sub>1</sub><i>q</i><sub>2</sub>|</span><span><i>r</i>²</span></span>
-      </div>
-
-      <p class="text-sm text-slate-600 text-center mb-5">
-        Число <strong><i>ε</i> ≥ 1</strong> просто показывает, <strong>во сколько раз «шуба» этой среды ослабила электрическую силу</strong> по сравнению с вакуумом!
-      </p>
-
-      <!-- ИНТЕРАКТИВ 2: ЛУЧИ 1/r^2 И ШУБА ДИЭЛЕКТРИКА -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-        <div class="text-sm font-extrabold text-navy mb-1">🔬 Интерактив 2: Посмотри на «минусовую шубу» и закон 1/<i>r</i>² в действии</div>
-        <p class="text-xs text-slate-500 mb-3">Меняй среду (смотри, как поворачиваются молекулы!) и отодвигай заряд +<i>q</i> подальше.</p>
-
-        <div class="flex flex-wrap gap-2 mb-4">
-          <button type="button" data-eps="1" data-env="Вакуум" class="env-btn text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border transition tab-btn-active">Вакуум (ε = 1)</button>
-          <button type="button" data-eps="2" data-env="Масло" class="env-btn text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">Масло / керосин (ε = 2)</button>
-          <button type="button" data-eps="6" data-env="Стекло" class="env-btn text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">Стекло (ε = 6)</button>
-          <button type="button" data-eps="81" data-env="Вода" class="env-btn text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">Чистая вода (ε = 81!)</button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-8">
-            <canvas id="coulomb-canvas" class="sim-canvas border border-slate-200"></canvas>
-          </div>
-          <div class="lg:col-span-4 space-y-3">
-            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
-              <div class="flex justify-between text-xs sm:text-sm font-bold text-navy mb-1.5">
-                <label for="c-dist">Расстояние <i>r</i>:</label>
-                <span id="c-dist-val" class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">1,0 r₀</span>
-              </div>
-              <input id="c-dist" type="range" min="1.0" max="3.0" step="0.1" value="1.0" class="nice-range amber w-full" />
-              <div class="text-[11px] text-slate-500 mt-1.5">При <i>r</i> = 2 сила падает в 4 раза, при <i>r</i> = 3 — в 9 раз!</div>
-            </div>
-
-            <div class="bg-navy text-white rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5">
-              <div class="flex justify-between"><span class="text-sky-200">Среда:</span><strong id="c-env-name">Вакуум (ε = 1)</strong></div>
-              <div class="flex justify-between"><span class="text-sky-200">Ослабление от <i>r</i>²:</span><strong id="c-r-drop">в 1,0 раза</strong></div>
-              <div class="flex justify-between"><span class="text-sky-200">Ослабление от шубы <i>ε</i>:</span><strong id="c-eps-drop">в 1 раз</strong></div>
-              <div class="pt-1.5 border-t border-white/15 flex justify-between text-base">
-                <span class="text-amber-300 font-bold">Итоговая сила:</span>
-                <strong id="c-force-out" class="text-emerald-300">100%</strong>
-              </div>
-            </div>
-
-            <div id="c-env-msg" class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl p-3 leading-relaxed">
-              <strong>Вакуум:</strong> молекул нет, шубу строить некому — вся сила доходит до второго заряда без потерь!
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="callout callout-real mt-5">
-        <div class="callout-title">🧂 В реальном мире: почему поваренная соль мгновенно растворяется в воде?</div>
-        <p class="text-sm text-slate-700 leading-relaxed">
-          Кристалл обычной соли (NaCl) — твёрдый камушек, который держится на мощнейшем кулоновском притяжении ионов Na⁺ и Cl⁻.
-          В воздухе (<i>ε</i> ≈ 1,0006) это притяжение гигантское — соль не разваливается.
-          Но стоит бросить её в воду (<strong><i>ε</i> ≈ 81</strong>), как полярные молекулы воды мгновенно облепляют каждый ион «шубами» и
-          <strong>ослабляют их притяжение в 81 раз</strong>! После этого обычная тепловая толкотня молекул легко растаскивает кристалл на отдельные ионы.
-          Теперь ты никогда не забудешь, что такое <i>ε</i>!
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== 3. СУПЕРПОЗИЦИЯ, РАВНОВЕСИЕ И МЕХАНИКА ==================== -->
-    <section id="sec-eq" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">3</span>
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-navy">Суперпозиция, равновесие, устойчивость и связка с механикой</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Как складывать силы от многих зарядов и решать задачи с нитями и трубками</p>
-        </div>
-      </div>
-
-      <p class="text-slate-700 leading-relaxed mb-3">
-        Если вокруг твоего заряда сидят ещё 5 других зарядов, закон Кулона не ломается.
-        <strong>Принцип суперпозиции</strong> удивительно честен: каждый сосед толкает (или тянет) твой заряд так, словно остальных вообще нет,
-        а в конце все эти стрелки просто складываются <strong>как векторы</strong>:
-        <strong><span class="vec">F</span><sub>рез</sub> = <span class="vec">F</span><sub>1</sub> + <span class="vec">F</span><sub>2</sub> + …</strong>
-        <a href="math-toolkit.html#sec-vectors" class="math-ref">📐 Забыл про векторы и проекции?</a>
-      </p>
-      <p class="text-slate-700 leading-relaxed mb-4">
-        А теперь важнейшая олимпиадная разница между <strong>равновесием</strong> и <strong>устойчивостью</strong>.
-        Карандаш можно поставить вертикально на остриё — сумма сил равна нулю (Σ<span class="vec">F</span> = 0), это равновесие.
-        Но чуть дунешь — и он упадёт! Так же и с зарядами: если ты слегка толкнул частицу в разрешённом направлении и новая сила
-        <strong>возвращает</strong> её обратно — равновесие <strong>устойчиво</strong>; если <strong>уносит ещё дальше</strong> — <strong>неустойчиво</strong>!
-      </p>
-
-      <!-- ИНТЕРАКТИВ 3: ДВЕ ВКЛАДКИ (УСТОЙЧИВОСТЬ + ШАРИКИ НА НИТЯХ) -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-wrap gap-2 mb-4">
-          <button type="button" data-m3="stab" class="m3-tab text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border transition tab-btn-active">
-            🎯 1. Устойчивость равновесия (таскай заряд!)
-          </button>
-          <button type="button" data-m3="pend" class="m3-tab text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">
-            🪢 2. Шарики на нитях (механика + Кулон)
-          </button>
-        </div>
-
-        <!-- Вкладка 1: Устойчивость -->
-        <div id="m3-stab-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-7">
-            <canvas id="stab-canvas" class="sim-canvas draggable-canvas border border-slate-200"></canvas>
-            <div class="text-[11px] text-slate-500 mt-1.5 px-1">Хватай средний шарик мышкой или пальцем и двигай вдоль стержня!</div>
-          </div>
-          <div class="lg:col-span-5 space-y-3">
-            <div class="flex gap-2">
-              <button id="stab-pos-btn" type="button" class="flex-1 text-xs font-bold py-2 px-3 rounded-xl border transition tab-btn-active">Подвижный: +q</button>
-              <button id="stab-neg-btn" type="button" class="flex-1 text-xs font-bold py-2 px-3 rounded-xl border border-slate-300 bg-white text-slate-700 transition">Подвижный: −q</button>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl p-3">
-              <div class="flex justify-between text-xs font-bold text-navy mb-1">
-                <label for="stab-q2">Правый закреплённый заряд <i>Q</i><sub>2</sub>:</label>
-                <span id="stab-q2-val" class="text-ocean">+4Q</span>
-              </div>
-              <input id="stab-q2" type="range" min="1" max="9" step="1" value="4" class="nice-range w-full" />
-              <div class="text-[11px] text-slate-500 mt-1">Левый заряд зафиксирован: <i>Q</i><sub>1</sub> = +1<i>Q</i>. Точка равновесия: <i>x</i> = <i>L</i> / (1 + √<i>Q</i><sub>2</sub>)</div>
-            </div>
-            <div id="stab-msg" class="text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl p-3.5 leading-relaxed">
-              <strong>Позиция равновесия!</strong> Сдвинь шарик +<i>q</i> чуть вправо: правый заряд окажется ближе и толкнёт сильнее влево — вернёт назад! Значит, вдоль стержня равновесие <strong>устойчиво</strong>.
-            </div>
-          </div>
-        </div>
-
-        <!-- Вкладка 2: Шарики на нитях -->
-        <div id="m3-pend-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-7">
-            <canvas id="pend-canvas" class="sim-canvas border border-slate-200"></canvas>
-          </div>
-          <div class="lg:col-span-5 space-y-3">
-            <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
-              <div>
-                <div class="flex justify-between text-xs font-bold text-navy mb-1">
-                  <label for="pend-q">Заряд шариков <i>q</i>:</label>
-                  <span id="pend-q-val" class="text-amber-700">2,0 мкКл</span>
-                </div>
-                <input id="pend-q" type="range" min="0.4" max="4.5" step="0.1" value="2.0" class="nice-range amber w-full" />
-              </div>
-              <div>
-                <div class="flex justify-between text-xs font-bold text-navy mb-1">
-                  <label for="pend-m">Масса каждого шарика <i>m</i>:</label>
-                  <span id="pend-m-val" class="text-ocean">10 г</span>
-                </div>
-                <input id="pend-m" type="range" min="4" max="30" step="1" value="10" class="nice-range w-full" />
-              </div>
-            </div>
-
-            <div class="bg-navy text-white rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5">
-              <div class="flex justify-between"><span class="text-sky-200">Угол отклонения <i>α</i>:</span><strong id="pend-ang">21,5°</strong></div>
-              <div class="flex justify-between"><span class="text-sky-200">Расстояние <i>r</i> = 2<i>ℓ</i> sin <i>α</i>:</span><strong id="pend-r">0,37 м</strong></div>
-              <div class="flex justify-between"><span class="text-sky-200">Сила тяжести <i>mg</i>:</span><strong id="pend-mg">0,10 Н</strong></div>
-              <div class="flex justify-between"><span class="text-sky-200">Сила Кулона <i>F</i><sub>К</sub> = <i>mg</i> tg <i>α</i>:</span><strong id="pend-fk" class="text-amber-300">0,04 Н</strong></div>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Видишь фокус? По вертикали <i>T</i> cos <i>α</i> = <i>mg</i>, по горизонтали <i>T</i> sin <i>α</i> = <i>F</i><sub>К</sub>.
-              Поделили второе на первое — натяжение <i>T</i> исчезло, осталось <strong>tg <i>α</i> = <i>F</i><sub>К</sub> / (<i>mg</i>)</strong>!
+            <div class="stage-label"><span class="stage-dot"></span>Шаг 2 · Что происходит в реальном электричестве</div>
+            <p class="prose-text">
+              Вещество состоит из атомов. В центре атома сидит тяжёлое <strong>положительное ядро</strong> (протоны) — оно намертво встроено в решётку твёрдого тела и никуда не бегает.
+              А вокруг кружатся в тысячи раз более лёгкие <strong>отрицательные электроны</strong>.
+              Когда ты трёшь линейку о свитер, часть электронов срывается со свитера и перескакивает на линейку.
+              На линейке возникает <em>избыток</em> электронов (она становится отрицательной), на свите — <em>нехватка</em> (он становится положительным).
+            </p>
+            <p class="prose-text">
+              При этом разные материалы обращаются с электронами по-разному:
+              в <strong>проводнике (металле)</strong> внешние электроны «отпущены на свободу» и свободно перемещаются по всему куску металла;
+              в <strong>диэлектрике (пластике, стекле, резине)</strong> электроны крепко привязаны к своим атомам — они могут лишь слегка сместиться внутри молекулы.
             </p>
           </div>
-        </div>
-      </div>
 
-      <!-- АРСЕНАЛ И ГРАБЛИ -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-        <div class="callout callout-tip !m-0">
-          <div class="callout-title">🧰 Арсенал олимпиадника</div>
-          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li><strong>Сначала знаки — потом числа:</strong> до вычислений определи стрелку силы (притяжение или отталкивание) на <em>конкретное</em> тело.</li>
-            <li><strong>Контакт = два шага:</strong> (1) сложи заряды со знаками; (2) подели поровну между одинаковыми проводящими шариками.</li>
-            <li><strong>Раздельные диаграммы:</strong> для каждого тела — свои силы. Пара сил по 3-му закону Ньютона действует на <em>разные</em> тела!</li>
-            <li><strong>Дели уравнения в нитях:</strong> деление горизонтальной проекции на вертикальную мгновенно убивает неизвестное натяжение <i>T</i>.</li>
-          </ol>
-        </div>
-        <div class="callout callout-warn !m-0">
-          <div class="callout-title">⚠️ Осторожно, грабли!</div>
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li><strong>Складывать модули сил вместо векторов:</strong> две силы по <i>F</i> под углом 90° дают <i>F</i>√2, а под 120° — ровно <i>F</i>!</li>
-            <li><strong>Терять знак при касании:</strong> +5<i>q</i> и −<i>q</i> дают +4<i>q</i>, а не +6<i>q</i>!</li>
-            <li><strong>Путать равновесие и устойчивость:</strong> Σ<i>F</i> = 0 ещё не значит устойчивость — всегда мысленно чуть сдвинь тело!</li>
-            <li><strong>Механически делить на <i>ε</i>:</strong> формула <i>k|q₁q₂|/(εr²)</i> работает, только когда диэлектрик <em>однороден и заполняет всё пространство</em> вокруг зарядов.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+          <!-- ИНТЕРАКТИВ 0: ЛАБОРАТОРИЯ МИКРОМИРА -->
+          <div class="sim-box">
+            <div class="sim-goal">
+              <strong>Эксперимент 1:</strong> сначала нажми <em>«Потереть о свитер»</em> — увидишь, что ядра стоят на месте, двигаются только электроны, а сумма зарядов всегда остаётся 0.
+              Затем переключи вкладку на <em>«Металл vs Пластик»</em> и поднеси внешний плюс.
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button type="button" data-micro="rub" class="micro-tab tab-btn text-xs font-bold px-3 py-1.5 rounded-lg tab-btn-active">1. Трение (линейка + свитер)</button>
+              <button type="button" data-micro="mat" class="micro-tab tab-btn text-xs font-bold px-3 py-1.5 rounded-lg">2. Металл против пластика</button>
+            </div>
 
-    <!-- ==================== ОСТАНОВИСЬ И ПОДУМАЙ ==================== -->
-    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
-      <h2 class="text-xl font-extrabold text-navy mb-1">🤔 Остановись и подумай (проверка модели)</h2>
-      <p class="text-xs sm:text-sm text-slate-500 mb-4">Попробуй ответить в уме, прежде чем нажимать кнопку проверки.</p>
+            <!-- Режим 1: Трение -->
+            <div id="micro-rub-panel" class="space-y-3">
+              <canvas id="micro-rub-canvas" class="sim-canvas"></canvas>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                  <button id="rub-btn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-ocean hover:bg-sky-700 text-white transition">Потереть (+1 проход)</button>
+                  <button id="rub-reset-btn" type="button" class="tab-btn text-xs font-semibold px-3 py-2 rounded-lg">Сбросить</button>
+                </div>
+                <div class="flex flex-wrap gap-3 text-xs font-bold">
+                  <span class="text-amber-700">Свитер: <span id="rub-q-sw">0</span></span>
+                  <span class="text-ocean">Линейка: <span id="rub-q-ru">0</span></span>
+                  <span class="text-emerald-700">Сумма: <span id="rub-q-sum">0</span></span>
+                </div>
+              </div>
+            </div>
 
-      <div class="space-y-3">
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <p class="text-sm font-semibold text-navy">Вопрос 1. Два одинаковых металлических шарика имеют заряды +7<i>q</i> и −3<i>q</i>. Их соединили проводом и разъединили. Может ли один из них остаться отрицательным?</p>
-          <button type="button" data-spoiler-btn="d1-q1" class="mt-2.5 text-xs font-bold text-ocean hover:underline">Проверить себя (показать ответ) ▼</button>
-          <div id="d1-q1" class="answer-body mt-2.5 pt-2.5 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
-            <strong>Нет!</strong> Суммарный заряд системы равен +7<i>q</i> + (−3<i>q</i>) = +4<i>q</i>. Одинаковые проводники разделят его поровну: по <strong>+2<i>q</i></strong> на каждый. Оба станут положительными.
+            <!-- Режим 2: Металл vs Пластик -->
+            <div id="micro-mat-panel" class="hidden space-y-3">
+              <canvas id="micro-mat-canvas" class="sim-canvas"></canvas>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                  <button type="button" data-mat="metal" class="mat-btn tab-btn text-xs font-bold px-3 py-1.5 rounded-lg tab-btn-active">Проводник (металл)</button>
+                  <button type="button" data-mat="plastic" class="mat-btn tab-btn text-xs font-bold px-3 py-1.5 rounded-lg">Диэлектрик (пластик)</button>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-navy cursor-pointer">
+                  <input id="mat-ext-charge" type="checkbox" checked class="accent-[#1B365D]" />
+                  <span>Поднести слева заряд +Q</span>
+                </label>
+              </div>
+              <p id="mat-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
           </div>
-        </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <p class="text-sm font-semibold text-navy">Вопрос 2. Два одинаковых положительных заряда закреплены на концах гладкой спицы. Посередине надет подвижный положительный шарик. Если чуть сдвинуть его вправо, куда направится результирующая сила?</p>
-          <button type="button" data-spoiler-btn="d1-q2" class="mt-2.5 text-xs font-bold text-ocean hover:underline">Проверить себя (показать ответ) ▼</button>
-          <div id="d1-q2" class="answer-body mt-2.5 pt-2.5 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
-            <strong>Влево (назад в центр)!</strong> Правый заряд оказался ближе → его отталкивание влево резко усилилось (1/<i>r</i>²!), а левый стал дальше и слабее. Это возвращающая сила — равновесие вдоль спицы устойчиво.
+          <div class="callout callout-theory">
+            <div class="callout-title">Строгая теория · Квантование и закон сохранения заряда</div>
+            <div class="formula-box">
+              <i>q</i> = <i>N · e</i> &nbsp;(<i>e</i> ≈ 1,6 · 10<sup>−19</sup> Кл), &nbsp;&nbsp;&nbsp;
+              <i>q</i><sub>1</sub> + <i>q</i><sub>2</sub> + … + <i>q<sub>n</sub></i> = const
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <li><strong><button data-term="квантование">Квантование</button>:</strong> любой электрический заряд в природе кратен элементарному заряду <i>e</i> (у электрона −<i>e</i>, у протона +<i>e</i>). Единица СИ — <strong>кулон (Кл)</strong>.</li>
+              <li><strong>Закон сохранения заряда:</strong> в электрически замкнутой системе (куда заряды не притекают извне и не утекают наружу) алгебраическая сумма всех зарядов <em>с учётом знаков</em> остаётся постоянной.</li>
+            </ul>
           </div>
-        </div>
+        </section>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <p class="text-sm font-semibold text-navy">Вопрос 3. На шарик действуют две кулоновские силы одинакового модуля <i>F</i> под углом 120° друг к другу. Будет ли сумма равна нулю? А если угол 180°?</p>
-          <button type="button" data-spoiler-btn="d1-q3" class="mt-2.5 text-xs font-bold text-ocean hover:underline">Проверить себя (показать ответ) ▼</button>
-          <div id="d1-q3" class="answer-body mt-2.5 pt-2.5 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
-            <strong>Нет, не ноль!</strong> При угле 120° две равные стороны и диагональ параллелограмма образуют два равносторонних треугольника — результирующая сила имеет модуль ровно <strong><i>F</i></strong>! А вот при 180° силы смотрят точно навстречу, и сумма равна <strong>0</strong>.
+        <!-- ==================== 2. КАСАНИЕ МЕТАЛЛИЧЕСКИХ ШАРИКОВ ==================== -->
+        <section id="sec-touch" data-toc="2. Касание шариков" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">2</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Что происходит при касании металлических шариков?</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Симметрия, перетекание заряда и смена притяжения на отталкивание</p>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== 4. ОПОРНЫЕ ЗАДАЧИ А И Б ==================== -->
-    <section id="sec-tasks" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
-      <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">4</span>
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-navy">Две опорные задачи с полным разбором</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Учимся видеть идею («Мысли вслух») и оформлять на 5/5 для жюри МИФИ</p>
-        </div>
-      </div>
+          <div class="story-only">
+            <div class="stage-label"><span class="stage-dot"></span>Простой образ → реальность</div>
+            <p class="prose-text">
+              Представь две абсолютно одинаковые комнаты, соединённые дверью. В одной толпа из 10 человек, в другой пусто.
+              Как только откроешь дверь, люди естественным образом разойдутся поровну — по 5 в каждую комнату, чтобы нигде не было теснее.
+              Точно так же ведут себя свободные заряды в двух <strong>одинаковых металлических шариках</strong>: при касании (или соединении проводом)
+              часть плюсов и минусов взаимно нейтрализуется, а оставшийся избыток делится строго пополам.
+            </p>
+          </div>
 
-      <!-- ЗАДАЧА А -->
-      <article class="border border-slate-200 rounded-2xl p-5 bg-slate-50/60 space-y-3">
-        <div class="inline-block text-xs font-extrabold uppercase tracking-wider bg-ocean text-white px-2.5 py-1 rounded-lg">Задача А • Касание и смена знака силы</div>
-        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
-          <strong>Условие.</strong> Два одинаковых маленьких металлических шарика находятся на расстоянии <i>r</i> друг от друга. Их заряды равны +5<i>q</i> и −<i>q</i>.
-          Шарики на короткое время соединяют тонким проводником, затем проводник убирают (расстояние снова <i>r</i>).
-          Найди отношение конечного модуля силы взаимодействия к начальному и укажи характер взаимодействия до и после.
-        </p>
-        <div class="callout callout-hood !my-2">
-          <div class="callout-title">💭 Мысли вслух (как догадаться)</div>
-          <p class="text-xs sm:text-sm text-slate-700">
-            Не бросайся сразу писать закон Кулона! Контакт — это отдельная физическая стадия. Сначала найди новые заряды через сохранение + симметрию,
-            и только потом сравнивай силы. Проверь знаки: до контакта были + и − (притяжение), после могут стать оба + (отталкивание).
-          </p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
-          <div class="font-extrabold text-navy">Образец чистовика для жюри МИФИ:</div>
-          <p>1. <strong>Модель:</strong> шарики одинаковые проводящие, после разъединения считаем их точечными.</p>
-          <p>2. <strong>Закон сохранения заряда:</strong> <i>q</i><sub>Σ</sub> = +5<i>q</i> + (−<i>q</i>) = +4<i>q</i>.</p>
-          <p>3. <strong>Симметрия одинаковых шариков:</strong> после контакта <i>q′</i><sub>1</sub> = <i>q′</i><sub>2</sub> = <i>q</i><sub>Σ</sub> / 2 = +2<i>q</i>. Значит, до контакта шарики <em>притягивались</em>, после — <em>отталкиваются</em>.</p>
-          <p>4. <strong>Закон Кулона:</strong> <i>F</i><sub>0</sub> = <i>k</i>·|(+5<i>q</i>)(−<i>q</i>)| / <i>r</i>² = 5<i>kq</i>² / <i>r</i>²; &nbsp; <i>F</i><sub>1</sub> = <i>k</i>·(2<i>q</i>)(2<i>q</i>) / <i>r</i>² = 4<i>kq</i>² / <i>r</i>².</p>
-          <p>5. <strong>Отношение и проверка:</strong> <i>F</i><sub>1</sub> / <i>F</i><sub>0</sub> = <strong>4/5 = 0,8</strong> (безразмерно; <i>k, q, r</i> сократились).</p>
-          <p class="font-bold text-navy pt-1">Ответ: F₁ / F₀ = 4/5; до контакта притягиваются, после — отталкиваются.</p>
-        </div>
-      </article>
+          <!-- УГАДАЙ ДО КЛИКА -->
+          <div class="predict-box" data-predict data-explain="Суммарный заряд равен +5q + (−1q) = +4q. Одинаковые металлические шарики поделят его поровну: по +2q на каждый. Оба станут положительными и начнут отталкиваться!">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Угадай до эксперимента</div>
+            <p class="text-sm font-semibold text-navy mb-2.5">Два одинаковых металлических шарика с зарядами +5<i>q</i> и −1<i>q</i> соединили проводом. Что они будут делать после разъединения?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-predict-opt="wrong" class="predict-opt">Притягиваться ещё сильнее</button>
+              <button type="button" data-predict-opt="correct" class="predict-opt">Отталкиваться (оба станут +2q)</button>
+              <button type="button" data-predict-opt="wrong" class="predict-opt">Останутся при своих знаках</button>
+            </div>
+            <div data-predict-feedback class="hidden mt-2.5 text-xs text-slate-700 leading-relaxed"></div>
+          </div>
 
-      <!-- ЗАДАЧА Б -->
-      <article class="border border-slate-200 rounded-2xl p-5 bg-slate-50/60 space-y-3">
-        <div class="inline-block text-xs font-extrabold uppercase tracking-wider bg-navy text-white px-2.5 py-1 rounded-lg">Задача Б • Два заряженных шарика на нитях</div>
-        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
-          <strong>Условие.</strong> Два одинаковых маленьких шарика массой <i>m</i> и зарядом <i>q</i> одного знака подвешены к одной точке на невесомых нитях длиной <i>ℓ</i>.
-          В равновесии каждая нить образует угол <i>α</i> с вертикалью. Найди заряд <i>q</i> через <i>m, ℓ, α, g</i> и <i>k</i>.
-        </p>
-        <div class="callout callout-hood !my-2">
-          <div class="callout-title">💭 Мысли вслух (как догадаться)</div>
-          <p class="text-xs sm:text-sm text-slate-700">
-            Из симметрии шарики на одной высоте, значит сила Кулона строго горизонтальна! Выдели <strong>один</strong> правый шарик: на него действуют три силы (<i>mg</i> вниз, <i>F</i><sub>К</sub> вправо, натяжение <i>T</i> по нити).
-            Чтобы не возиться с неизвестным <i>T</i>, запиши две проекции и подели их друг на друга. Не забудь, что расстояние между шариками равно <strong>удвоенному</strong> отклонению одного шарика: <i>r</i> = 2<i>ℓ</i> sin <i>α</i>!
-          </p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
-          <div class="font-extrabold text-navy">Образец чистовика для жюри МИФИ:</div>
-          <p>1. <strong>Модель:</strong> равновесие (<i>a</i> = 0), шарики точечные и симметричны, силы Кулона горизонтальны.</p>
-          <p>2. <strong>Уравнения равновесия для правого шарика:</strong> вертикаль <i>T</i> cos <i>α</i> = <i>mg</i>; горизонталь <i>T</i> sin <i>α</i> = <i>F</i><sub>К</sub>.</p>
-          <p>3. <strong>Исключаем натяжение:</strong> делим второе на первое ⇒ <i>F</i><sub>К</sub> = <i>mg</i> tg <i>α</i>.</p>
-          <p>4. <strong>Геометрия и Кулон:</strong> <i>r</i> = 2<i>ℓ</i> sin <i>α</i> ⇒ <i>k q</i>² / (4<i>ℓ</i>² sin² <i>α</i>) = <i>mg</i> tg <i>α</i>.</p>
-          <p>5. <strong>Выражаем <i>q</i>:</strong> <i>q</i> = 2<i>ℓ</i> sin <i>α</i> · √(<i>mg</i> tg <i>α</i> / <i>k</i>).</p>
-          <p>6. <strong>Детектор лжи:</strong> при <i>α</i> → 0 получаем <i>q</i> → 0 (логично!). Размерность: [<i>ℓ</i>]·√([Н]/[Н·м²/Кл²]) = м · (Кл/м) = Кл — всё сошлось! <a href="math-toolkit.html#sec-checks" class="math-ref">📐 Как проверять</a></p>
-          <p class="font-bold text-navy pt-1">Ответ: q = 2ℓ sin α · √(mg tg α / k).</p>
-        </div>
-      </article>
-    </section>
+          <!-- ИНТЕРАКТИВ 1: КАСАНИЕ ШАРИКОВ -->
+          <div class="sim-box">
+            <div class="sim-goal">
+              <strong>Эксперимент 2:</strong> нажми <em>«Соединить проводом»</em> для значений +5<i>q</i> и −1<i>q</i>, затем попробуй подобрать такие заряды, чтобы после контакта сила взаимодействия исчезла совсем (<i>F</i> = 0).
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button id="touch-btn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-ocean hover:bg-sky-700 text-white transition">Соединить проводом</button>
+              <button id="touch-reset-btn" type="button" class="tab-btn text-xs font-semibold px-3 py-2 rounded-lg">Сбросить</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-7">
+                <canvas id="touch-canvas" class="sim-canvas"></canvas>
+              </div>
+              <div class="md:col-span-5 space-y-3">
+                <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                      <label for="t-q1">Начальный <i>q</i><sub>1</sub>:</label>
+                      <span id="t-q1-val" class="text-amber-700">+5q</span>
+                    </div>
+                    <input id="t-q1" type="range" min="-8" max="8" step="1" value="5" class="nice-range amber w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                      <label for="t-q2">Начальный <i>q</i><sub>2</sub>:</label>
+                      <span id="t-q2-val" class="text-ocean">−1q</span>
+                    </div>
+                    <input id="t-q2" type="range" min="-8" max="8" step="1" value="-1" class="nice-range w-full" />
+                  </div>
+                </div>
+                <div class="bg-navy text-white rounded-xl p-3 text-xs space-y-1.5">
+                  <div class="flex justify-between"><span class="text-sky-200">Сумма <i>q</i><sub>1</sub> + <i>q</i><sub>2</sub>:</span><strong id="t-sum">+4q</strong></div>
+                  <div class="flex justify-between"><span class="text-sky-200">Сила ДО:</span><strong id="t-f0">5,0</strong></div>
+                  <div class="flex justify-between"><span class="text-sky-200">Сила ПОСЛЕ:</span><strong id="t-f1" class="text-emerald-300">4,0</strong></div>
+                  <div class="pt-1.5 border-t border-white/15 flex justify-between text-sm">
+                    <span class="text-sky-200 font-bold"><i>F</i><sub>после</sub> / <i>F</i><sub>до</sub>:</span>
+                    <strong id="t-ratio">0,80</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-    <!-- ==================== 5. САМОСТОЯТЕЛЬНАЯ ПРАКТИКА ==================== -->
-    <section id="sec-practice" class="bg-white rounded-3xl shadow-sm border border-amber-300 p-5 sm:p-8 space-y-5">
-      <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center shrink-0">5</span>
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-navy">Самостоятельная практика (2 реальные олимпиадные задачи)</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Без ответов и спойлеров — решай на листочке и отмечай пункты самопроверки!</p>
-        </div>
-      </div>
+          <div class="callout callout-theory">
+            <div class="callout-title">Строгая теория · Контакт двух проводящих шариков</div>
+            <div class="formula-box">
+              <i>q′</i><sub>1</sub> = <i>q′</i><sub>2</sub> = <span class="frac"><span><i>q</i><sub>1</sub> + <i>q</i><sub>2</sub></span><span>2</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>Граница применимости:</strong> деление ровно пополам верно <em>только для двух одинаковых проводящих шаров</em> вдали от других зарядов.
+              Если радиусы разные (<i>R</i><sub>1</sub> ≠ <i>R</i><sub>2</sub>), заряд распределится пропорционально радиусам (это выведем в Дне 4 через потенциалы). Для диэлектриков формула не работает вообще.
+            </p>
+          </div>
+        </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Задача 1 -->
-        <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">Задача 1 • Колечко на заряженной нити</div>
-            <div class="text-[11px] text-slate-500 mb-2">Всесибирская олимпиада школьников, 2017 г., 10 класс (Яковлев, 3.1.1)</div>
+        <!-- ==================== 3. ЗАКОН КУЛОНА В ВАКУУМЕ ==================== -->
+        <section id="sec-coulomb" data-toc="3. Закон Кулона (вакуум)" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">3</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Закон Кулона в вакууме: откуда 1/<i>r</i>², буква <i>k</i> и <i>ε</i>₀</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Геометрия трёхмерного пространства и честный смысл констант</p>
+            </div>
+          </div>
+
+          <div class="story-only">
+            <div class="stage-label"><span class="stage-dot"></span>Шаг 1 · Простая идея (почему именно 1/r²?)</div>
+            <p class="prose-text">
+              Представь точечную лампочку в пустой комнате: от неё во все стороны равномерно летят лучи света.
+              Окружи лампочку мысленной сферой радиуса <i>r</i> — все лучи протыкают её площадь <strong><i>S</i> = 4<i>πr</i>²</strong>.
+              Отойдём в <strong>2 раза</strong> дальше (сфера радиуса 2<i>r</i>). Лучей осталось столько же, но площадь сферы выросла в <strong>2² = 4 раза</strong>!
+              Влияние размазалось в 4 раза реже — значит, и толчок на второй заряд ослаб ровно в 4 раза.
+            </p>
+
+            <div class="stage-label"><span class="stage-dot"></span>Шаг 2 · Как это открыли и зачем нужны k и ε₀</div>
+            <p class="prose-text">
+              Закон Кулона не «вывели» на бумаге — в 1785 году Шарль Кулон измерил его на крутильных весах с тончайшей серебряной нитью и обнаружил,
+              что сила пропорциональна каждому заряду и обратно пропорциональна квадрату расстояния: <i>F</i> ∝ |<i>q</i><sub>1</sub><i>q</i><sub>2</sub>|/<i>r</i>².
+            </p>
+            <p class="prose-text">
+              <strong>Откуда взялась буква <i>k</i>?</strong> Люди придумали метры, ньютоны и кулоны независимо. Два заряда по 1 Кл на расстоянии 1 м в пустоте
+              толкаются с гигантской силой 8,99 · 10⁹ Н. Поэтому <strong><i>k</i> ≈ 9 · 10⁹ Н·м²/Кл²</strong> — это просто «курс обмена валют» (перевод единиц в СИ).
+            </p>
+            <p class="prose-text">
+              <strong>А зачем тогда писать <i>k</i> = 1/(4<i>πε</i>₀)?</strong> Подставь это в закон Кулона — и в знаменателе прямо перед глазами окажется
+              <strong>площадь сферы 4<i>πr</i>²</strong>! Физики заранее вынесли геометрическое 4<i>π</i> в закон Кулона, чтобы в более глубоких законах
+              (закон Гаусса и конденсаторы) это 4<i>π</i> идеально сокращалось. Буква <strong><i>ε</i>₀ ≈ 8,85 · 10<sup>−12</sup> Ф/м</strong> — просто перевёрнутый и очищенный от 4<i>π</i> коэффициент перевода единиц.
+            </p>
+          </div>
+
+          <div class="callout callout-theory">
+            <div class="callout-title">Строгая теория · Закон Кулона в вакууме</div>
+            <div class="formula-box">
+              <i>F</i> = <i>k</i> · <span class="frac"><span>|<i>q</i><sub>1</sub> <i>q</i><sub>2</sub>|</span><span><i>r</i><sup>2</sup></span></span>
+              &nbsp;=&nbsp;
+              <span class="frac"><span>1</span><span>4<i>πε</i><sub>0</sub></span></span> · <span class="frac"><span>|<i>q</i><sub>1</sub> <i>q</i><sub>2</sub>|</span><span><i>r</i><sup>2</sup></span></span>
+              <div class="formula-caption">k ≈ 8,99 · 10⁹ Н·м²/Кл², &nbsp; ε₀ ≈ 8,85 · 10⁻¹² Кл²/(Н·м²) = Ф/м</div>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <li><strong>Направление:</strong> сила действует вдоль прямой, соединяющей заряды; одноимённые заряды отталкиваются, разноимённые притягиваются. По 3-му закону Ньютона <span class="vec">F</span><sub>12</sub> = −<span class="vec">F</span><sub>21</sub>.</li>
+              <li><strong>Границы применимости:</strong> (1) заряды <em>точечные</em> (размеры тел много меньше расстояния <i>r</i>) или представляют собой равномерно заряженные сферы; (2) заряды <em>неподвижны</em> (электростатика); (3) между ними <em>вакуум</em> (или воздух, где поправка меньше 0,06%).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== 4. ДИЭЛЕКТРИК И «МИНУСОВАЯ ШУБА» ε ==================== -->
+        <section id="sec-dielectric" data-toc="4. Диэлектрик и «шуба» ε" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">4</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Диэлектрик и «минусовая шуба»: физический смысл <i>ε</i></h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Почему масло, стекло и вода ослабляют электрическую силу (и почему в воде растворяется соль)</p>
+            </div>
+          </div>
+
+          <div class="story-only">
+            <div class="stage-label"><span class="stage-dot"></span>От образа к реальным молекулам</div>
+            <p class="prose-text">
+              Опустим заряды +<i>Q</i> и +<i>q</i> из пустоты в чистую воду или масло. Свободных электронов в диэлектрике нет — они сидят на коротком поводке внутри своих молекул.
+              Но у каждой молекулы всё равно есть плюсовой и минусовой бока! Как только рядом появляется +<i>Q</i>, молекулы среды разворачиваются к нему
+              <strong>минусовыми боками</strong> (это называется <button data-term="поляризация">поляризацией</button>).
+              Вокруг +<i>Q</i> вырастает плотная <strong>«минусовая шуба»</strong> из чужих молекул, которая частично гасит его действие на дальние заряды.
+            </p>
+            <p class="prose-text">
+              <em>Где работает в реальном мире:</em> кристалл поваренной соли (NaCl) держится на мощном притяжении ионов Na⁺ и Cl⁻.
+              В воде (<strong><i>ε</i> ≈ 81</strong>) полярные молекулы облепляют каждый ион и <strong>ослабляют притяжение в 81 раз</strong> — после этого обычная тепловая толкотня легко разваливает кристалл.
+            </p>
+          </div>
+
+          <!-- ИНТЕРАКТИВ 2: ШУБА ДИЭЛЕКТРИКА -->
+          <div class="sim-box">
+            <div class="sim-goal">
+              <strong>Эксперимент 3:</strong> переключи среду с <em>«Вакуума»</em> на <em>«Воду (ε = 81)»</em> — посмотри, как молекулы выстраиваются минусами к +<i>Q</i>.
+              Затем поставь вакуум и увеличь расстояние до <i>r</i> = 2,0 <i>r</i>₀ — убедись, что сила упала ровно до 25% (в 4 раза).
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <button type="button" data-eps="1" data-env="Вакуум" class="env-btn tab-btn text-xs font-bold px-3 py-1.5 rounded-lg tab-btn-active">Вакуум (ε = 1)</button>
+              <button type="button" data-eps="2" data-env="Масло" class="env-btn tab-btn text-xs font-bold px-3 py-1.5 rounded-lg">Масло (ε = 2)</button>
+              <button type="button" data-eps="6" data-env="Стекло" class="env-btn tab-btn text-xs font-bold px-3 py-1.5 rounded-lg">Стекло (ε = 6)</button>
+              <button type="button" data-eps="81" data-env="Вода" class="env-btn tab-btn text-xs font-bold px-3 py-1.5 rounded-lg">Вода (ε = 81)</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-7">
+                <canvas id="coulomb-canvas" class="sim-canvas"></canvas>
+              </div>
+              <div class="md:col-span-5 space-y-3">
+                <div class="bg-white border border-slate-200 rounded-xl p-3">
+                  <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                    <label for="c-dist">Расстояние <i>r</i>:</label>
+                    <span id="c-dist-val" class="text-amber-700">1,0 r₀</span>
+                  </div>
+                  <input id="c-dist" type="range" min="1.0" max="3.0" step="0.1" value="1.0" class="nice-range amber w-full" />
+                </div>
+                <div class="bg-navy text-white rounded-xl p-3 text-xs space-y-1.5">
+                  <div class="flex justify-between"><span class="text-sky-200">Среда:</span><strong id="c-env-name">Вакуум (ε = 1)</strong></div>
+                  <div class="flex justify-between"><span class="text-sky-200">От расстояния <i>r</i>²:</span><strong id="c-r-drop">÷ 1,0</strong></div>
+                  <div class="flex justify-between"><span class="text-sky-200">От «шубы» <i>ε</i>:</span><strong id="c-eps-drop">÷ 1</strong></div>
+                  <div class="pt-1.5 border-t border-white/15 flex justify-between text-sm">
+                    <span class="text-sky-200 font-bold">Итоговая сила:</span>
+                    <strong id="c-force-out" class="text-emerald-300">100%</strong>
+                  </div>
+                </div>
+                <p id="c-env-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-theory">
+            <div class="callout-title">Строгая теория · Закон Кулона в однородном диэлектрике</div>
+            <div class="formula-box">
+              <i>F</i><sub>в среде</sub> = <span class="frac"><span><i>F</i><sub>вакуум</sub></span><span><i>ε</i></span></span>
+              = <span class="frac"><span><i>k</i> · |<i>q</i><sub>1</sub> <i>q</i><sub>2</sub>|</span><span><i>ε</i> · <i>r</i><sup>2</sup></span></span>
+              <div class="formula-caption">ε ≥ 1 — безразмерная диэлектрическая проницаемость среды (показывает, во сколько раз среда ослабляет взаимодействие)</div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>Важная граница применимости:</strong> просто поделить формулу на <i>ε</i> можно <em>только тогда, когда однородный диэлектрик заполняет всё пространство вокруг зарядов</em> (например, шарики целиком погружены в большой бак с маслом). Если между зарядами вставлена лишь тонкая пластинка стекла — формула <i>k|q₁q₂|/(εr²)</i> неверна!
+            </p>
+          </div>
+        </section>
+
+        <!-- ==================== 5. СУПЕРПОЗИЦИЯ, УСТОЙЧИВОСТЬ И МЕХАНИКА ==================== -->
+        <section id="sec-eq" data-toc="5. Суперпозиция и механика" class="chapter-card">
+          <div class="sec-header">
+            <span class="sec-num">5</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Суперпозиция, устойчивость и связка с механикой</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Сложение сил от многих зарядов, проверка малым сдвигом и шарики на нитях</p>
+            </div>
+          </div>
+
+          <div class="story-only">
+            <p class="prose-text">
+              Если вокруг твоего заряда сидят ещё несколько зарядов, работает принцип <button data-term="суперпозиция">суперпозиции</button>:
+              каждый сосед действует так, словно остальных нет, а в конце все стрелки сил складываются <strong>как векторы</strong>.
+              <a href="math-toolkit.html#sec-vectors" class="math-ref">Освежить векторы</a>
+            </p>
+            <p class="prose-text">
+              Не путай <strong>равновесие</strong> и <strong>устойчивость</strong>! Карандаш можно поставить на остриё — сумма сил равна нулю (это равновесие),
+              но малейший толчок уронит его. Чтобы проверить устойчивость, мысленно чуть сдвинь заряд: если новая сила <strong>возвращает</strong> его обратно — равновесие устойчиво;
+              если <strong>уносит ещё дальше</strong> — неустойчиво.
+            </p>
+          </div>
+
+          <!-- УГАДАЙ ДО КЛИКА -->
+          <div class="predict-box" data-predict data-explain="При сдвиге отрицательного шарика −q вправо он оказывается ближе к правому плюсу (+4Q). Притяжение вправо резко растёт (как 1/r²!) и уносит шарик с концами — равновесие неустойчиво!">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Угадай до эксперимента</div>
+            <p class="text-sm font-semibold text-navy mb-2.5">Между двумя закреплёнными плюсами (+<i>Q</i> и +4<i>Q</i>) на гладкой спице поместили <strong>отрицательный</strong> шарик −<i>q</i> в точке, где Σ<i>F</i> = 0. Если чуть сдвинуть его вправо, что произойдёт?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-predict-opt="wrong" class="predict-opt">Вернётся обратно в точку равновесия</button>
+              <button type="button" data-predict-opt="correct" class="predict-opt">Улетит вправо к правому заряду</button>
+              <button type="button" data-predict-opt="wrong" class="predict-opt">Останется стоять на новом месте</button>
+            </div>
+            <div data-predict-feedback class="hidden mt-2.5 text-xs text-slate-700 leading-relaxed"></div>
+          </div>
+
+          <!-- ИНТЕРАКТИВ 3: УСТОЙЧИВОСТЬ И ШАРИКИ НА НИТЯХ -->
+          <div class="sim-box">
+            <div class="sim-goal">
+              <strong>Эксперимент 4:</strong> (1) потаскай подвижный шарик вдоль спицы при +<i>q</i> и при −<i>q</i>;
+              (2) перейди на вкладку <em>«Шарики на нитях»</em> и посмотри, как меняются угол <i>α</i> и треугольник сил <i>mg</i>, <i>F</i><sub>К</sub>, <i>T</i>.
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button type="button" data-m3="stab" class="m3-tab tab-btn text-xs font-bold px-3 py-1.5 rounded-lg tab-btn-active">1. Устойчивость на спице</button>
+              <button type="button" data-m3="pend" class="m3-tab tab-btn text-xs font-bold px-3 py-1.5 rounded-lg">2. Шарики на нитях (механика)</button>
+            </div>
+
+            <div id="m3-stab-panel" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-7">
+                <canvas id="stab-canvas" class="sim-canvas draggable-canvas"></canvas>
+                <div class="text-[11px] text-slate-500 mt-1">Хватай средний шарик мышкой или пальцем и двигай вдоль спицы.</div>
+              </div>
+              <div class="md:col-span-5 space-y-3">
+                <div class="flex gap-2">
+                  <button id="stab-pos-btn" type="button" class="tab-btn flex-1 text-xs font-bold py-1.5 px-2.5 rounded-lg tab-btn-active">Подвижный: +q</button>
+                  <button id="stab-neg-btn" type="button" class="tab-btn flex-1 text-xs font-bold py-1.5 px-2.5 rounded-lg">Подвижный: −q</button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-3">
+                  <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                    <label for="stab-q2">Правый заряд <i>Q</i><sub>2</sub>:</label>
+                    <span id="stab-q2-val" class="text-ocean">+4Q</span>
+                  </div>
+                  <input id="stab-q2" type="range" min="1" max="9" step="1" value="4" class="nice-range w-full" />
+                  <div class="text-[11px] text-slate-500 mt-1">Слева +1<i>Q</i>. Равновесие: <i>x</i> = <i>L</i> / (1 + √<i>Q</i><sub>2</sub>)</div>
+                </div>
+                <p id="stab-msg" class="text-xs text-slate-700 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div id="m3-pend-panel" class="hidden grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-7">
+                <canvas id="pend-canvas" class="sim-canvas"></canvas>
+              </div>
+              <div class="md:col-span-5 space-y-3">
+                <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                      <label for="pend-q">Заряд <i>q</i>:</label>
+                      <span id="pend-q-val" class="text-amber-700">2,0 мкКл</span>
+                    </div>
+                    <input id="pend-q" type="range" min="0.4" max="4.5" step="0.1" value="2.0" class="nice-range amber w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                      <label for="pend-m">Масса <i>m</i>:</label>
+                      <span id="pend-m-val" class="text-ocean">10 г</span>
+                    </div>
+                    <input id="pend-m" type="range" min="4" max="30" step="1" value="10" class="nice-range w-full" />
+                  </div>
+                </div>
+                <div class="bg-navy text-white rounded-xl p-3 text-xs space-y-1.5">
+                  <div class="flex justify-between"><span class="text-sky-200">Угол <i>α</i>:</span><strong id="pend-ang">21,5°</strong></div>
+                  <div class="flex justify-between"><span class="text-sky-200">Расстояние <i>r</i> = 2<i>ℓ</i> sin <i>α</i>:</span><strong id="pend-r">0,37 м</strong></div>
+                  <div class="flex justify-between"><span class="text-sky-200">Тяжесть <i>mg</i>:</span><strong id="pend-mg">0,10 Н</strong></div>
+                  <div class="flex justify-between"><span class="text-sky-200">Кулон <i>F</i><sub>К</sub> = <i>mg</i> tg <i>α</i>:</span><strong id="pend-fk" class="text-emerald-300">0,04 Н</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">Осторожно, частые ловушки</div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <li><strong>Сложение модулей вместо векторов:</strong> две силы по <i>F</i> под углом 90° дают <i>F</i>√2, а под 120° — ровно <i>F</i>.</li>
+              <li><strong>Потеря знака при контакте:</strong> +5<i>q</i> и −<i>q</i> в сумме дают +4<i>q</i>, а не +6<i>q</i>.</li>
+              <li><strong>Расстояние в задаче с нитями:</strong> оба шарика отклоняются на <i>ℓ</i> sin <i>α</i>, значит расстояние между ними <strong>2<i>ℓ</i> sin <i>α</i></strong> (не забывай двойку!).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== 6. ПРОВЕРКА + ПОШАГОВЫЕ ЗАДАЧИ А И Б ==================== -->
+        <section id="sec-tasks" data-toc="6. Разбор задач А и Б" class="chapter-card space-y-6">
+          <div class="sec-header !mb-2">
+            <span class="sec-num">6</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Проверка понимания и пошаговый разбор задач</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Сначала подумай сам — затем открывай решение шаг за шагом</p>
+            </div>
+          </div>
+
+          <!-- Остановись и подумай -->
+          <div class="space-y-2.5 story-only">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Остановись и подумай</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="text-sm font-semibold text-navy">1. Два одинаковых металлических шарика имеют заряды +7<i>q</i> и −3<i>q</i>. После касания может ли один из них остаться отрицательным?</p>
+              <button type="button" data-spoiler-btn="d1-q1" data-label-closed="Показать ответ ▼" data-label-open="Скрыть ответ ▲" class="mt-2 text-xs font-bold text-ocean hover:underline">Показать ответ ▼</button>
+              <div id="d1-q1" class="answer-body mt-2 pt-2 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
+                <strong>Нет.</strong> Общий заряд +7<i>q</i> + (−3<i>q</i>) = +4<i>q</i> делится поровну: по <strong>+2<i>q</i></strong> на каждый шарик.
+              </div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="text-sm font-semibold text-navy">2. На шарик действуют две кулоновские силы равного модуля <i>F</i> под углом 120°. Чему равна их сумма? А под углом 180°?</p>
+              <button type="button" data-spoiler-btn="d1-q2" data-label-closed="Показать ответ ▼" data-label-open="Скрыть ответ ▲" class="mt-2 text-xs font-bold text-ocean hover:underline">Показать ответ ▼</button>
+              <div id="d1-q2" class="answer-body mt-2 pt-2 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
+                При 120° сумма равна ровно <strong><i>F</i></strong> (диагональ ромба из двух равносторонних треугольников). При 180° силы противоположны — сумма равна <strong>0</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- ЗАДАЧА А (ПОШАГОВО) -->
+          <article class="space-y-2.5 pt-2 border-t border-slate-200" data-step-group>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ocean">Задача А · Касание и смена знака силы</span>
+              <button type="button" data-steps-toggle-all class="text-xs font-semibold text-slate-500 hover:text-navy underline">Открыть все шаги</button>
+            </div>
             <p class="text-sm text-slate-800 leading-relaxed">
-              Положительные точечные заряды <i>Q</i><sub>1</sub> и <i>Q</i><sub>2</sub> закреплены на расстоянии <i>L</i> друг от друга.
-              Концы лёгкой непроводящей нити привязаны к этим зарядам, а сама нить продета через маленькое невесомое колечко с положительным зарядом того же знака.
-              Нить свободно скользит через колечко без трения. Найди полную длину нити, при которой в равновесии две её части образуют прямой угол.
+              Два одинаковых маленьких металлических шарика находятся на расстоянии <i>r</i> и имеют заряды +5<i>q</i> и −<i>q</i>.
+              Их на короткое время соединяют тонким проводом, затем провод убирают (расстояние снова <i>r</i>).
+              Найди отношение конечного модуля силы к начальному и характер взаимодействия до и после.
             </p>
-          </div>
-          <div class="bg-white rounded-xl p-3.5 border border-amber-200/80 space-y-2 text-xs text-slate-700">
-            <div class="font-bold text-navy">Чек-лист самопроверки:</div>
-            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t1-1" class="mt-0.5 accent-[#1B365D]" /><span>Обозначил длины обеих частей нити <i>l</i><sub>1</sub>, <i>l</i><sub>2</sub> и расстояние <i>L</i>.</span></label>
-            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t1-2" class="mt-0.5 accent-[#1B365D]" /><span>Учёл, что натяжение <i>T</i> в гладком колечке одинаково по обе стороны!</span></label>
-            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t1-3" class="mt-0.5 accent-[#1B365D]" /><span>Использовал условие прямого угла (90°) для проекций и теоремы Пифагора.</span></label>
-          </div>
-        </div>
+            <div class="space-y-2">
+              <div class="step-card">
+                <button type="button" class="step-trigger"><span>Шаг 1 · Физическая модель и стадия контакта</span><span class="step-arrow">▼</span></button>
+                <div class="step-body">Не пиши сразу закон Кулона: контакт — отдельная стадия. Шарики одинаковые проводящие, значит сумма зарядов <i>q</i><sub>Σ</sub> = +5<i>q</i> + (−<i>q</i>) = +4<i>q</i> разделится поровну: <i>q′</i><sub>1</sub> = <i>q′</i><sub>2</sub> = +2<i>q</i>.</div>
+              </div>
+              <div class="step-card">
+                <button type="button" class="step-trigger"><span>Шаг 2 · Знаки взаимодействия и модули сил</span><span class="step-arrow">▼</span></button>
+                <div class="step-body">До контакта знаки разные (+ и −) → <strong>притяжение</strong>, <i>F</i><sub>0</sub> = <i>k</i>·|5<i>q</i>·(−<i>q</i>)| / <i>r</i>² = 5<i>kq</i>²/<i>r</i>². После контакта оба +2<i>q</i> → <strong>отталкивание</strong>, <i>F</i><sub>1</sub> = <i>k</i>·(2<i>q</i>)² / <i>r</i>² = 4<i>kq</i>²/<i>r</i>².</div>
+              </div>
+              <div class="step-card">
+                <button type="button" class="step-trigger"><span>Шаг 3 · Ответ и проверка</span><span class="step-arrow">▼</span></button>
+                <div class="step-body">Отношение <i>F</i><sub>1</sub> / <i>F</i><sub>0</sub> = <strong>4/5 = 0,8</strong>. Все размерные величины (<i>k, q, r</i>) сократились — ответ безразмерен.</div>
+              </div>
+            </div>
+          </article>
 
-        <!-- Задача 2 -->
-        <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">Задача 2 • Два шарика в вертикальной трубке</div>
-            <div class="text-[11px] text-slate-500 mb-2">Олимпиада «Надежда энергетики», 2015 г., 10 класс (Яковлев, 3.1.2)</div>
+          <!-- ЗАДАЧА Б (ПОШАГОВО) -->
+          <article class="space-y-2.5 pt-4 border-t border-slate-200" data-step-group>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-navy">Задача Б · Два заряженных шарика на нитях</span>
+              <button type="button" data-steps-toggle-all class="text-xs font-semibold text-slate-500 hover:text-navy underline">Открыть все шаги</button>
+            </div>
             <p class="text-sm text-slate-800 leading-relaxed">
-              В вертикальной абсолютно гладкой стеклянной трубке находятся два одинаковых маленьких заряженных шарика.
-              Масса каждого <i>m</i>, заряд каждого +<i>q</i>, радиус каждого <i>R</i>. Вначале шарики удерживают так, что они касаются друг друга.
-              Нижний шарик отпускают. Определи характер его дальнейшего движения: направление, как меняется его ускорение и к чему оно стремится при удалении шариков. Перераспределением заряда пренебречь.
+              Два одинаковых маленьких шарика массой <i>m</i> и зарядом <i>q</i> одного знака подвешены в одной точке на невесомых нитях длиной <i>ℓ</i>.
+              В равновесии каждая нить образует угол <i>α</i> с вертикалью. Найди заряд <i>q</i> через <i>m, ℓ, α, g</i> и <i>k</i>.
             </p>
-          </div>
-          <div class="bg-white rounded-xl p-3.5 border border-amber-200/80 space-y-2 text-xs text-slate-700">
-            <div class="font-bold text-navy">Чек-лист самопроверки:</div>
-            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t2-1" class="mt-0.5 accent-[#1B365D]" /><span>Нарисовал силы отдельно на <em>нижний</em> шарик (тяжесть + Кулон!).</span></label>
-            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t2-2" class="mt-0.5 accent-[#1B365D]" /><span>Учёл, что расстояние между центрами в начале равно 2<i>R</i>, а затем растёт.</span></label>
-            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t2-3" class="mt-0.5 accent-[#1B365D]" /><span>Обосновал формулой 2-го закона Ньютона, к чему стремится <i>a</i> при <i>r</i> → ∞.</span></label>
-          </div>
-        </div>
-      </div>
-    </section>
+            <div class="space-y-2">
+              <div class="step-card">
+                <button type="button" class="step-trigger"><span>Шаг 1 · Выделяем один шарик и расставляем силы</span><span class="step-arrow">▼</span></button>
+                <div class="step-body">По симметрии шарики на одной высоте, значит сила Кулона <i>F</i><sub>К</sub> строго горизонтальна. На правый шарик действуют три силы: тяжесть <i>mg</i> вниз, отталкивание <i>F</i><sub>К</sub> вправо и натяжение нити <i>T</i> под углом <i>α</i> к вертикали.</div>
+              </div>
+              <div class="step-card">
+                <button type="button" class="step-trigger"><span>Шаг 2 · Исключаем натяжение нити T</span><span class="step-arrow">▼</span></button>
+                <div class="step-body">Проекции равновесия: вертикаль <i>T</i> cos <i>α</i> = <i>mg</i>, горизонталь <i>T</i> sin <i>α</i> = <i>F</i><sub>К</sub>. Делим второе уравнение на первое — натяжение <i>T</i> исчезает: <strong><i>F</i><sub>К</sub> = <i>mg</i> tg <i>α</i></strong>.</div>
+              </div>
+              <div class="step-card">
+                <button type="button" class="step-trigger"><span>Шаг 3 · Геометрия расстояния и выражение q</span><span class="step-arrow">▼</span></button>
+                <div class="step-body">Расстояние между шариками <i>r</i> = 2<i>ℓ</i> sin <i>α</i>. Подставляем в закон Кулона: <i>kq</i>² / (4<i>ℓ</i>² sin² <i>α</i>) = <i>mg</i> tg <i>α</i> ⇒ <strong><i>q</i> = 2<i>ℓ</i> sin <i>α</i> · √(<i>mg</i> tg <i>α</i> / <i>k</i>)</strong>.</div>
+              </div>
+              <div class="step-card">
+                <button type="button" class="step-trigger"><span>Шаг 4 · Детектор лжи (размерность и пределы)</span><span class="step-arrow">▼</span></button>
+                <div class="step-body">При <i>α</i> → 0 получаем <i>q</i> → 0 (нет заряда — нити висят вертикально). Размерность: [м] · √([Н] / [Н·м²/Кл²]) = м · (Кл/м) = Кл — верно! <a href="math-toolkit.html#sec-checks" class="math-ref">Как проверять</a></div>
+              </div>
+            </div>
+          </article>
+        </section>
 
-    <!-- ШПАРГАЛКА ДНЯ -->
-    <section class="bg-navy text-white rounded-3xl p-5 sm:p-8 shadow-sm">
-      <h2 class="text-xl font-extrabold mb-4">📌 Шпаргалка Дня 1 (главное, что должно остаться в голове)</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-sky-50">
-        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5">
-          <strong class="text-amber-300 block mb-1">Заряд и касание</strong>
-          <i>q = N·e</i> (<i>e</i> = 1,6·10<sup>−19</sup> Кл); Σ<i>q</i> = const.<br />
-          Одинаковые металлические шарики: <i>q′</i> = (<i>q</i><sub>1</sub> + <i>q</i><sub>2</sub>) / 2.
-        </div>
-        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5">
-          <strong class="text-amber-300 block mb-1">Закон Кулона и среда</strong>
-          <i>F = k|q₁q₂| / (εr²)</i>, где <i>k</i> = 1/(4<i>πε</i>₀) ≈ 9·10⁹.<br />
-          <i>ε</i> ≥ 1 — «минусовая шуба» диэлектрика (для воды <i>ε</i> ≈ 81).
-        </div>
-        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5">
-          <strong class="text-amber-300 block mb-1">Суперпозиция и равновесие</strong>
-          Складываем векторы, не модули! Равновесие: Σ<span class="vec">F</span> = 0.<br />
-          Устойчивость проверяем малым сдвигом: сила возвращает или уносит?
-        </div>
-        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5">
-          <strong class="text-amber-300 block mb-1">Связка с механикой</strong>
-          Шарики на нитях: <i>T</i> cos <i>α</i> = <i>mg</i>, <i>T</i> sin <i>α</i> = <i>F</i><sub>К</sub> ⇒ <i>F</i><sub>К</sub> = <i>mg</i> tg <i>α</i>.
-        </div>
-      </div>
-    </section>
+        <!-- ==================== 7. САМОСТОЯТЕЛЬНАЯ ПРАКТИКА И ШПАРГАЛКА ==================== -->
+        <section id="sec-practice" data-toc="7. Практика и шпаргалка" class="chapter-card space-y-6">
+          <div class="sec-header !mb-2">
+            <span class="sec-num">7</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-navy leading-snug">Самостоятельная практика (олимпиадный уровень)</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Решай на листке без спойлеров и отмечай пункты самопроверки</p>
+            </div>
+          </div>
 
-    <div id="lesson-footer-nav"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-extrabold uppercase text-navy mb-1">Задача 1 · Колечко на заряженной нити</div>
+                <div class="text-[11px] text-slate-500 mb-2">Всесибирская олимпиада, 2017 г., 10 класс</div>
+                <p class="text-sm text-slate-800 leading-relaxed">
+                  Положительные точечные заряды <i>Q</i><sub>1</sub> и <i>Q</i><sub>2</sub> закреплены на расстоянии <i>L</i> друг от друга.
+                  Концы лёгкой непроводящей нити привязаны к этим зарядам, а нить продета через маленькое невесомое колечко с положительным зарядом того же знака.
+                  Нить свободно скользит без трения. Найди полную длину нити, при которой в равновесии две её части образуют прямой угол.
+                </p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-slate-200 space-y-1.5 text-xs text-slate-700">
+                <div class="font-bold text-navy">Чек-лист самопроверки:</div>
+                <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t1-1" class="mt-0.5 accent-[#1B365D]" /><span>Обозначил длины частей нити <i>l</i><sub>1</sub>, <i>l</i><sub>2</sub> и расстояние <i>L</i>.</span></label>
+                <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t1-2" class="mt-0.5 accent-[#1B365D]" /><span>Учёл, что натяжение <i>T</i> в гладком колечке одинаково по обе стороны.</span></label>
+                <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t1-3" class="mt-0.5 accent-[#1B365D]" /><span>Использовал угол 90° для проекций и теоремы Пифагора.</span></label>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-extrabold uppercase text-navy mb-1">Задача 2 · Шарики в вертикальной трубке</div>
+                <div class="text-[11px] text-slate-500 mb-2">Олимпиада «Надежда энергетики», 2015 г., 10 класс</div>
+                <p class="text-sm text-slate-800 leading-relaxed">
+                  В вертикальной гладкой стеклянной трубке находятся два одинаковых маленьких заряженных шарика массой <i>m</i>, зарядом +<i>q</i> и радиусом <i>R</i> каждый.
+                  Вначале их удерживают так, что они касаются друг друга. Нижний шарик отпускают.
+                  Определи характер его движения: направление, как меняется ускорение и к чему оно стремится при удалении шариков. Перераспределением заряда пренебречь.
+                </p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-slate-200 space-y-1.5 text-xs text-slate-700">
+                <div class="font-bold text-navy">Чек-лист самопроверки:</div>
+                <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t2-1" class="mt-0.5 accent-[#1B365D]" /><span>Записал 2-й закон Ньютона отдельно для нижнего шарика (<i>mg</i> + <i>F</i><sub>К</sub>).</span></label>
+                <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t2-2" class="mt-0.5 accent-[#1B365D]" /><span>Учёл начальное расстояние между центрами 2<i>R</i>.</span></label>
+                <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d1-t2-3" class="mt-0.5 accent-[#1B365D]" /><span>Показал предел ускорения при <i>r</i> → ∞.</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ШПАРГАЛКА -->
+          <div class="bg-[#162E50] text-white rounded-2xl p-5">
+            <div class="text-sm font-extrabold uppercase tracking-wider text-sky-200 mb-3">Шпаргалка Дня 1</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-sky-50">
+              <div class="bg-white/10 rounded-xl p-3">
+                <strong class="text-white block mb-0.5">Заряд и касание</strong>
+                <i>q = N·e</i> (1,6·10<sup>−19</sup> Кл); Σ<i>q</i> = const.<br />
+                Одинаковые проводники: <i>q′</i> = (<i>q</i><sub>1</sub> + <i>q</i><sub>2</sub>)/2.
+              </div>
+              <div class="bg-white/10 rounded-xl p-3">
+                <strong class="text-white block mb-0.5">Закон Кулона и среда</strong>
+                <i>F = k|q₁q₂|/(εr²)</i>, <i>k</i> = 1/(4<i>πε</i>₀) ≈ 9·10⁹.<br />
+                <i>ε</i> ≥ 1 — «шуба» диэлектрика (вода: <i>ε</i> ≈ 81).
+              </div>
+              <div class="bg-white/10 rounded-xl p-3">
+                <strong class="text-white block mb-0.5">Суперпозиция и устойчивость</strong>
+                Складываем векторы, не модули. Устойчивость проверяем малым сдвигом.
+              </div>
+              <div class="bg-white/10 rounded-xl p-3">
+                <strong class="text-white block mb-0.5">Связка с нитями</strong>
+                <i>T</i> cos <i>α</i> = <i>mg</i>, <i>T</i> sin <i>α</i> = <i>F</i><sub>К</sub> ⇒ <i>F</i><sub>К</sub> = <i>mg</i> tg <i>α</i>; <i>r</i> = 2<i>ℓ</i> sin <i>α</i>.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="lesson-footer-nav"></div>
+      </div>
+
+      <aside id="chapter-toc" class="chapter-toc"></aside>
+    </div>
   </main>
 
   <script src="course-data.js"></script>
+  <script src="sim-utils.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {
       'use strict';
-      function fmt(n, d = 1) { return n.toFixed(d).replace('.', ','); }
+      const { fmt, fitCanvas, drawArrow, drawBall } = window.SIM;
 
-      function fitCanvas(canvas, aspect, minH = 190, maxH = 290) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const pw = canvas.parentElement ? canvas.parentElement.getBoundingClientRect().width - 2 : 300;
-        const w = Math.max(240, Math.floor(pw));
-        const h = Math.max(minH, Math.min(maxH, Math.round(w * aspect)));
-        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      // ==================== 0. МИКРОМИР (ТРЕНИЕ + МЕТАЛЛ/ПЛАСТИК) ====================
+      const rubCanvas = document.getElementById('micro-rub-canvas');
+      const matCanvas = document.getElementById('micro-mat-canvas');
+      const microState = { tab: 'rub', transferred: 0, mat: 'metal', extCharge: true };
+
+      function drawRub() {
+        const { w, h, ctx } = fitCanvas(rubCanvas, 0.42, 185, 225);
+        ctx.clearRect(0, 0, w, h);
+
+        const swX = w * 0.08, swW = w * 0.36, boxY = 36, boxH = h - 58;
+        const ruX = w * 0.56, ruW = w * 0.36;
+
+        // Свитер и линейка
+        ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(swX, boxY, swW, boxH, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#0077B6';
+        ctx.beginPath(); ctx.roundRect(ruX, boxY, ruW, boxH, 12); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#92400E'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Свитер (донор электронов)', swX + swW / 2, 22);
+        ctx.fillStyle = '#0369A1';
+        ctx.fillText('Пластиковая линейка', ruX + ruW / 2, 22);
+
+        // 6 атомов слева (ядра фиксированы), 6 атомов справа (ядра фиксированы)
+        const swElCount = 6 - microState.transferred;
+        const ruElCount = 6 + microState.transferred;
+
+        for (let i = 0; i < 6; i++) {
+          const col = i % 3, row = Math.floor(i / 3);
+          const lx = swX + swW * (0.22 + col * 0.28);
+          const ly = boxY + boxH * (0.33 + row * 0.36);
+          const rx = ruX + ruW * (0.22 + col * 0.28);
+          const ry = ly;
+
+          // Ядра (+) — всегда стоят на месте!
+          drawBall(ctx, lx, ly, 9, '+', '#D97706');
+          drawBall(ctx, rx, ry, 9, '+', '#D97706');
+
+          // Электроны на свитере
+          if (i < swElCount) drawBall(ctx, lx + 14, ly - 10, 6.5, '−', '#0077B6');
+          // Родные электроны на линейке
+          drawBall(ctx, rx + 14, ry - 10, 6.5, '−', '#0077B6');
         }
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { w, h, ctx };
+
+        // Перебежавшие электроны на линейке
+        for (let k = 0; k < microState.transferred; k++) {
+          const col = k % 3, row = Math.floor(k / 3);
+          const ex = ruX + ruW * (0.22 + col * 0.28) - 13;
+          const ey = boxY + boxH * (0.33 + row * 0.36) + 12;
+          drawBall(ctx, ex, ey, 6.5, '−', '#059669');
+        }
+
+        if (microState.transferred > 0) {
+          drawArrow(ctx, swX + swW + 6, boxY + boxH / 2, ruX - 6, boxY + boxH / 2, '#059669', 2.4);
+          ctx.fillStyle = '#047857'; ctx.font = '700 10px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(microState.transferred + ' e⁻', w / 2, boxY + boxH / 2 - 10);
+        }
+
+        document.getElementById('rub-q-sw').textContent = microState.transferred > 0 ? `+${microState.transferred}e` : '0';
+        document.getElementById('rub-q-ru').textContent = microState.transferred > 0 ? `−${microState.transferred}e` : '0';
+        document.getElementById('rub-q-sum').textContent = '0';
       }
 
-      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.6, dashed = false) {
-        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
-        if (len < 3) return;
-        const a = Math.atan2(dy, dx), hl = Math.min(10, Math.max(5.5, len * 0.28));
-        ctx.save();
-        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
-        if (dashed) ctx.setLineDash([5, 4]);
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - hl * Math.cos(a - Math.PI / 6), y2 - hl * Math.sin(a - Math.PI / 6));
-        ctx.lineTo(x2 - hl * Math.cos(a + Math.PI / 6), y2 - hl * Math.sin(a + Math.PI / 6));
-        ctx.closePath(); ctx.fill(); ctx.restore();
+      function drawMat() {
+        const { w, h, ctx } = fitCanvas(matCanvas, 0.40, 175, 215);
+        ctx.clearRect(0, 0, w, h);
+
+        const barX = w * 0.28, barW = w * 0.64, barY = 38, barH = h - 62;
+        ctx.fillStyle = microState.mat === 'metal' ? '#F1F5F9' : '#FFFBEB';
+        ctx.strokeStyle = microState.mat === 'metal' ? '#64748B' : '#D97706';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 12); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#1B365D'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(microState.mat === 'metal' ? 'Брусок металла (свободные электроны)' : 'Брусок пластика (связанные электроны)', barX + barW / 2, 22);
+
+        if (microState.extCharge) {
+          drawBall(ctx, w * 0.13, barY + barH / 2, 16, '+Q', '#D97706');
+        }
+
+        // 10 ионов решётки (2 ряда по 5)
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 5; c++) {
+            const ix = barX + barW * (0.12 + c * 0.19);
+            const iy = barY + barH * (0.32 + r * 0.36);
+
+            if (microState.mat === 'plastic') {
+              // Атом-диполь: овал вокруг ядра, при +Q электрон чуть сдвигается влево внутри своего атома!
+              const shift = microState.extCharge ? -11 : 0;
+              ctx.strokeStyle = 'rgba(217,119,6,0.35)'; ctx.lineWidth = 1.3;
+              ctx.beginPath(); ctx.ellipse(ix + shift * 0.4, iy, 17, 11, 0, 0, Math.PI * 2); ctx.stroke();
+              drawBall(ctx, ix + (microState.extCharge ? 4 : 0), iy, 7.5, '+', '#D97706');
+              drawBall(ctx, ix + shift - 4, iy, 6, '−', '#0077B6');
+            } else {
+              // Металл: ядра стоят на месте, свободные электроны при +Q сбегаются к левому краю!
+              drawBall(ctx, ix, iy, 7.5, '+', '#D97706');
+              const ex = microState.extCharge
+                ? barX + 18 + (c * 10) + (r * 5)
+                : ix + 11;
+              const ey = microState.extCharge
+                ? barY + 22 + ((c + r * 5) / 9) * (barH - 44)
+                : iy - 8;
+              drawBall(ctx, ex, ey, 6, '−', '#0077B6');
+            }
+          }
+        }
+
+        const msg = document.getElementById('mat-msg');
+        if (microState.mat === 'metal') {
+          msg.innerHTML = microState.extCharge
+            ? '<strong>Металл:</strong> свободные электроны толпой прибежали к левому краю (ближе к +Q), оставив справа некомпенсированные плюсы!'
+            : '<strong>Металл без внешнего поля:</strong> свободные электроны распределены равномерно по всему бруску.';
+        } else {
+          msg.innerHTML = microState.extCharge
+            ? '<strong>Пластик (диэлектрик):</strong> электроны не могут убежать к краю — каждый лишь слегка сдвинулся влево внутри <em>своего</em> атома (поляризация).'
+            : '<strong>Пластик без внешнего поля:</strong> атомы симметричны и электрически нейтральны.';
+        }
       }
 
-      function drawBall(ctx, x, y, r, label, fill) {
-        ctx.save();
-        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = fill; ctx.fill();
-        ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.font = '800 12px Inter, sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(label, x, y + 0.5);
-        ctx.restore();
-      }
+      document.getElementById('rub-btn').addEventListener('click', () => {
+        if (microState.transferred < 4) microState.transferred++;
+        drawRub();
+      });
+      document.getElementById('rub-reset-btn').addEventListener('click', () => {
+        microState.transferred = 0; drawRub();
+      });
+      document.querySelectorAll('.micro-tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          microState.tab = b.dataset.micro;
+          document.querySelectorAll('.micro-tab').forEach((x) => x.classList.toggle('tab-btn-active', x === b));
+          document.getElementById('micro-rub-panel').classList.toggle('hidden', microState.tab !== 'rub');
+          document.getElementById('micro-mat-panel').classList.toggle('hidden', microState.tab !== 'mat');
+          if (microState.tab === 'rub') drawRub(); else drawMat();
+        });
+      });
+      document.querySelectorAll('.mat-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          microState.mat = b.dataset.mat;
+          document.querySelectorAll('.mat-btn').forEach((x) => x.classList.toggle('tab-btn-active', x === b));
+          drawMat();
+        });
+      });
+      document.getElementById('mat-ext-charge').addEventListener('change', (e) => {
+        microState.extCharge = e.target.checked; drawMat();
+      });
 
       // ==================== 1. КАСАНИЕ ШАРИКОВ ====================
       const touchCanvas = document.getElementById('touch-canvas');
       const tQ1 = document.getElementById('t-q1');
       const tQ2 = document.getElementById('t-q2');
-      const touchBtn = document.getElementById('touch-btn');
-      const touchResetBtn = document.getElementById('touch-reset-btn');
-      const touchState = { touched: false, wireFlash: 0 };
+      const touchState = { touched: false };
 
       function qStr(v) {
         if (Math.abs(v) < 1e-6) return '0';
-        const s = v > 0 ? '+' : '−';
-        const abs = Math.abs(v);
+        const s = v > 0 ? '+' : '−', abs = Math.abs(v);
         return s + (Number.isInteger(abs) ? abs : fmt(abs, 1)) + 'q';
       }
 
       function drawTouch() {
-        const { w, h, ctx } = fitCanvas(touchCanvas, 0.52, 185, 240);
+        const { w, h, ctx } = fitCanvas(touchCanvas, 0.50, 175, 220);
         ctx.clearRect(0, 0, w, h);
 
-        const q1Init = parseInt(tQ1.value, 10);
-        const q2Init = parseInt(tQ2.value, 10);
-        const sum = q1Init + q2Init;
-        const qAfter = sum / 2;
+        const q1Init = parseInt(tQ1.value, 10), q2Init = parseInt(tQ2.value, 10);
+        const sum = q1Init + q2Init, qAfter = sum / 2;
         const cur1 = touchState.touched ? qAfter : q1Init;
         const cur2 = touchState.touched ? qAfter : q2Init;
 
@@ -681,173 +804,126 @@
         document.getElementById('t-q2-val').textContent = qStr(q2Init);
         document.getElementById('t-sum').textContent = qStr(sum);
 
-        const f0 = Math.abs(q1Init * q2Init);
-        const f1 = Math.abs(qAfter * qAfter);
-        const type0 = f0 === 0 ? 'нет силы' : (q1Init * q2Init > 0 ? 'отталкивание' : 'притяжение');
-        const type1 = f1 === 0 ? 'нет силы' : 'отталкивание';
-        document.getElementById('t-f0').textContent = fmt(f0, 1) + ' (' + type0 + ')';
-        document.getElementById('t-f1').textContent = fmt(f1, 1) + ' (' + type1 + ')';
+        const f0 = Math.abs(q1Init * q2Init), f1 = Math.abs(qAfter * qAfter);
+        document.getElementById('t-f0').textContent = fmt(f0, 1) + (f0 === 0 ? '' : q1Init * q2Init > 0 ? ' (отталк.)' : ' (притяж.)');
+        document.getElementById('t-f1').textContent = fmt(f1, 1) + (f1 === 0 ? '' : ' (отталк.)');
         document.getElementById('t-ratio').textContent = f0 === 0 ? '—' : fmt(f1 / f0, 2);
 
-        const cy = h * 0.52;
-        const x1 = w * 0.30, x2 = w * 0.70, R = 24;
-
-        // Если был контакт — покажем пунктирный провод в момент выравнивания
+        const cy = h * 0.52, x1 = w * 0.30, x2 = w * 0.70, R = 22;
         if (touchState.touched) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(5, 150, 105, 0.45)';
-          ctx.lineWidth = 2.5;
-          ctx.setLineDash([6, 4]);
-          ctx.beginPath(); ctx.moveTo(x1 + R, cy); ctx.lineTo(x2 - R, cy); ctx.stroke();
-          ctx.restore();
+          ctx.save(); ctx.strokeStyle = 'rgba(5,150,105,0.45)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(x1 + R, cy); ctx.lineTo(x2 - R, cy); ctx.stroke(); ctx.restore();
           ctx.fillStyle = '#059669'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('Заряды выровнялись после контакта!', w / 2, cy - 38);
+          ctx.fillText('Заряды выровнялись после контакта', w / 2, cy - 36);
         } else {
-          ctx.fillStyle = '#64748b'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('До касания (нажми «Соединить проводом»)', w / 2, cy - 38);
+          ctx.fillStyle = '#64748B'; ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('До контакта', w / 2, cy - 36);
         }
 
-        // Стрелки кулоновской силы
-        const prod = cur1 * cur2;
-        const fMag = Math.abs(prod);
+        const prod = cur1 * cur2, fMag = Math.abs(prod);
         if (fMag > 0.01) {
-          const arrowL = 18 + Math.min(68, fMag * 2.4);
+          const arrowL = 16 + Math.min(62, fMag * 2.2);
           if (prod > 0) {
-            // Отталкивание (наружу)
-            drawArrow(ctx, x1 - R - 4, cy, x1 - R - 4 - arrowL, cy, '#E11D48', 3);
-            drawArrow(ctx, x2 + R + 4, cy, x2 + R + 4 + arrowL, cy, '#E11D48', 3);
+            drawArrow(ctx, x1 - R - 4, cy, x1 - R - 4 - arrowL, cy, '#E11D48', 2.8);
+            drawArrow(ctx, x2 + R + 4, cy, x2 + R + 4 + arrowL, cy, '#E11D48', 2.8);
             ctx.fillStyle = '#BE123C'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('← Отталкивание →', w / 2, cy + 44);
+            ctx.fillText('← Отталкивание →', w / 2, cy + 40);
           } else {
-            // Притяжение (внутрь)
-            const innerL = Math.min(arrowL, (x2 - x1) / 2 - R - 10);
-            drawArrow(ctx, x1 + R + 4, cy, x1 + R + 4 + innerL, cy, '#059669', 3);
-            drawArrow(ctx, x2 - R - 4, cy, x2 - R - 4 - innerL, cy, '#059669', 3);
+            const innerL = Math.min(arrowL, (x2 - x1) / 2 - R - 8);
+            drawArrow(ctx, x1 + R + 4, cy, x1 + R + 4 + innerL, cy, '#059669', 2.8);
+            drawArrow(ctx, x2 - R - 4, cy, x2 - R - 4 - innerL, cy, '#059669', 2.8);
             ctx.fillStyle = '#047857'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('→ Притяжение ←', w / 2, cy + 44);
+            ctx.fillText('→ Притяжение ←', w / 2, cy + 40);
           }
         } else {
-          ctx.fillStyle = '#64748b'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('Силы взаимодействия нет (F = 0)', w / 2, cy + 44);
+          ctx.fillStyle = '#64748B'; ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Силы нет (F = 0)', w / 2, cy + 40);
         }
 
-        const c1 = cur1 > 0 ? '#D97706' : cur1 < 0 ? '#0077B6' : '#64748B';
-        const c2 = cur2 > 0 ? '#D97706' : cur2 < 0 ? '#0077B6' : '#64748B';
-        drawBall(ctx, x1, cy, R, qStr(cur1), c1);
-        drawBall(ctx, x2, cy, R, qStr(cur2), c2);
+        const colorOf = (q) => q > 0 ? '#D97706' : q < 0 ? '#0077B6' : '#64748B';
+        drawBall(ctx, x1, cy, R, qStr(cur1), colorOf(cur1));
+        drawBall(ctx, x2, cy, R, qStr(cur2), colorOf(cur2));
       }
 
-      touchBtn.addEventListener('click', () => { touchState.touched = true; drawTouch(); });
-      touchResetBtn.addEventListener('click', () => { touchState.touched = false; drawTouch(); });
+      document.getElementById('touch-btn').addEventListener('click', () => { touchState.touched = true; drawTouch(); });
+      document.getElementById('touch-reset-btn').addEventListener('click', () => { touchState.touched = false; drawTouch(); });
       tQ1.addEventListener('input', () => { touchState.touched = false; drawTouch(); });
       tQ2.addEventListener('input', () => { touchState.touched = false; drawTouch(); });
 
-      // ==================== 2. КУЛОН + ШУБА ДИЭЛЕКТРИКА ====================
+      // ==================== 2. ДИЭЛЕКТРИК И 1/r² ====================
       const cCanvas = document.getElementById('coulomb-canvas');
       const cDist = document.getElementById('c-dist');
       const cState = { eps: 1, envName: 'Вакуум', r: 1.0 };
-
       const ENV_NOTES = {
-        1: '<strong>Вакуум (ε = 1):</strong> молекул нет, шубу строить некому — вся сила доходит до второго заряда без потерь!',
-        2: '<strong>Масло (ε = 2):</strong> молекулы слегка вытянулись и повернулись минусами к +Q — «шуба» погасила ровно половину силы!',
-        6: '<strong>Стекло (ε = 6):</strong> плотный строй повёрнутых диполей вокруг +Q ослабил кулоновский толчок в 6 раз!',
-        81: '<strong>Чистая вода (ε = 81!):</strong> чемпионы по полярности! Мощнейшая «минусовая шуба» экранирует +Q почти целиком — сила упала в 81 раз!'
+        1: 'Вакуум: молекул нет — «шубу» строить некому, вся сила доходит без ослабления.',
+        2: 'Масло (ε = 2): молекулы слегка поляризовались и ослабили силу ровно вдвое.',
+        6: 'Стекло (ε = 6): плотный слой повёрнутых диполей ослабил толчок в 6 раз.',
+        81: 'Вода (ε = 81): мощная «минусовая шуба» ослабила силу в 81 раз — так в воде растворяется соль!'
       };
 
       function drawCoulomb() {
-        const { w, h, ctx } = fitCanvas(cCanvas, 0.56, 220, 290);
+        const { w, h, ctx } = fitCanvas(cCanvas, 0.56, 210, 265);
         ctx.clearRect(0, 0, w, h);
 
-        const q1x = w * 0.25, cy = h * 0.52;
-        const unitPx = Math.min(w * 0.17, 92);
+        const q1x = w * 0.26, cy = h * 0.50;
+        const unitPx = Math.min(w * 0.165, 82);
         const q2x = q1x + unitPx * cState.r;
 
-        // Фон среды
         if (cState.eps > 1) {
-          ctx.fillStyle = cState.eps === 2 ? 'rgba(254, 243, 199, 0.38)' :
-                          cState.eps === 6 ? 'rgba(224, 242, 254, 0.45)' : 'rgba(186, 230, 253, 0.62)';
+          ctx.fillStyle = cState.eps === 2 ? 'rgba(254,243,199,0.3)' : cState.eps === 6 ? 'rgba(224,242,254,0.38)' : 'rgba(186,230,253,0.52)';
           ctx.fillRect(0, 0, w, h);
         }
 
-        // Лучи влияния (геометрия 1/r^2)
-        ctx.save();
-        ctx.strokeStyle = 'rgba(217, 119, 6, 0.22)';
-        ctx.lineWidth = 1.4;
+        ctx.save(); ctx.strokeStyle = 'rgba(217,119,6,0.2)'; ctx.lineWidth = 1.2;
         for (let i = 0; i < 16; i++) {
           const ang = (i / 16) * Math.PI * 2;
-          ctx.beginPath();
-          ctx.moveTo(q1x, cy);
-          ctx.lineTo(q1x + Math.cos(ang) * w, cy + Math.sin(ang) * w);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(q1x, cy); ctx.lineTo(q1x + Math.cos(ang) * w, cy + Math.sin(ang) * w); ctx.stroke();
         }
-        // Сфера радиуса r
-        ctx.strokeStyle = 'rgba(0, 119, 182, 0.45)';
-        ctx.setLineDash([5, 4]);
-        ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.arc(q1x, cy, unitPx * cState.r, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
+        ctx.strokeStyle = 'rgba(0,119,182,0.4)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(q1x, cy, unitPx * cState.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
 
-        // Молекулы-диполи («минусовая шуба» вокруг +Q!)
         if (cState.eps > 1) {
-          const rings = cState.eps === 2 ? [40] : cState.eps === 6 ? [36, 56] : [33, 50, 68];
+          const rings = cState.eps === 2 ? [36] : cState.eps === 6 ? [33, 52] : [31, 47, 63];
           rings.forEach((rad, rIdx) => {
             const cnt = cState.eps === 2 ? 8 : cState.eps === 6 ? (rIdx === 0 ? 10 : 14) : (rIdx === 0 ? 12 : rIdx === 1 ? 16 : 20);
             for (let k = 0; k < cnt; k++) {
               const ang = (k / cnt) * Math.PI * 2 + rIdx * 0.25;
-              const mx = q1x + Math.cos(ang) * rad;
-              const my = cy + Math.sin(ang) * rad;
-              ctx.save();
-              ctx.translate(mx, my);
-              ctx.rotate(ang);
-              // Внутренний (синий, −) бок смотрит к +Q, внешний (оранжевый, +) наружу!
-              ctx.fillStyle = '#0284C7';
-              ctx.beginPath(); ctx.arc(-4.5, 0, 4.5, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#F59E0B';
-              ctx.beginPath(); ctx.arc(4.5, 0, 4.5, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#fff'; ctx.font = '800 8px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-              ctx.fillText('−', -4.5, 0.3);
-              ctx.fillText('+', 4.5, 0.3);
+              const mx = q1x + Math.cos(ang) * rad, my = cy + Math.sin(ang) * rad;
+              ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
+              ctx.fillStyle = '#0077B6'; ctx.beginPath(); ctx.arc(-4, 0, 4, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(4, 0, 4, 0, Math.PI * 2); ctx.fill();
               ctx.restore();
             }
           });
         }
 
-        // Стрелка силы на второй заряд +q
         const relForce = 1 / (cState.eps * cState.r * cState.r);
-        const arrowLen = Math.max(8, Math.min(88, 86 * Math.pow(relForce, 0.45)));
-        drawArrow(ctx, q2x + 16, cy, q2x + 16 + arrowLen, cy, '#E11D48', 3.4);
-        ctx.fillStyle = '#BE123C'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'left';
-        ctx.fillText('F', q2x + 20 + arrowLen, cy + 4);
+        const arrowLen = Math.max(8, Math.min(78, 76 * Math.pow(relForce, 0.45)));
+        drawArrow(ctx, q2x + 15, cy, q2x + 15 + arrowLen, cy, '#E11D48', 3);
+        ctx.fillStyle = '#BE123C'; ctx.font = '800 11px Inter, sans-serif'; ctx.fillText('F', q2x + 19 + arrowLen, cy + 4);
 
-        // Заряды
-        drawBall(ctx, q1x, cy, 18, '+Q', '#D97706');
-        drawBall(ctx, q2x, cy, 15, '+q', '#D97706');
+        drawBall(ctx, q1x, cy, 16, '+Q', '#D97706');
+        drawBall(ctx, q2x, cy, 14, '+q', '#D97706');
 
-        // Подпись расстояния r
-        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.moveTo(q1x, cy + 36); ctx.lineTo(q2x, cy + 36); ctx.stroke();
-        ctx.fillStyle = '#1B365D'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('r = ' + fmt(cState.r, 1) + ' r₀', (q1x + q2x) / 2, cy + 50);
+        ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(q1x, cy + 34); ctx.lineTo(q2x, cy + 34); ctx.stroke();
+        ctx.fillStyle = '#1B365D'; ctx.font = '700 10.5px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('r = ' + fmt(cState.r, 1) + ' r₀', (q1x + q2x) / 2, cy + 48);
 
-        // Обновляем цифры
         const pct = relForce * 100;
         document.getElementById('c-dist-val').textContent = fmt(cState.r, 1) + ' r₀';
         document.getElementById('c-env-name').textContent = `${cState.envName} (ε = ${cState.eps})`;
-        document.getElementById('c-r-drop').textContent = `в ${fmt(cState.r * cState.r, 1)} раза`;
-        document.getElementById('c-eps-drop').textContent = `в ${cState.eps} раз`;
+        document.getElementById('c-r-drop').textContent = `÷ ${fmt(cState.r * cState.r, 1)}`;
+        document.getElementById('c-eps-drop').textContent = `÷ ${cState.eps}`;
         document.getElementById('c-force-out').textContent = pct >= 1 ? fmt(pct, 1) + '%' : fmt(pct, 2) + '%';
-        document.getElementById('c-env-msg').innerHTML = ENV_NOTES[cState.eps];
+        document.getElementById('c-env-msg').textContent = ENV_NOTES[cState.eps];
       }
 
       cDist.addEventListener('input', () => { cState.r = parseFloat(cDist.value); drawCoulomb(); });
       document.querySelectorAll('.env-btn').forEach((b) => {
         b.addEventListener('click', () => {
-          cState.eps = parseInt(b.dataset.eps, 10);
-          cState.envName = b.dataset.env;
-          document.querySelectorAll('.env-btn').forEach((x) => {
-            x.classList.toggle('tab-btn-active', x === b);
-            if (x !== b) x.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
-          });
+          cState.eps = parseInt(b.dataset.eps, 10); cState.envName = b.dataset.env;
+          document.querySelectorAll('.env-btn').forEach((x) => x.classList.toggle('tab-btn-active', x === b));
           drawCoulomb();
         });
       });
@@ -855,76 +931,52 @@
       // ==================== 3. УСТОЙЧИВОСТЬ + ШАРИКИ НА НИТЯХ ====================
       const stabCanvas = document.getElementById('stab-canvas');
       const stabQ2 = document.getElementById('stab-q2');
-      const stabPosBtn = document.getElementById('stab-pos-btn');
-      const stabNegBtn = document.getElementById('stab-neg-btn');
-      const stabMsg = document.getElementById('stab-msg');
       const stabState = { qSign: 1, Q2: 4, xNorm: 1 / 3, dragging: false };
 
       function drawStab() {
-        const { w, h, ctx } = fitCanvas(stabCanvas, 0.52, 195, 245);
+        const { w, h, ctx } = fitCanvas(stabCanvas, 0.52, 185, 230);
         ctx.clearRect(0, 0, w, h);
 
-        const pad = 42, leftX = pad, rightX = w - pad, cy = h * 0.54;
-        const span = rightX - leftX;
+        const pad = 38, leftX = pad, rightX = w - pad, cy = h * 0.54, span = rightX - leftX;
         const eqNorm = 1 / (1 + Math.sqrt(stabState.Q2));
-        const eqPx = leftX + eqNorm * span;
-        const curPx = leftX + stabState.xNorm * span;
+        const eqPx = leftX + eqNorm * span, curPx = leftX + stabState.xNorm * span;
 
-        // Гладкий стержень
-        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(leftX, cy); ctx.lineTo(rightX, cy); ctx.stroke();
 
-        // Метка точки равновесия
-        ctx.save(); ctx.strokeStyle = '#059669'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(eqPx, cy - 42); ctx.lineTo(eqPx, cy + 40); ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.strokeStyle = '#059669'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(eqPx, cy - 38); ctx.lineTo(eqPx, cy + 36); ctx.stroke(); ctx.restore();
         ctx.fillStyle = '#065F46'; ctx.font = '700 10px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('Равновесие (ΣF = 0)', eqPx, cy + 54);
+        ctx.fillText('ΣF = 0', eqPx, cy + 50);
 
-        // Силы от Q1 и Q2 на подвижный заряд
-        const d1 = Math.max(0.08, stabState.xNorm);
-        const d2 = Math.max(0.08, 1 - stabState.xNorm);
-        const f1 = stabState.qSign * (1 / (d1 * d1)); // >0 вправо
-        const f2 = -stabState.qSign * (stabState.Q2 / (d2 * d2)); // >0 вправо
-        const fNet = f1 + f2;
+        const d1 = Math.max(0.08, stabState.xNorm), d2 = Math.max(0.08, 1 - stabState.xNorm);
+        const fNet = stabState.qSign * (1 / (d1 * d1)) - stabState.qSign * (stabState.Q2 / (d2 * d2));
 
-        // Отдельные стрелки F1 и F2 чуть выше
-        const scale = 2.6;
-        const clamp = (v) => Math.sign(v) * Math.min(72, Math.abs(v) * scale);
-        drawArrow(ctx, curPx, cy - 26, curPx + clamp(f1), cy - 26, 'rgba(0,119,182,0.55)', 2);
-        drawArrow(ctx, curPx, cy - 36, curPx + clamp(f2), cy - 36, 'rgba(217,119,6,0.55)', 2);
-
-        // Результирующая стрелка прямо из шарика!
         if (Math.abs(fNet) > 0.35) {
-          const rLen = Math.sign(fNet) * Math.min(82, Math.max(16, Math.abs(fNet) * 2.8));
+          const rLen = Math.sign(fNet) * Math.min(76, Math.max(15, Math.abs(fNet) * 2.5));
           const isReturning = (stabState.xNorm - eqNorm) * fNet < 0;
-          drawArrow(ctx, curPx, cy, curPx + rLen, cy, isReturning ? '#059669' : '#E11D48', 3.8);
+          drawArrow(ctx, curPx, cy, curPx + rLen, cy, isReturning ? '#059669' : '#E11D48', 3.4);
           ctx.fillStyle = isReturning ? '#065F46' : '#BE123C';
-          ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(isReturning ? 'Возвращает обратно! (устойчиво)' : 'Уносит дальше! (неустойчиво!)', w / 2, 22);
+          ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(isReturning ? 'Возвращает обратно (устойчиво)' : 'Уносит дальше (неустойчиво!)', w / 2, 22);
         } else {
-          ctx.fillStyle = '#065F46'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('ΣF ≈ 0 — точка равновесия!', w / 2, 22);
+          ctx.fillStyle = '#065F46'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Точка равновесия (ΣF ≈ 0)', w / 2, 22);
         }
 
-        drawBall(ctx, leftX, cy, 17, '+Q', '#1B365D');
-        drawBall(ctx, rightX, cy, 19, '+' + stabState.Q2 + 'Q', '#1B365D');
-        drawBall(ctx, curPx, cy, 15, stabState.qSign > 0 ? '+q' : '−q', stabState.qSign > 0 ? '#D97706' : '#0077B6');
+        drawBall(ctx, leftX, cy, 16, '+Q', '#1B365D');
+        drawBall(ctx, rightX, cy, 18, '+' + stabState.Q2 + 'Q', '#1B365D');
+        drawBall(ctx, curPx, cy, 14, stabState.qSign > 0 ? '+q' : '−q', stabState.qSign > 0 ? '#D97706' : '#0077B6');
 
         document.getElementById('stab-q2-val').textContent = '+' + stabState.Q2 + 'Q';
-        if (stabState.qSign > 0) {
-          stabMsg.className = 'text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl p-3.5 leading-relaxed';
-          stabMsg.innerHTML = '<strong>Для +<i>q</i> равновесие УСТОЙЧИВО вдоль стержня!</strong> Куда бы ты его ни сдвинул, ближний сосед отталкивает сильнее и возвращает его обратно к зелёной линии.';
-        } else {
-          stabMsg.className = 'text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-950 rounded-xl p-3.5 leading-relaxed';
-          stabMsg.innerHTML = '<strong>Для −<i>q</i> равновесие НЕУСТОЙЧИВО!</strong> Стоит чуть сдвинуть минус к любому краю — ближний плюс начинает притягивать его ещё сильнее и утаскивает с концами!';
-        }
+        document.getElementById('stab-msg').innerHTML = stabState.qSign > 0
+          ? '<strong class="text-emerald-700">Для +q равновесие устойчиво:</strong> при сдвиге ближний сосед отталкивает сильнее и возвращает шарик.'
+          : '<strong class="text-rose-700">Для −q равновесие неустойчиво:</strong> ближний плюс притягивает сильнее и уводит шарик до упора.';
       }
 
       function moveStab(clientX) {
-        const rect = stabCanvas.getBoundingClientRect();
-        const pad = 42, span = Math.max(10, rect.width - pad * 2);
-        const raw = (clientX - rect.left - pad) / span;
-        stabState.xNorm = Math.max(0.12, Math.min(0.88, raw));
+        const rect = stabCanvas.getBoundingClientRect(), pad = 38, span = Math.max(10, rect.width - pad * 2);
+        stabState.xNorm = Math.max(0.12, Math.min(0.88, (clientX - rect.left - pad) / span));
         drawStab();
       }
       stabCanvas.addEventListener('pointerdown', (e) => { stabState.dragging = true; stabCanvas.setPointerCapture && stabCanvas.setPointerCapture(e.pointerId); moveStab(e.clientX); });
@@ -937,49 +989,34 @@
         stabState.xNorm = 1 / (1 + Math.sqrt(stabState.Q2));
         drawStab();
       });
-      stabPosBtn.addEventListener('click', () => {
-        stabState.qSign = 1;
-        stabPosBtn.classList.add('tab-btn-active'); stabNegBtn.classList.remove('tab-btn-active');
-        stabNegBtn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
-        drawStab();
+      document.getElementById('stab-pos-btn').addEventListener('click', (e) => {
+        stabState.qSign = 1; e.target.classList.add('tab-btn-active'); document.getElementById('stab-neg-btn').classList.remove('tab-btn-active'); drawStab();
       });
-      stabNegBtn.addEventListener('click', () => {
-        stabState.qSign = -1;
-        stabNegBtn.classList.add('tab-btn-active'); stabPosBtn.classList.remove('tab-btn-active');
-        stabPosBtn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
-        drawStab();
+      document.getElementById('stab-neg-btn').addEventListener('click', (e) => {
+        stabState.qSign = -1; e.target.classList.add('tab-btn-active'); document.getElementById('stab-pos-btn').classList.remove('tab-btn-active'); drawStab();
       });
 
-      // Вкладка 2: Шарики на нитях (численный поиск угла из kq²/(4l² sin²a) = mg tan a)
       const pendCanvas = document.getElementById('pend-canvas');
-      const pendQ = document.getElementById('pend-q');
-      const pendM = document.getElementById('pend-m');
+      const pendQ = document.getElementById('pend-q'), pendM = document.getElementById('pend-m');
 
       function solvePendAngle(qMicroC, mGrams) {
         const k = 8.99e9, q = qMicroC * 1e-6, m = mGrams * 1e-3, g = 9.81, l = 0.5;
         const rhs = (k * q * q) / (4 * l * l * m * g);
-        // Решаем sin^2(a) * tan(a) = rhs бинарным поиском на (0.01, 1.35)
         let lo = 0.01, hi = 1.35;
         for (let i = 0; i < 40; i++) {
           const mid = (lo + hi) / 2;
-          const val = Math.sin(mid) * Math.sin(mid) * Math.tan(mid);
-          if (val < rhs) lo = mid; else hi = mid;
+          if (Math.sin(mid) * Math.sin(mid) * Math.tan(mid) < rhs) lo = mid; else hi = mid;
         }
         return (lo + hi) / 2;
       }
 
       function drawPend() {
-        const { w, h, ctx } = fitCanvas(pendCanvas, 0.65, 230, 290);
+        const { w, h, ctx } = fitCanvas(pendCanvas, 0.65, 220, 270);
         ctx.clearRect(0, 0, w, h);
 
-        const qMicro = parseFloat(pendQ.value);
-        const mG = parseFloat(pendM.value);
-        const alpha = solvePendAngle(qMicro, mG);
-        const deg = (alpha * 180) / Math.PI;
-        const lM = 0.5;
-        const rM = 2 * lM * Math.sin(alpha);
-        const mg = (mG / 1000) * 9.81;
-        const fk = mg * Math.tan(alpha);
+        const qMicro = parseFloat(pendQ.value), mG = parseFloat(pendM.value);
+        const alpha = solvePendAngle(qMicro, mG), deg = (alpha * 180) / Math.PI;
+        const rM = 2 * 0.5 * Math.sin(alpha), mg = (mG / 1000) * 9.81, fk = mg * Math.tan(alpha);
 
         document.getElementById('pend-q-val').textContent = fmt(qMicro, 1) + ' мкКл';
         document.getElementById('pend-m-val').textContent = mG + ' г';
@@ -988,64 +1025,46 @@
         document.getElementById('pend-mg').textContent = fmt(mg, 2) + ' Н';
         document.getElementById('pend-fk').textContent = fmt(fk, 2) + ' Н';
 
-        const cx = w / 2, topY = 24;
-        const lenPx = Math.min(h * 0.62, w * 0.34);
+        const cx = w / 2, topY = 22, lenPx = Math.min(h * 0.6, w * 0.33);
         const dx = lenPx * Math.sin(alpha), dy = lenPx * Math.cos(alpha);
         const lx = cx - dx, rx = cx + dx, by = topY + dy;
 
-        // Потолок и вертикаль
-        ctx.strokeStyle = '#1B365D'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(cx - 26, topY); ctx.lineTo(cx + 26, topY); ctx.stroke();
-        ctx.save(); ctx.strokeStyle = '#CBD5E1'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, by + 26); ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = '#1B365D'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(cx - 24, topY); ctx.lineTo(cx + 24, topY); ctx.stroke();
+        ctx.save(); ctx.strokeStyle = '#CBD5E1'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, by + 24); ctx.stroke(); ctx.restore();
 
-        // Нити
-        ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(lx, by); ctx.moveTo(cx, topY); ctx.lineTo(rx, by); ctx.stroke();
 
-        // Дуга угла α
-        ctx.strokeStyle = '#0077B6'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.arc(cx, topY, 30, Math.PI / 2 - alpha, Math.PI / 2); ctx.stroke();
-        ctx.fillStyle = '#0077B6'; ctx.font = '700 11px Inter, sans-serif';
-        ctx.fillText('α', cx + 10, topY + 42);
-
-        // Силы на правом шарике
-        const fScale = 44;
-        const mgPx = Math.min(54, fScale);
-        const fkPx = Math.min(72, mgPx * Math.tan(alpha));
-        drawArrow(ctx, rx, by, rx, by + mgPx, '#334155', 2.6);
-        drawArrow(ctx, rx, by, rx + fkPx, by, '#D97706', 2.8);
-        drawArrow(ctx, rx, by, rx - fkPx, by - mgPx, '#0077B6', 2.6);
+        const mgPx = 46, fkPx = Math.min(68, mgPx * Math.tan(alpha));
+        drawArrow(ctx, rx, by, rx, by + mgPx, '#334155', 2.4);
+        drawArrow(ctx, rx, by, rx + fkPx, by, '#D97706', 2.6);
+        drawArrow(ctx, rx, by, rx - fkPx, by - mgPx, '#0077B6', 2.4);
+        drawArrow(ctx, lx, by, lx - fkPx, by, 'rgba(217,119,6,0.5)', 2);
 
         ctx.font = '700 11px Inter, sans-serif';
-        ctx.fillStyle = '#334155'; ctx.fillText('mg', rx + 6, by + mgPx);
-        ctx.fillStyle = '#B45309'; ctx.fillText('Fк', rx + fkPx + 5, by + 4);
-        ctx.fillStyle = '#0077B6'; ctx.fillText('T', rx - fkPx - 14, by - mgPx + 4);
+        ctx.fillStyle = '#334155'; ctx.fillText('mg', rx + 5, by + mgPx);
+        ctx.fillStyle = '#B45309'; ctx.fillText('Fк', rx + fkPx + 4, by + 4);
+        ctx.fillStyle = '#0077B6'; ctx.fillText('T', rx - fkPx - 12, by - mgPx + 4);
 
-        // Сила на левом
-        drawArrow(ctx, lx, by, lx - fkPx, by, 'rgba(217,119,6,0.55)', 2.2);
-
-        drawBall(ctx, lx, by, 13, '+', '#0077B6');
-        drawBall(ctx, rx, by, 13, '+', '#0077B6');
+        drawBall(ctx, lx, by, 12, '+', '#D97706');
+        drawBall(ctx, rx, by, 12, '+', '#D97706');
       }
 
       pendQ.addEventListener('input', drawPend);
       pendM.addEventListener('input', drawPend);
-
       document.querySelectorAll('.m3-tab').forEach((b) => {
         b.addEventListener('click', () => {
           const m = b.dataset.m3;
-          document.querySelectorAll('.m3-tab').forEach((x) => {
-            x.classList.toggle('tab-btn-active', x === b);
-            if (x !== b) x.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
-          });
+          document.querySelectorAll('.m3-tab').forEach((x) => x.classList.toggle('tab-btn-active', x === b));
           document.getElementById('m3-stab-panel').classList.toggle('hidden', m !== 'stab');
           document.getElementById('m3-pend-panel').classList.toggle('hidden', m !== 'pend');
           if (m === 'stab') drawStab(); else drawPend();
         });
       });
 
-      function redrawAll() { drawTouch(); drawCoulomb(); drawStab(); drawPend(); }
+      function redrawAll() { drawRub(); drawMat(); drawTouch(); drawCoulomb(); drawStab(); drawPend(); }
       window.addEventListener('resize', () => requestAnimationFrame(redrawAll));
       window.addEventListener('load', redrawAll);
       redrawAll();

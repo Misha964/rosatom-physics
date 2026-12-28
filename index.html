@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { navy: '#1B365D', ocean: '#0077B6' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <title>Физика без магии — Интерактивный учебник к олимпиаде «Росатом»</title>
+</head>
+<body data-page="index">
+
+  <!-- КОМПАКТНАЯ ШАПКА -->
+  <header class="chapter-hero">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">
+        Олимпиада «Росатом» · 10 класс · Интерактивный учебник
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-2xl">
+        Электричество без магии: от простых образов к строгой физике
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-sky-100/90 max-w-2xl leading-relaxed">
+        Учебник для тех, кто хочет по-настоящему понять суть явлений, а не зазубривать формулы.
+        Сначала — понятная идея и живой эксперимент, сразу за ними — строгая теория, границы применимости и олимпиадные задачи.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <a href="math-toolkit.html"
+          class="inline-flex items-center gap-1.5 bg-white text-navy hover:bg-sky-50 font-bold text-sm px-4 py-2.5 rounded-xl transition">
+          Глава 0: Математика на пальцах
+        </a>
+        <a href="day01.html"
+          class="inline-flex items-center gap-1.5 bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">
+          Начать с Дня 1 →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell space-y-8">
+
+    <!-- ПРОГРЕСС -->
+    <section class="chapter-card !py-4 !px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Твой прогресс</div>
+        <div id="progress-label" class="text-base sm:text-lg font-extrabold text-navy mt-0.5">Пройдено 0 из 4 готовых глав</div>
+      </div>
+      <div class="w-full sm:w-64">
+        <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progress-fill" class="h-full bg-ocean transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК УСТРОЕН УЧЕБНИК -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="chapter-card !p-5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-ocean mb-1.5">1. Четыре шага в каждой теме</div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Простой образ → реальное электричество → интерактивный опыт → строгая теория с формулами и границами применимости.
+        </p>
+      </div>
+      <div class="chapter-card !p-5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">2. Режим конспекта</div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Вверху каждой главы по физике есть кнопка <strong>«Режим конспекта»</strong>: она скрывает длинные аналогии и оставляет чистую теорию для быстрого повторения.
+        </p>
+      </div>
+      <div class="chapter-card !p-5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">3. Чистая математика отдельно</div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          В <a href="math-toolkit.html" class="text-ocean font-semibold underline">Главе 0</a> — только математика без забегания вперёд в электричество. Возвращайся туда в любой момент.
+        </p>
+      </div>
+    </section>
+
+    <!-- ГОТОВЫЕ ГЛАВЫ -->
+    <section class="space-y-4">
+      <div class="border-b border-slate-200 pb-2">
+        <h2 class="text-xl font-extrabold text-navy">Доступные главы</h2>
+        <p class="text-sm text-slate-500">Проходи по порядку — каждая опирается на предыдущую.</p>
+      </div>
+      <div id="ready-chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ПОЛНАЯ ПРОГРАММА (СВЁРНУТО ПО УМОЛЧАНИЮ, ЧТОБЫ НЕ ПЕРЕГРУЖАТЬ ЭКРАН) -->
+    <section class="chapter-card !p-5 sm:!p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-navy">Полная программа курса (Дни 3–30)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">План остальных глав по электростатике, цепям постоянного тока, механике и термодинамике.</p>
+        </div>
+        <button id="toggle-roadmap-btn" type="button"
+          class="text-xs sm:text-sm font-bold px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy border border-slate-300 transition shrink-0">
+          Показать план курса ▼
+        </button>
+      </div>
+      <div id="roadmap-body" class="answer-body mt-5 pt-5 border-t border-slate-200 space-y-6"></div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-[1120px] mx-auto px-4 sm:px-6 pb-10 text-center text-xs text-slate-400">
+    Учебник «Физика без магии» · Статический сайт для GitHub Pages
+  </footer>
+
+  <script src="course-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const progress = window.COURSE_APP ? window.COURSE_APP.loadProgress() : {};
+      const readyGrid = document.getElementById('ready-chapters-grid');
+      const roadmapBody = document.getElementById('roadmap-body');
+      let readyCount = 0;
+      let doneCount = 0;
+
+      window.COURSE_DATA.weeks.forEach((week) => {
+        const pendingLessons = [];
+
+        week.lessons.forEach((l) => {
+          if (l.ready) {
+            readyCount++;
+            const isDone = !!progress[l.id];
+            if (isDone) doneCount++;
+            const tagsHtml = (l.tags || []).map((t) =>
+              `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t}</span>`
+            ).join('');
+
+            const card = document.createElement('a');
+            card.href = l.file;
+            card.className = 'group bg-white rounded-2xl p-5 border border-slate-200 hover:border-ocean transition flex flex-col justify-between gap-4';
+            card.innerHTML = `
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md ${l.isMath ? 'bg-slate-100 text-slate-700' : 'bg-sky-50 text-ocean'}">${l.short}</span>
+                  <span class="text-xs font-semibold ${isDone ? 'text-emerald-600' : 'text-slate-400'}">${isDone ? '✓ Пройдено' : l.time}</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-navy group-hover:text-ocean transition leading-snug">${l.title}</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">${l.summary}</p>
+              </div>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                <div class="text-xs font-bold text-ocean group-hover:translate-x-0.5 transition inline-flex items-center gap-1">
+                  Открыть главу <span>→</span>
+                </div>
+              </div>`;
+            readyGrid.appendChild(card);
+          } else {
+            pendingLessons.push(l);
+          }
+        });
+
+        if (pendingLessons.length) {
+          const block = document.createElement('div');
+          block.className = 'space-y-2.5';
+          const items = pendingLessons.map((l) => `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+              <div>
+                <span class="text-xs font-bold text-slate-500 mr-2">${l.short}</span>
+                <span class="text-sm font-bold text-slate-700">${l.title}</span>
+                <p class="text-xs text-slate-500 mt-0.5">${l.summary}</p>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-400 shrink-0">В разработке</span>
+            </div>`).join('');
+          block.innerHTML = `
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${week.badge} · ${week.title}</div>
+            <div class="space-y-2">${items}</div>`;
+          roadmapBody.appendChild(block);
+        }
+      });
+
+      const pct = readyCount > 0 ? Math.round((doneCount / readyCount) * 100) : 0;
+      document.getElementById('progress-label').textContent = `Пройдено ${doneCount} из ${readyCount} готовых глав (${pct}%)`;
+      document.getElementById('progress-fill').style.width = pct + '%';
+
+      const toggleBtn = document.getElementById('toggle-roadmap-btn');
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = roadmapBody.classList.toggle('open');
+        toggleBtn.textContent = isOpen ? 'Скрыть план курса ▲' : 'Показать план курса ▼';
+      });
+    });
+  </script>
+</body>
+</html>
