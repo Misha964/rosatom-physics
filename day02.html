@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>День 2. Электрическое поле, метод dq и закон Гаусса — Физика без магии</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { navy: '#1B365D', ocean: '#0077B6', amberfx: '#D97706', tealsoft: '#0F766E' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="day02" class="font-sans antialiased">
+
+  <!-- HERO -->
+  <header class="bg-gradient-to-br from-navy via-[#1d4578] to-ocean text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-11">
+      <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full mb-4">
+        <span>⚡ День 2 • Неделя 1: Электростатика</span>
+        <span class="opacity-60">•</span>
+        <span>От точечной силы — к полю целого тела</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        Электрическое поле, нарезка <i>dq</i>, закон Гаусса и вырезанная полость
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed">
+        Вчера мы считали силы между отдельными шариками. Но на «Росатоме» заряд обычно размазан по кольцу, стержню,
+        пластине или шару. Сегодня освоим три суперсилы: поймём поле Фарадея (и куда делся второй заряд!), научимся
+        нарезать тела на ломтики <i>dq</i>, а затем укротим закон Гаусса и метод «вырезанной полости».
+      </p>
+      <nav class="mt-6 flex flex-wrap gap-2">
+        <a href="#sec-field" class="text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition px-3 py-2 rounded-xl">1. Поле и q₀</a>
+        <a href="#sec-dq" class="text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition px-3 py-2 rounded-xl shadow">2. Кольцо, стержень и dq</a>
+        <a href="#sec-gauss" class="text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition px-3 py-2 rounded-xl shadow">3. Закон Гаусса + 4 формы</a>
+        <a href="#sec-cavity" class="text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition px-3 py-2 rounded-xl">4. Пластины и полость</a>
+        <a href="#sec-tasks" class="text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition px-3 py-2 rounded-xl">5. Задачи А, Б и практика</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-8 sm:space-y-10">
+
+    <!-- ==================== 1. ПОЛЕ ФАРАДЕЯ И КУДА ПРОПАЛ ВТОРОЙ ЗАРЯД ==================== -->
+    <section id="sec-field" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">1</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Зачем Фарадей придумал поле — и куда пропал второй заряд?</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Меняем оптику: вместо силы на конкретный шарик изучаем «карту пространства»</p>
+        </div>
+      </div>
+
+      <p class="text-slate-700 leading-relaxed mb-3">
+        Представь два заряженных шарика на разных концах стола. В законе Кулона кажется, будто первый шарик каким-то колдовством
+        «телепатически» толкает второй через пустоту. Майклу Фарадею (1830–1840-е гг.) это ужасно не нравилось — и он предложил гениальный взгляд:
+        <strong>пространство вокруг заряда не пустое!</strong> Первый заряд меняет состояние пространства вокруг себя — создаёт <strong>электрическое поле</strong>.
+        А второй заряд просто чувствует это поле ровно в той точке, где стоит.
+      </p>
+
+      <div class="callout callout-hood">
+        <div class="callout-title">🌡️ Образ в голове: температура в комнате</div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          У батареи в комнате жарко (+28°C), у окна прохладно (+18°C). Температура — это свойство <em>самой точки комнаты</em>,
+          а не термометра, который ты туда принесёшь. Точно так же <strong>напряжённость поля <span class="vec">E</span></strong> — это свойство самой точки пространства:
+          какую силу она приложит к каждому <strong>+1 кулону</strong> заряда.
+        </p>
+      </div>
+
+      <h3 class="text-lg font-extrabold text-navy mt-6 mb-2">А куда же пропал второй заряд из закона Кулона?</h3>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        Он не потерялся — <strong>его специально сократили!</strong> Мы ставим в нужную точку крошечный положительный «пробный» заряд
+        <b class="text-amber-700"><i>q</i><sub>0</sub></b> (маленький, чтобы сам не спугнул источники!), записываем закон Кулона и делим силу на <i>q</i><sub>0</sub>:
+      </p>
+
+      <div class="formula-box space-y-3">
+        <div class="text-base sm:text-xl font-semibold text-navy">
+          <i>E</i> &nbsp;=&nbsp;
+          <span class="frac"><span><i>F</i></span><span><b class="text-amber-700"><i>q</i><sub>0</sub></b></span></span>
+          &nbsp;=&nbsp;
+          <span class="frac"><span><i>k</i> · <i>Q</i> · <span class="cancel"><i>q</i><sub>0</sub></span></span><span><i>r</i><sup>2</sup> · <span class="cancel"><i>q</i><sub>0</sub></span></span></span>
+          &nbsp;=&nbsp;
+          <span class="bg-sky-100 text-navy px-3 py-1 rounded-xl font-extrabold">
+            <i>k</i> <span class="frac"><span><i>Q</i></span><span><i>r</i><sup>2</sup></span></span>
+          </span>
+          &nbsp;&nbsp;&nbsp;и обратно:&nbsp;&nbsp;&nbsp;
+          <span class="vec font-bold">F</span> = <i>q</i> · <span class="vec font-bold">E</span>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500">
+          Точно такой же трюк ты делал в 9 классе с гравитацией: разделил <i>F</i><sub>тяж</sub> = <i>GMm/R</i>² на массу яблока <i>m</i> и получил <strong><i>g = GM/R</i>²</strong> — свойство самой точки возле Земли!
+        </div>
+      </div>
+
+      <!-- ИНТЕРАКТИВ 1: ПРОВЕРКА СОКРАЩЕНИЯ q0 -->
+      <div class="mt-5 rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-sm font-extrabold text-amber-950">🧪 Мини-проверка: меняй пробный заряд <i>q</i><sub>0</sub> в точке <i>P</i></div>
+            <div class="text-xs text-amber-800">Источник <i>Q</i> = 1 нКл на расстоянии <i>r</i> = 0,3 м</div>
+          </div>
+          <div class="text-sm font-bold bg-white text-amber-800 px-3 py-1.5 rounded-xl border border-amber-200 self-start sm:self-auto">
+            <i>q</i><sub>0</sub> = <span id="q0-val">3</span> мкКл
+          </div>
+        </div>
+        <input id="q0-slider" type="range" min="1" max="10" step="1" value="3" class="nice-range amber w-full mb-3.5" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="bg-white rounded-xl p-3 border border-amber-200/70">
+            <div class="text-xs text-slate-500">Сила <i>F</i> = <i>kQq</i><sub>0</sub>/<i>r</i>²</div>
+            <div id="df-out" class="text-lg font-extrabold text-amber-700 mt-0.5">0,30 мН</div>
+            <div class="text-[11px] text-amber-700/80">Растёт вместе с <i>q</i><sub>0</sub></div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-amber-200/70 flex flex-col justify-center">
+            <div class="text-xs text-slate-500">Делим силу на <i>q</i><sub>0</sub></div>
+            <div id="ratio-out" class="text-sm font-bold text-slate-700 mt-0.5">0,30 мН ÷ 3 мкКл</div>
+            <div class="text-[11px] text-slate-500"><i>q</i><sub>0</sub> сокращается!</div>
+          </div>
+          <div class="bg-navy text-white rounded-xl p-3 shadow-sm">
+            <div class="text-xs text-sky-200">Напряжённость <i>E</i></div>
+            <div id="de-out" class="text-lg font-extrabold mt-0.5">100 Н/Кл</div>
+            <div class="text-[11px] text-emerald-300 font-medium">Стоит как скала!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Силовые линии -->
+      <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-sm text-slate-700 leading-relaxed">
+        <strong class="text-navy block mb-1">Что такое силовые линии (и почему электрон летит против них)?</strong>
+        Силовые линии — это <em>карта ветров</em> для положительного пробного заряда: касательная к линии показывает направление <span class="vec">E</span>,
+        а <strong>густота</strong> линий показывает силу поля (чем гуще — тем сильнее). В электростатике линии <strong>выходят из плюсов</strong>,
+        <strong>заходят в минусы</strong> (или уходят в бесконечность) и <strong>никогда не пересекаются</strong> (иначе в одной точке поле смотрело бы сразу в две стороны).
+        Помни: отрицательный <strong>электрон</strong> получает силу <span class="vec">F</span> = −<i>e</i><span class="vec">E</span> — строго <strong>против</strong> стрелок поля!
+      </div>
+    </section>
+
+    <!-- ==================== 2. НЕПРЕРЫВНЫЙ ЗАРЯД: dq, КОЛЬЦО, СТЕРЖЕНЬ И ДУГА ==================== -->
+    <section id="sec-dq" class="bg-white rounded-3xl shadow-md border border-sky-200 p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center shrink-0">2</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Когда заряд размазан: метод «нарезки колбасы» (<i>dq</i>, кольцо и стержень)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Закон Кулона работает только для точек — значит, порежем тело на микроточки!</p>
+        </div>
+      </div>
+
+      <p class="text-slate-700 leading-relaxed mb-4">
+        Если заряд размазан по стержню или кольцу, нельзя просто подставить весь заряд <i>Q</i> в формулу <i>kQ/r</i>² — разные кусочки тела
+        находятся на разных расстояниях и толкают под разными углами! Выход один: <strong>разрезать тело на микроскопические ломтики</strong>.
+        Каждый ломтик настолько мал, что ведёт себя как точечный заряд <strong><i>dq</i></strong>.
+        А чтобы знать, сколько заряда сидит в одном ломтике, вводят три «густоты» (плотности) заряда:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-extrabold uppercase text-ocean mb-1">1D • Нить / стержень</div>
+          <div class="text-lg font-extrabold text-navy"><i>dq</i> = <i>λ · dl</i></div>
+          <p class="text-xs text-slate-600 mt-1"><strong><i>λ</i> (лямбда, Кл/м)</strong> — сколько кулонов в 1 метре проволоки (как граммы соли на 1 см колбасы).</p>
+        </div>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-extrabold uppercase text-amber-700 mb-1">2D • Лист / пластина</div>
+          <div class="text-lg font-extrabold text-navy"><i>dq</i> = <i>σ · dS</i></div>
+          <p class="text-xs text-slate-600 mt-1"><strong><i>σ</i> (сигма, Кл/м²)</strong> — сколько кулонов намазано на 1 квадратный метр поверхности.</p>
+        </div>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-extrabold uppercase text-emerald-700 mb-1">3D • Сплошной шар</div>
+          <div class="text-lg font-extrabold text-navy"><i>dq</i> = <i>ρ · dV</i></div>
+          <p class="text-xs text-slate-600 mt-1"><strong><i>ρ</i> (ро, Кл/м³)</strong> — сколько кулонов сидит в 1 кубическом метре объёма.</p>
+        </div>
+      </div>
+
+      <!-- Кольцо и Дуга (кратко и суперпонятно!) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-4 sm:p-5 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-ocean">Пример 1 • Кольцо радиуса <i>R</i> на своей оси (высота <i>z</i>)</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Здесь симметрия дарит настоящий подарок: <strong>все</strong> кусочки <i>dq</i> кольца удалены от точки <i>P</i> на одно и то же расстояние
+            <i>r</i> = √(<i>R</i>² + <i>z</i>²)! У противоположных пар боковые стрелки гасятся в ноль, а вертикальные проекции равны
+            <i>dE<sub>z</sub></i> = <i>dE</i>·cos <i>α</i> = (<i>k dq / r</i>²)·(<i>z/r</i>). Выносим одинаковое <i>kz/r</i>³ за сумму — а сумма всех <i>dq</i> просто равна <i>Q</i>!
+          </p>
+          <div class="bg-white border border-sky-200 rounded-xl p-2.5 text-center font-extrabold text-navy text-sm sm:text-base">
+            <i>E</i>(<i>z</i>) = <span class="frac"><span><i>k · Q · z</i></span><span>(<i>R</i>² + <i>z</i>²)<sup>3/2</sup></span></span>
+          </div>
+          <p class="text-[11px] text-slate-600">
+            Проверь: в центре (<i>z</i> = 0) → <i>E</i> = 0 (идеальный баланс пар); далеко (<i>z</i> ≫ <i>R</i>) → <i>E ≈ kQ/z</i>² (кольцо сжимается в точку!).
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 sm:p-5 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Пример 2 • Дуга окружности радиуса <i>R</i> в центре</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Дуга с плотностью <i>λ</i> занимает углы от −<i>θ</i> до +<i>θ</i>. Каждый элемент длины <i>dl = R dα</i> находится на расстоянии <i>R</i> от центра:
+            <i>dE</i> = <i>kλ R dα / R</i>² = (<i>kλ/R</i>)<i>dα</i>. Поперечные части пар гасятся, складываем cos <i>α</i> от −<i>θ</i> до +<i>θ</i> (интеграл от cos <i>α</i> это sin <i>α</i>!):
+          </p>
+          <div class="bg-white border border-indigo-200 rounded-xl p-2.5 text-center font-extrabold text-navy text-sm sm:text-base">
+            <i>E</i><sub>дуги</sub> = <span class="frac"><span>2<i>kλ</i></span><span><i>R</i></span></span> sin <i>θ</i>
+            &nbsp;&nbsp;<span class="text-xs font-normal text-slate-500">(для полукольца <i>θ</i>=90°: 2<i>kλ/R</i>)</span>
+          </div>
+          <p class="text-[11px] text-slate-600">
+            А если замкнуть в полное кольцо (<i>θ</i> = 180°): sin 180° = 0 ⇒ поле в центре снова ровно ноль!
+          </p>
+        </div>
+      </div>
+
+      <!-- ИНТЕРАКТИВ 2: СТЕРЖЕНЬ И ИНТЕГРАЛ (ИЗ к_day_2.html) -->
+      <div class="border-t border-slate-200 pt-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-navy">
+              🧪 Интерактив: Конечный стержень — как кусочки <i>dq</i> собираются в интеграл
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Двигай <i>N</i> и води мышкой/пальцем по стержню или столбикам!
+              <a href="math-toolkit.html#sec-integral" class="math-ref ml-1">📐 Что такое интеграл?</a>
+            </p>
+          </div>
+          <button id="animate-btn" type="button" class="bg-ocean hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition shrink-0">
+            ▶ Превратить сумму в интеграл
+          </button>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 mb-4 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="n-slider" class="text-xs sm:text-sm font-bold text-navy">На сколько кусочков режем стержень (<i>N</i>):</label>
+                <span id="n-badge" class="text-xs sm:text-sm font-extrabold bg-navy text-white px-2.5 py-0.5 rounded-lg">N = 5</span>
+              </div>
+              <input id="n-slider" type="range" min="1" max="80" step="1" value="5" class="nice-range w-full" />
+              <div class="flex flex-wrap gap-1.5 mt-2.5">
+                <button type="button" data-n="3" class="n-preset text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-ocean">3 куска</button>
+                <button type="button" data-n="5" class="n-preset text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-ocean">5 кусков</button>
+                <button type="button" data-n="11" class="n-preset text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-ocean">11 кусков</button>
+                <button type="button" data-n="35" class="n-preset text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-ocean">35 кусков</button>
+                <button type="button" data-n="inf" class="n-preset text-xs font-bold px-2.5 py-1 rounded-lg bg-navy text-white">∞ (Интеграл!)</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="a-slider" class="text-xs sm:text-sm font-bold text-navy">Высота точки <i>P</i> над стержнем (<i>a</i>):</label>
+                <span id="a-badge" class="text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-lg">a = 0,50 м</span>
+              </div>
+              <input id="a-slider" type="range" min="0.30" max="1.40" step="0.05" value="0.50" class="nice-range amber w-full" />
+              <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-2.5 text-xs text-slate-700">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="toggle-curve" type="checkbox" checked class="accent-[#1B365D]" /><span>Гладкая кривая</span></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="toggle-twin" type="checkbox" checked class="accent-[#0077B6]" /><span>Симметричная пара</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 mb-4 text-center">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3">
+            <div class="text-[11px] font-medium text-ocean">Сумма Σ Δ<i>E<sub>y</sub></i> (<span id="sum-n-label">N = 5</span>)</div>
+            <div id="sum-val" class="text-lg sm:text-xl font-extrabold text-navy mt-0.5">—</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+            <div class="text-[11px] font-medium text-emerald-700">Точный интеграл ∫</div>
+            <div id="exact-val" class="text-lg sm:text-xl font-extrabold text-emerald-800 mt-0.5">—</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">
+            <div class="text-[11px] font-medium text-slate-600">Ошибка нарезки</div>
+            <div id="err-val" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-0.5">—</div>
+            <div id="err-hint" class="text-[10px] text-slate-500 hidden sm:block">Мельче срезы — выше точность</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 min-w-0">
+            <div class="flex justify-between text-xs font-bold text-navy mb-1.5 px-1">
+              <span>А. Стержень длиной 2 м в реальности</span>
+              <span class="text-slate-400 font-medium">наведи / нажми</span>
+            </div>
+            <canvas id="rod-canvas" class="sim-canvas border border-slate-200"></canvas>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 min-w-0">
+            <div class="flex justify-between text-xs font-bold text-navy mb-1.5 px-1">
+              <span>Б. График: площадь = вклад Δ<i>E<sub>y</sub></i></span>
+              <span class="text-ocean font-medium">высота × Δx</span>
+            </div>
+            <canvas id="graph-canvas" class="sim-canvas border border-slate-200"></canvas>
+          </div>
+        </div>
+
+        <div id="inspect-card" class="mt-3 rounded-2xl bg-slate-900 text-white p-3.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div id="inspect-text" class="leading-relaxed">Наведи курсор или палец на любой кусочек стержня или столбик графика!</div>
+          <div id="inspect-math" class="bg-white/10 rounded-xl px-3 py-1.5 font-mono text-xs text-sky-200 shrink-0">Высота × Δx = ΔE<sub>y</sub></div>
+        </div>
+
+        <div class="formula-box mt-4 text-sm sm:text-base font-bold text-navy">
+          Итог для стержня длиной 2<i>L</i>: &nbsp;
+          <i>E<sub>y</sub></i> =
+          <span class="int-wrap text-ocean">
+            <span class="int-sym">∫</span>
+            <span class="int-limits"><span>+<i>L</i></span><span>−<i>L</i></span></span>
+          </span>
+          <span class="frac"><span><i>k λ a</i></span><span>(<i>a</i><sup>2</sup> + <i>x</i><sup>2</sup>)<sup>3/2</sup></span></span> <i>dx</i>
+          &nbsp;=&nbsp;
+          <span class="bg-sky-100 px-2.5 py-1 rounded-xl">
+            <span class="frac"><span>2<i>kλL</i></span><span><i>a</i>√(<i>a</i><sup>2</sup> + <i>L</i><sup>2</sup>)</span></span>
+            = <span class="frac"><span>2<i>kλ</i></span><span><i>a</i></span></span> sin <i>θ</i>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ЗАКОН ГАУССА: ПОТОК, НЕВИДИМЫЙ МЕШОК И 4 ФОРМЫ ==================== -->
+    <section id="sec-gauss" class="bg-white rounded-3xl shadow-md border border-sky-200 p-5 sm:p-8 space-y-8">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">3</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Закон Гаусса без магии: сачок под дождём, «невидимый мешок» и 4 формы</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Когда есть симметрия, мы вообще не интегрируем — мы просто считаем поток!</p>
+        </div>
+      </div>
+
+      <!-- 3.1 ПОТОК КАК САЧОК -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-extrabold text-navy">3.1. Что такое поток <i>Φ</i><sub><i>E</i></sub>? Представь сачок под косым дождём</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Забудь на минуту про электричество. Представь ровный ветер (или дождь) и проволочное кольцо-сачок площадью <i>S</i>.
+          <strong>Поток</strong> — это просто ответ на вопрос: <em>«сколько линий поля реально пролетело <strong>сквозь</strong> наше кольцо?»</em>
+          Оно зависит от силы поля (<i>E</i>), площади кольца (<i>S</i>) и угла поворота (cos <i>β</i>, где <i>β</i> — угол до перпендикуляра-нормали <i>n</i>).
+          Поверни сачок прямо сейчас:
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+            <canvas id="flux-canvas" class="sim-canvas border border-slate-200"></canvas>
+            <div class="flex flex-wrap gap-3 mt-2 px-1 text-[11px] text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-emerald-500 inline-block"></span>прошли сквозь</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-slate-300 inline-block"></span>мимо</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-amber-500 inline-block"></span>нормаль <i>n</i></span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="bg-navy text-white rounded-2xl p-3.5 text-center">
+              <div class="text-lg sm:text-xl font-extrabold"><i>Φ</i><sub><i>E</i></sub> = <i>E</i> · <i>S</i> · cos <i>β</i></div>
+              <div id="flux-formula-live" class="text-xs text-amber-300 font-semibold mt-1">3,0 × 1,0 × cos(30°) = 2,60</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                  <label for="flux-angle">Угол <i>β</i>:</label>
+                  <span id="flux-angle-badge" class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">30°</span>
+                </div>
+                <input id="flux-angle" type="range" min="0" max="90" step="1" value="30" class="nice-range amber w-full" />
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button type="button" data-angle="0" class="angle-preset text-[11px] font-semibold px-2 py-1 rounded-lg bg-white border border-slate-300">0° (макс)</button>
+                  <button type="button" data-angle="60" class="angle-preset text-[11px] font-semibold px-2 py-1 rounded-lg bg-white border border-slate-300">60° (½)</button>
+                  <button type="button" data-angle="90" class="angle-preset text-[11px] font-semibold px-2 py-1 rounded-lg bg-white border border-slate-300">90° (ребром = 0!)</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between text-[11px] font-bold text-navy"><span>Поле <i>E</i></span><span id="flux-e-badge" class="text-ocean">3,0</span></div>
+                  <input id="flux-e" type="range" min="1" max="5" step="0.5" value="3" class="nice-range w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] font-bold text-navy"><span>Площадь <i>S</i></span><span id="flux-s-badge" class="text-teal-700">1,0</span></div>
+                  <input id="flux-s" type="range" min="0.5" max="1.6" step="0.1" value="1.0" class="nice-range emerald w-full" />
+                </div>
+              </div>
+            </div>
+            <div id="flux-state-msg" class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl p-3 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 НЕВИДИМЫЙ МЕШОК ГАУССА -->
+      <div class="border-t border-slate-200 pt-6 space-y-4">
+        <h3 class="text-lg font-extrabold text-navy">3.2. Главный фокус Гаусса: «невидимый мешок» (таскай заряд!)</h3>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Надень на лампочку (заряд +<i>Q</i>) прозрачный мешок. Надуй мешок втрое больше или сомни его в кривой сапог —
+          сквозь стенки наружу всё равно вылетят <strong>ровно все 100% лучей</strong>! А вытащишь лампочку наружу — каждый луч,
+          который влетел в мешок (<span class="text-rose-600 font-bold">−1</span>), обязан вылететь с другой стороны (<span class="text-emerald-600 font-bold">+1</span>), итого <strong>0</strong>!
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-bag="sphere" class="bag-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition tab-btn-active">1. Сфера (крути r!)</button>
+          <button type="button" data-bag="lumpy" class="bag-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">2. Мятый мешок (таскай заряд!)</button>
+          <button type="button" data-bag="outside" class="bag-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">3. Заряд снаружи (= 0)</button>
+          <button type="button" data-bag="dipole" class="bag-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">4. Диполь +Q и −Q</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+            <div class="flex items-center justify-between gap-2 mb-2 px-1">
+              <span id="bag-hint" class="text-xs font-semibold text-ocean">Крути радиус сферы r — смотри, как E падает, а поток застыл!</span>
+              <button id="bag-sign-btn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-300 shrink-0">Знак: +Q</button>
+            </div>
+            <canvas id="bag-canvas" class="sim-canvas draggable-canvas border border-slate-200"></canvas>
+            <div class="flex flex-wrap gap-3 mt-2 px-1 text-[11px] text-slate-600">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>выход (+1)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>вход (−1)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-600 inline-block"></span>стенка мешка</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"><div class="text-[10px] font-bold text-emerald-700">Вышло (+)</div><div id="bag-out-cnt" class="text-xl font-extrabold text-emerald-700">12</div></div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5"><div class="text-[10px] font-bold text-rose-700">Вошло (−)</div><div id="bag-in-cnt" class="text-xl font-extrabold text-rose-700">0</div></div>
+              <div class="bg-navy text-white rounded-xl p-2.5"><div class="text-[10px] font-bold text-sky-200">Итог <i>Φ</i><sub><i>E</i></sub></div><div id="bag-net-cnt" class="text-xl font-extrabold text-emerald-300">+12</div></div>
+            </div>
+
+            <div id="bag-controls-sphere" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex justify-between text-xs sm:text-sm font-bold text-navy">
+                <label for="bag-radius-slider">Радиус сферы <i>r</i>:</label>
+                <span id="bag-radius-badge" class="bg-sky-100 text-ocean px-2 py-0.5 rounded-lg">1,10 R</span>
+              </div>
+              <input id="bag-radius-slider" type="range" min="0.6" max="2.2" step="0.05" value="1.1" class="nice-range w-full" />
+              <div class="grid grid-cols-2 gap-2 text-xs text-center">
+                <div class="bg-white border border-slate-200 rounded-xl p-2"><div class="text-[10px] text-slate-500">Поле <i>E</i> ∝ 1/<i>r</i>²</div><div id="bag-e-ratio" class="font-extrabold text-ocean">0,83 · E₀</div></div>
+                <div class="bg-white border border-slate-200 rounded-xl p-2"><div class="text-[10px] text-slate-500">Площадь <i>S</i> ∝ <i>r</i>²</div><div id="bag-s-ratio" class="font-extrabold text-amber-700">1,21 · S₀</div></div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-center text-xs font-bold text-emerald-900">
+                <i>E · S</i> = <span id="bag-prod">1,00</span> · (<i>Q / ε</i>₀) — радиус сократился!
+              </div>
+            </div>
+
+            <div id="bag-controls-lumpy" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex justify-between text-xs sm:text-sm font-bold text-navy">
+                <label for="bag-morph-slider">Помятость мешка:</label>
+                <span id="bag-morph-badge" class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">Сильно!</span>
+              </div>
+              <input id="bag-morph-slider" type="range" min="0" max="1" step="0.02" value="0.75" class="nice-range amber w-full" />
+              <p class="text-xs text-slate-600">Таскай оранжевый шарик внутрь и наружу — смотри, как итог мгновенно прыгает между <strong>+12</strong> и <strong>0</strong>!</p>
+            </div>
+
+            <div id="bag-explain" class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="text-xs text-slate-500 mb-1.5">Вот зачем в Дне 1 физики вытащили 4<i>π</i> из <i>k</i>: здесь оно идеально уничтожается!</div>
+          <div class="text-base sm:text-xl font-bold text-navy">
+            <i>Φ</i><sub><i>E</i></sub> = ∮ <span class="vec">E</span> · <i>d</i><span class="vec">S</span> =
+            <span class="frac"><span><i>Q</i></span><span><span class="cancel">4<i>π</i></span> <i>ε</i><sub>0</sub> <span class="cancel"><i>r</i><sup>2</sup></span></span></span>
+            · <span class="cancel">4<i>π</i></span> <span class="cancel"><i>r</i><sup>2</sup></span>
+            = <span class="bg-sky-100 px-3 py-1 rounded-xl font-extrabold"><span class="frac"><span><i>Q</i><sub>внутр</sub></span><span><i>ε</i><sub>0</sub></span></span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 ВСЕ 4 КЛАССИЧЕСКИЕ ФОРМЫ ГАУССА -->
+      <div class="border-t border-slate-200 pt-6 space-y-4">
+        <h3 class="text-lg font-extrabold text-navy">3.3. Все 4 классические формы Гаусса + живые графики <i>E</i>(<i>r</i>)</h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Выбирай форму и крути ползунки — смотри, как выбирается идеальный «мешок», где поток 0, и как строится график поля!
+        </p>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <button type="button" data-shape="shell" class="shape-tab px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition text-left tab-btn-active">
+            <div class="text-[10px] opacity-80">Форма 1</div><div>Полая оболочка</div>
+          </button>
+          <button type="button" data-shape="solid" class="shape-tab px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border border-slate-300 bg-white text-slate-700 hover:border-ocean transition text-left">
+            <div class="text-[10px] opacity-70">Форма 2</div><div>Сплошной шар</div>
+          </button>
+          <button type="button" data-shape="wire" class="shape-tab px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border border-slate-300 bg-white text-slate-700 hover:border-ocean transition text-left">
+            <div class="text-[10px] opacity-70">Форма 3</div><div>Бесконечная нить</div>
+          </button>
+          <button type="button" data-shape="plane" class="shape-tab px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border border-slate-300 bg-white text-slate-700 hover:border-ocean transition text-left">
+            <div class="text-[10px] opacity-70">Форма 4</div><div>Бесконечная плоскость</div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-6 space-y-3 min-w-0">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              <canvas id="shape-canvas" class="sim-canvas border border-slate-200"></canvas>
+              <div class="mt-3 px-1 space-y-2">
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                    <label id="shape-r-label" for="shape-r-slider">Радиус сферы <i>r</i>:</label>
+                    <span id="shape-r-badge" class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">r = 1,40 R</span>
+                  </div>
+                  <input id="shape-r-slider" type="range" min="0.15" max="2.2" step="0.05" value="1.4" class="nice-range amber w-full" />
+                </div>
+                <div id="shape-extra-ctrl" class="hidden">
+                  <div class="flex justify-between text-xs font-bold text-navy mb-1">
+                    <label id="shape-extra-label" for="shape-extra-slider">Длина <i>L</i>:</label>
+                    <span id="shape-extra-badge" class="bg-sky-100 text-ocean px-2 py-0.5 rounded-lg">1,0</span>
+                  </div>
+                  <input id="shape-extra-slider" type="range" min="0.5" max="1.6" step="0.1" value="1.0" class="nice-range w-full" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-3 text-center">
+                <div class="bg-white border border-slate-200 rounded-xl p-2"><div class="text-[10px] text-slate-500">Заряд внутри <i>Q</i><sub>внутр</sub></div><div id="shape-q-out" class="text-sm font-extrabold text-amber-700">1,00 · Q</div></div>
+                <div class="bg-navy text-white rounded-xl p-2"><div class="text-[10px] text-sky-200">Поле <i>E</i> на стенке</div><div id="shape-e-out" class="text-sm font-extrabold text-emerald-300">0,51 · E<sub>R</sub></div></div>
+              </div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              <div class="flex justify-between px-1 mb-1 text-xs font-bold text-navy">
+                <span id="shape-graph-title">График <i>E</i>(<i>r</i>)</span>
+                <span class="text-[11px] font-normal text-slate-500">красная точка = сейчас</span>
+              </div>
+              <canvas id="shape-graph-canvas" class="sim-canvas border border-slate-200"></canvas>
+            </div>
+          </div>
+
+          <div id="shape-text-panel" class="lg:col-span-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ДВЕ ПЛАСТИНЫ + ВЫРЕЗАННАЯ ПОЛОСТЬ + РЕАЛЬНЫЙ МИР ==================== -->
+    <section id="sec-cavity" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-7">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">4</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Два королевских трюка суперпозиции: две пластины и «вырезанная полость»</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Любимые сюжеты жюри МИФИ (и прямой мостик к самостоятельной задаче про плазму!)</p>
+        </div>
+      </div>
+
+      <!-- Две пластины -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold text-navy">⚡ Трюк 1: Две большие пластины (нажимай, чтобы менять знаки!)</div>
+            <div class="text-xs text-slate-500">Каждая пластина даёт поле <i>σ</i>/(2<i>ε</i>₀), не зависящее от расстояния — просто складываем стрелки в 3 зонах</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="plate1-toggle" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-ocean text-white">Левая: +σ</button>
+            <button id="plate2-toggle" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-600 text-white">Правая: −σ</button>
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer"><input id="plates-show-sep" type="checkbox" checked class="accent-[#1B365D]" /><span>Отдельно E₁ и E₂</span></label>
+          </div>
+        </div>
+        <canvas id="plates-canvas" class="sim-canvas border border-slate-200"></canvas>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] text-slate-500">Слева</div><div id="plate-res-left" class="font-extrabold text-navy">0</div></div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"><div class="text-[10px] text-emerald-700">Между пластинами</div><div id="plate-res-mid" class="font-extrabold text-emerald-800">σ / ε₀ (→)</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] text-slate-500">Справа</div><div id="plate-res-right" class="font-extrabold text-navy">0</div></div>
+        </div>
+      </div>
+
+      <!-- Вырезанная полость + интерактив! -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-navy">🕳️ Трюк 2: Метод «вырезанной полости» (убрал заряд = добавил минус!)</div>
+          <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+            Из сплошного заряженного шара (+<i>ρ</i>) вырезали сферическую дырку, сдвинутую на вектор <span class="vec">a</span>.
+            Кажется, симметрия сломана и придётся мучиться? Вовсе нет! Представь <strong>целый шар (+<i>ρ</i>)</strong> и наложи прямо в место дырки
+            <strong>маленький шар с отрицательной плотностью (−<i>ρ</i>)</strong>. Внутри дырки +<i>ρ</i> и −<i>ρ</i> уничтожатся — получится пустота!
+            А их поля внутри складываются в волшебную константу:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-7">
+            <canvas id="cavity-canvas" class="sim-canvas draggable-canvas border border-slate-200"></canvas>
+            <div class="text-[11px] text-slate-500 mt-1 px-1">Таскай зелёную пробную точку <i>P</i> внутри полости — смотри, как зелёная стрелка <span class="vec">E</span><sub>рез</sub> вообще не меняется!</div>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-navy space-y-1.5">
+              <div>От большого шара: <span class="vec">E</span><sub>1</sub> = <span class="frac"><span><i>ρ</i></span><span>3<i>ε</i><sub>0</sub></span></span> <span class="vec">r</span></div>
+              <div>От «минус-шара»: <span class="vec">E</span><sub>2</sub> = −<span class="frac"><span><i>ρ</i></span><span>3<i>ε</i><sub>0</sub></span></span> (<span class="vec">r</span> − <span class="vec">a</span>)</div>
+              <div class="pt-1.5 border-t border-slate-200 font-extrabold text-emerald-700 text-base">
+                Сумма: <span class="vec">E</span> = <span class="frac"><span><i>ρ</i></span><span>3<i>ε</i><sub>0</sub></span></span> <span class="vec">a</span> = const!
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Радиус-вектор самой точки <span class="vec">r</span> полностью сократился! Внутри сферической полости поле идеально <strong>однородно</strong>
+              и смотрит строго вдоль отрезка от центра большого шара <i>O</i> к центру полости <i>O′</i>!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Реальный мир -->
+      <div class="callout callout-real !m-0">
+        <div class="callout-title">🏭 В реальном мире: электрофильтры ТЭЦ и колебания плазмы</div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          На электростанциях дымовой газ с золой прогоняют через <strong>электрофильтр</strong>: пылинки получают заряд и под действием силы
+          <span class="vec">F</span> = <i>q</i><span class="vec">E</span> улетают на собирающие пластины, а из трубы идёт чистый воздух.
+          А в <strong>плазме</strong> (газ из свободных электронов и ионов) малейший сдвиг слоя электронов на расстояние <i>x</i> тут же оголяет два
+          разноимённо заряженных слоя +<i>en</i> и −<i>en</i> — ровно как две пластины выше! Их поле мощно тянет электроны назад (это сюжет Самостоятельной задачи 1!).
+        </p>
+      </div>
+    </section>
+
+    <!-- АРСЕНАЛ, ГРАБЛИ И ОСТАНОВИСЬ-ПОДУМАЙ -->
+    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="callout callout-tip !m-0">
+          <div class="callout-title">🧰 Арсенал олимпиадника</div>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <li><strong>Сначала симметрия, потом интеграл:</strong> найди парные кусочки, чьи боковые стрелки гасятся.</li>
+            <li><strong>Гаусс — только при симметрии:</strong> сфера, бесконечная нить, бесконечная плоскость. Для короткого стержня — режь на <i>dq</i>!</li>
+            <li><strong>Полость = целое + «минус-кусок»:</strong> универсальный ключ для вырезанных сфер, цилиндров и пластин.</li>
+          </ol>
+        </div>
+        <div class="callout callout-warn !m-0">
+          <div class="callout-title">⚠️ Осторожно, грабли!</div>
+          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <li><strong>«Поток 0 ⇒ поле 0»:</strong> враньё! Взгляни на диполь в песочнице выше: <i>Φ</i> = 0, а на стенке поле ненулевое!</li>
+            <li><strong>Забыть двойку у плоскости:</strong> у <em>одной</em> плоскости <i>E = σ/(2ε₀)</i> (две крышки у таблетки!); <i>σ/ε₀</i> — между <em>двумя</em> пластинами!</li>
+            <li><strong>Заменять кольцо точкой вблизи:</strong> на расстоянии <i>z ≈ R</i> закон 1/<i>z</i>² неверен — пиши точную формулу кольца!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 pt-5 space-y-3">
+        <h3 class="text-lg font-extrabold text-navy">🤔 Остановись и подумай (проверка понимания)</h3>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p class="text-sm font-semibold text-navy">Вопрос 1. В центре равномерно заряженного кольца поле равно нулю. Значит ли это, что кусочки кольца не создают там никакого поля?</p>
+          <button type="button" data-spoiler-btn="d2-q1" class="mt-2 text-xs font-bold text-ocean hover:underline">Проверить себя (показать ответ) ▼</button>
+          <div id="d2-q1" class="answer-body mt-2 pt-2 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
+            <strong>Нет!</strong> Каждый кусочек создаёт ненулевую стрелку в центре, но диаметрально противоположный кусочек создаёт точно такую же стрелку навстречу. Ноль — результат векторной компенсации.
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p class="text-sm font-semibold text-navy">Вопрос 2. Замкнутая поверхность окружает диполь (+<i>Q</i> и −<i>Q</i>). Поток равен нулю. Обязательно ли поле равно нулю в каждой точке поверхности?</p>
+          <button type="button" data-spoiler-btn="d2-q2" class="mt-2 text-xs font-bold text-ocean hover:underline">Проверить себя (показать ответ) ▼</button>
+          <div id="d2-q2" class="answer-body mt-2 pt-2 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
+            <strong>Нет!</strong> Нулевой поток значит лишь, что <i>Q</i><sub>внутр</sub> = 0: сколько линий вышло из одного бока мешка, столько же влетело в другой. Само поле на поверхности явно не равно нулю (проверь во вкладке «Диполь» выше!).
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p class="text-sm font-semibold text-navy">Вопрос 3. Если отойти от кольца вдоль оси в 2 раза дальше, обязательно ли поле уменьшится ровно в 4 раза?</p>
+          <button type="button" data-spoiler-btn="d2-q3" class="mt-2 text-xs font-bold text-ocean hover:underline">Проверить себя (показать ответ) ▼</button>
+          <div id="d2-q3" class="answer-body mt-2 pt-2 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
+            <strong>Не обязательно!</strong> Это верно только очень далеко (<i>z</i> ≫ <i>R</i>). А вблизи центра (при <i>z</i> &lt; <i>R</i>/√2) при удалении от кольца поле вообще сначала <strong>растёт</strong> от нуля до максимума!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ОПОРНЫЕ ЗАДАЧИ + САМОСТОЯТЕЛЬНАЯ ПРАКТИКА ==================== -->
+    <section id="sec-tasks" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">5</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Две опорные задачи (эталон чистовика МИФИ)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Конечный стержень и сферическая полость — пошаговое оформление</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50/70 space-y-2.5 text-xs sm:text-sm text-slate-700">
+          <div class="inline-block text-xs font-extrabold bg-ocean text-white px-2.5 py-1 rounded-lg">Задача А • Конечный стержень (длина 2L)</div>
+          <p><strong>Условие:</strong> стержень длиной 2<i>L</i> заряжен равномерно (<i>λ</i> &gt; 0). Найти поле на серединном перпендикуляре на расстоянии <i>a</i>.</p>
+          <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1">
+            <p>1. Ось <i>x</i> вдоль стержня, центр в 0. Элемент <i>dq = λdx</i> на расстоянии <i>r</i> = √(<i>a</i>² + <i>x</i>²).</p>
+            <p>2. По симметрии пары ±<i>x</i> гасят <i>E<sub>x</sub></i>; остаётся <i>dE<sub>y</sub></i> = <i>kλa dx</i> / (<i>a</i>² + <i>x</i>²)<sup>3/2</sup>.</p>
+            <p>3. Первообразная для 1/(<i>a</i>²+<i>x</i>²)<sup>3/2</sup> равна <i>x</i> / [<i>a</i>²√(<i>a</i>²+<i>x</i>²)]. Интегрируем от −<i>L</i> до +<i>L</i>:</p>
+            <p class="font-extrabold text-navy"><i>E</i> = 2<i>kλL</i> / [<i>a</i>√(<i>a</i>² + <i>L</i>²)] = (2<i>kλ/a</i>) sin <i>θ</i>.</p>
+            <p class="text-[11px] text-slate-500">Проверка: при <i>L</i> → 0 ⇒ <i>E</i> → 0; при <i>L</i> → ∞ ⇒ <i>E</i> = 2<i>kλ/a</i> = <i>λ</i>/(2<i>πε</i>₀<i>a</i>) (бесконечная нить!).</p>
+          </div>
+        </article>
+
+        <article class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50/70 space-y-2.5 text-xs sm:text-sm text-slate-700">
+          <div class="inline-block text-xs font-extrabold bg-navy text-white px-2.5 py-1 rounded-lg">Задача Б • Смещённая сферическая полость</div>
+          <p><strong>Условие:</strong> в однородном шаре (+<i>ρ</i>) вырезана сферическая полость, смещённая на <span class="vec">a</span>. Найти поле внутри полости.</p>
+          <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1">
+            <p>1. Заменяем вырез суперпозицией: полный шар (+<i>ρ</i>) + шар-вырез (−<i>ρ</i>) с центром в <span class="vec">a</span>.</p>
+            <p>2. По Гауссу внутри однородного шара <span class="vec">E</span> = <i>ρ</i><span class="vec">r</span> / (3<i>ε</i>₀).</p>
+            <p>3. В точке <span class="vec">r</span>: <span class="vec">E</span><sub>1</sub> = <i>ρ</i><span class="vec">r</span>/(3<i>ε</i>₀), <span class="vec">E</span><sub>2</sub> = −<i>ρ</i>(<span class="vec">r</span> − <span class="vec">a</span>)/(3<i>ε</i>₀).</p>
+            <p class="font-extrabold text-navy">Складываем: <span class="vec">E</span> = <i>ρ</i><span class="vec">a</span> / (3<i>ε</i>₀) = const!</p>
+            <p class="text-[11px] text-slate-500">Проверка: при <span class="vec">a</span> = 0 (полость по центру) ⇒ <i>E</i> = 0 — совпадает со сферической оболочкой!</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Самостоятельная практика -->
+      <div class="border-t border-slate-200 pt-6 space-y-4">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-navy">✍️ Самостоятельная практика (2 реальные олимпиадные задачи)</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Решай сам на листке — без ответов и подсказок. Отмечай чек-лист после проверки!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">Задача 1 • Поле в смещённой плазме</div>
+              <div class="text-[11px] text-slate-500 mb-2">Всесоюзная олимпиада, 1971/72, финал, 10 класс, задача № 6</div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                В однородной плазме с концентрацией <i>n</i> (число зарядов каждого знака в единице объёма) все электроны, первоначально находившиеся
+                в слое толщиной <i>x</i>, смещаются по нормали к слою на расстояние <i>x</i>. Найдите электрическое поле <i>E</i> в сечении <i>S–S</i>,
+                проходящем между областью, откуда электроны ушли, и областью, куда они пришли. Размеры слоя велики по сравнению с <i>x</i>.
+              </p>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-1.5 text-xs text-slate-700">
+              <div class="font-bold text-navy">Чек-лист самопроверки:</div>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d2-t1-1" class="mt-0.5 accent-[#1B365D]" /><span>Нарисовал отдельно положительный (+<i>en</i>) и отрицательный (−<i>en</i>) слои.</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d2-t1-2" class="mt-0.5 accent-[#1B365D]" /><span>Проверил направление полей обоих слоёв в сечении <i>S–S</i> (складываются!).</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d2-t1-3" class="mt-0.5 accent-[#1B365D]" /><span>Проверил размерность и случай <i>x</i> → 0.</span></label>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">Задача 2 • Шарик над кольцом</div>
+              <div class="text-[11px] text-slate-500 mb-2">«Шаг в будущее», финал 2025 г., 10 класс, задача № 1</div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                На горизонтальной плоскости вблизи поверхности Земли закреплено тонкое равномерно заряженное кольцо. Небольшой шарик массой <i>m</i> и зарядом <i>q</i>
+                поместили на вертикальную ось кольца на высоте, равной радиусу <i>R</i> кольца. Шарик неподвижно «парит». Найдите радиус <i>R</i>,
+                если заряд кольца одноимёнен с <i>q</i> и равен 2<i>q</i>.
+              </p>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-1.5 text-xs text-slate-700">
+              <div class="font-bold text-navy">Чек-лист самопроверки:</div>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d2-t2-1" class="mt-0.5 accent-[#1B365D]" /><span>Взял точную формулу поля кольца на оси при <i>z = R</i> (а не точку!).</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d2-t2-2" class="mt-0.5 accent-[#1B365D]" /><span>Убедился, что электрическая сила направлена вверх и равна <i>mg</i>.</span></label>
+              <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-check-id="d2-t2-3" class="mt-0.5 accent-[#1B365D]" /><span>Проверил размерность полученного <i>R</i> (должны выйти метры!).</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СВОДНАЯ ТАБЛИЦА-ШПАРГАЛКА ДНЯ 2 -->
+    <section class="bg-navy text-white rounded-3xl p-5 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-extrabold mb-3">📌 Шпаргалка Дня 2: вся картина на одной ладони</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[560px] text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/20 text-amber-300">
+              <th class="py-2 pr-3">Объект</th>
+              <th class="py-2 pr-3">Инструмент</th>
+              <th class="py-2 pr-3">Формула поля <i>E</i></th>
+              <th class="py-2">Ключевой образ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-sky-50">
+            <tr><td class="py-2 pr-3 font-bold">Кольцо на оси (<i>z</i>)</td><td class="py-2 pr-3">Нарезка <i>dq</i></td><td class="py-2 pr-3 font-bold"><i>kQz</i> / (<i>R</i>² + <i>z</i>²)<sup>3/2</sup></td><td class="py-2">В центре 0, далеко 1/<i>z</i>²</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Стержень (2<i>L</i>) / Дуга</td><td class="py-2 pr-3">Нарезка <i>dq</i></td><td class="py-2 pr-3 font-bold">(2<i>kλ/a</i>) sin <i>θ</i></td><td class="py-2">Боковые стрелки пар гасятся</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Полая оболочка</td><td class="py-2 pr-3">Гаусс (сфера)</td><td class="py-2 pr-3 font-bold">0 (внутри); <i>kQ/r</i>² (снаружи)</td><td class="py-2">Лучи в 3D → 1/<i>r</i>²</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Сплошной шар (<i>r &lt; R</i>)</td><td class="py-2 pr-3">Гаусс (сфера)</td><td class="py-2 pr-3 font-bold"><i>kQr/R</i>³ = <i>ρr</i>/(3<i>ε</i>₀)</td><td class="py-2"><i>Q</i><sub>вн</sub> ∝ <i>r</i>³, <i>S</i> ∝ <i>r</i>² → линейно ~ <i>r</i></td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Бесконечная нить</td><td class="py-2 pr-3">Гаусс (цилиндр)</td><td class="py-2 pr-3 font-bold"><i>λ</i> / (2<i>πε</i>₀<i>r</i>) = 2<i>kλ/r</i></td><td class="py-2">«Ёршик» в 2D → 1/<i>r</i></td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Бесконечная плоскость</td><td class="py-2 pr-3">Гаусс (таблетка)</td><td class="py-2 pr-3 font-bold"><i>σ</i> / (2<i>ε</i>₀); две: <i>σ/ε</i>₀</td><td class="py-2">Параллельный душ → const!</td></tr>
+            <tr><td class="py-2 pr-3 font-bold">Полость в шаре</td><td class="py-2 pr-3">Суперпозиция</td><td class="py-2 pr-3 font-bold"><span class="vec">E</span> = <i>ρ</i><span class="vec">a</span> / (3<i>ε</i>₀)</td><td class="py-2">Однородное поле вдоль <span class="vec">a</span>!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="lesson-footer-nav"></div>
+  </main>
+
+  <script src="course-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function fmt(num, digits = 2) { return num.toFixed(digits).replace('.', ','); }
+
+      function fitCanvas(canvas, aspect, minH = 200, maxH = 330) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const parentW = canvas.parentElement ? canvas.parentElement.getBoundingClientRect().width - 2 : 300;
+        const w = Math.max(240, Math.floor(parentW));
+        const h = Math.max(minH, Math.min(maxH, Math.round(w * aspect)));
+        if (canvas.style.width !== w + 'px') canvas.style.width = w + 'px';
+        if (canvas.style.height !== h + 'px') canvas.style.height = h + 'px';
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h, ctx };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.2, dashed = false) {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+        if (len < 3) return;
+        const angle = Math.atan2(dy, dx), headLen = Math.min(10, Math.max(5.5, len * 0.27));
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+
+      // ==================== 1. МИНИ-СИМУЛЯТОР q0 ====================
+      const q0Slider = document.getElementById('q0-slider');
+      function updateQ0() {
+        const q0 = parseInt(q0Slider.value, 10);
+        const dE = 100, dFmN = (dE * q0) / 1000;
+        document.getElementById('q0-val').textContent = String(q0);
+        document.getElementById('df-out').textContent = fmt(dFmN, 2) + ' мН';
+        document.getElementById('ratio-out').textContent = fmt(dFmN, 2) + ' мН ÷ ' + q0 + ' мкКл';
+        document.getElementById('de-out').textContent = dE + ' Н/Кл';
+      }
+      q0Slider.addEventListener('input', updateQ0);
+      updateQ0();
+
+      // ==================== 2. СТЕРЖЕНЬ И ИНТЕГРАЛ ====================
+      const L = 1.0;
+      const rodState = { N: 5, isInfinite: false, a: 0.5, showCurve: true, showTwin: true, hoveredIdx: 3, animTimer: null };
+      const nSlider = document.getElementById('n-slider');
+      const aSlider = document.getElementById('a-slider');
+      const toggleCurve = document.getElementById('toggle-curve');
+      const toggleTwin = document.getElementById('toggle-twin');
+      const animateBtn = document.getElementById('animate-btn');
+      const rodCanvas = document.getElementById('rod-canvas');
+      const graphCanvas = document.getElementById('graph-canvas');
+      let rodMetrics = { xMin: 0, xMax: 1 }, graphMetrics = { xMin: 0, xMax: 1 };
+
+      function fDensity(x, a) { return a / Math.pow(a * a + x * x, 1.5); }
+      function exactIntegral(a) { return (2 * L) / (a * Math.sqrt(a * a + L * L)); }
+      function getActiveIdx(N) { return (rodState.hoveredIdx === null || rodState.hoveredIdx < 0) ? null : Math.min(rodState.hoveredIdx, N - 1); }
+
+      function computeSlices() {
+        const N = rodState.isInfinite ? 240 : rodState.N;
+        const dx = (2 * L) / N;
+        const slices = []; let sum = 0;
+        for (let i = 0; i < N; i++) {
+          const xLeft = -L + i * dx, xMid = xLeft + dx / 2, xRight = xLeft + dx;
+          const height = fDensity(xMid, rodState.a), area = height * dx;
+          sum += area;
+          slices.push({ i, xLeft, xMid, xRight, dx, height, area });
+        }
+        return { N, dx, slices, sum };
+      }
+
+      function drawRod(data) {
+        const { w, h, ctx } = fitCanvas(rodCanvas, 0.7, 230, 310);
+        ctx.clearRect(0, 0, w, h);
+        const padX = Math.max(28, w * 0.11);
+        const pxPerM = Math.min((w - padX * 2) / (2 * L), (h * 0.44) / Math.max(rodState.a, 0.8));
+        const cx = w / 2, rodY = h * 0.78, pY = rodY - rodState.a * pxPerM;
+        const xLeftPx = cx - L * pxPerM, xRightPx = cx + L * pxPerM;
+        rodMetrics = { xMin: xLeftPx, xMax: xRightPx };
+
+        ctx.save(); ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(cx, rodY + 14); ctx.lineTo(cx, 16); ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(Math.max(12, xLeftPx - 16), rodY); ctx.lineTo(Math.min(w - 12, xRightPx + 16), rodY); ctx.stroke();
+
+        const N = data.N;
+        const activeIdx = rodState.isInfinite ? Math.min(Math.floor(N * 0.7), N - 1) : getActiveIdx(N);
+        const twinIdx = activeIdx !== null ? N - 1 - activeIdx : null;
+
+        for (let i = 0; i < N; i++) {
+          const s = data.slices[i], sx1 = cx + s.xLeft * pxPerM, sx2 = cx + s.xRight * pxPerM;
+          const isAct = i === activeIdx, isTwin = rodState.showTwin && i === twinIdx && twinIdx !== activeIdx;
+          ctx.fillStyle = rodState.isInfinite
+            ? (isAct ? '#d97706' : isTwin ? '#0ea5e9' : '#0077b6')
+            : (isAct ? '#d97706' : isTwin ? '#0284c7' : i % 2 === 0 ? '#1b365d' : '#2b588f');
+          const barH = isAct || isTwin ? 16 : 12;
+          ctx.fillRect(sx1, rodY - barH / 2, Math.max(1, sx2 - sx1), barH);
+          if (!rodState.isInfinite && N <= 45) {
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = N <= 16 ? 1.6 : 0.7;
+            ctx.strokeRect(sx1, rodY - barH / 2, Math.max(1, sx2 - sx1), barH);
+          }
+        }
+
+        ctx.fillStyle = '#475569'; ctx.font = '600 10px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('−1 м', xLeftPx, rodY + 22); ctx.fillText('0', cx, rodY + 22); ctx.fillText('+1 м', xRightPx, rodY + 22);
+
+        const maxArrowLen = Math.max(42, Math.min(78, pY - 20));
+        const arrowScale = (s) => maxArrowLen * ((rodState.a * rodState.a) / (rodState.a * rodState.a + s.xMid * s.xMid));
+
+        if (!rodState.isInfinite && N <= 17) {
+          for (let i = 0; i < N; i++) {
+            if (i === activeIdx || (rodState.showTwin && i === twinIdx)) continue;
+            const s = data.slices[i], r = Math.hypot(-s.xMid, rodState.a), len = arrowScale(s);
+            drawArrow(ctx, cx, pY, cx + (-s.xMid / r) * len, pY - (rodState.a / r) * len, 'rgba(100,116,139,0.28)', 1.4);
+          }
+        }
+
+        if (activeIdx !== null) {
+          const s = data.slices[activeIdx], sx = cx + s.xMid * pxPerM, r = Math.hypot(-s.xMid, rodState.a), len = arrowScale(s);
+          const ax2 = cx + (-s.xMid / r) * len, ay2 = pY - (rodState.a / r) * len;
+
+          const hasTwin = rodState.showTwin && twinIdx !== null && twinIdx !== activeIdx;
+          if (hasTwin) {
+            const st = data.slices[twinIdx], stx = cx + st.xMid * pxPerM, tr = Math.hypot(-st.xMid, rodState.a), tlen = arrowScale(st);
+            const tx2 = cx + (-st.xMid / tr) * tlen, ty2 = pY - (rodState.a / tr) * tlen;
+            ctx.save(); ctx.strokeStyle = 'rgba(2,132,199,0.4)'; ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(stx, rodY - 8); ctx.lineTo(cx, pY); ctx.stroke(); ctx.restore();
+            drawArrow(ctx, cx, pY, tx2, ty2, '#0284c7', 2.3);
+            drawArrow(ctx, cx, pY, tx2, pY, 'rgba(2,132,199,0.75)', 1.7, true);
+          }
+
+          ctx.save(); ctx.strokeStyle = 'rgba(217,119,6,0.6)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(sx, rodY - 8); ctx.lineTo(cx, pY); ctx.stroke(); ctx.restore();
+
+          drawArrow(ctx, cx, pY, ax2, ay2, '#d97706', 2.8);
+          if (Math.abs(ax2 - cx) > 6) drawArrow(ctx, cx, pY, ax2, pY, '#dc2626', 1.7, true);
+          drawArrow(ctx, cx, pY, cx, ay2, '#059669', 2.8);
+
+          const prefix = rodState.isInfinite ? 'Срез dx' : `Кусочек №${s.i + 1} из ${rodState.N}`;
+          document.getElementById('inspect-text').innerHTML =
+            `<span class="text-amber-400 font-bold">${prefix}</span> (x = ${fmt(s.xMid, 2)} м, расстояние r = ${fmt(r, 2)} м). Боковая часть гасится симметричной парой!`;
+          document.getElementById('inspect-math').innerHTML =
+            `${fmt(s.height, 2)} × ${fmt(s.dx, 3)} = <strong class="text-emerald-300">${fmt(s.area, 3)} Н/Кл</strong>`;
+        }
+
+        ctx.beginPath(); ctx.arc(cx, pY, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#1b365d'; ctx.stroke();
+        ctx.fillStyle = '#1b365d'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('P', cx + 10, pY - 4);
+      }
+
+      function drawGraph(data) {
+        const { w, h, ctx } = fitCanvas(graphCanvas, 0.7, 230, 310);
+        ctx.clearRect(0, 0, w, h);
+        const padL = 42, padR = 16, padT = 22, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB, yBot = padT + plotH;
+        graphMetrics = { xMin: padL, xMax: padL + plotW };
+        const yPeak = fDensity(0, rodState.a), yMax = yPeak * 1.15;
+        const mapX = (x) => padL + ((x + L) / (2 * L)) * plotW;
+        const mapY = (y) => yBot - (y / yMax) * plotH;
+
+        const N = data.N;
+        const activeIdx = rodState.isInfinite ? Math.min(Math.floor(N * 0.7), N - 1) : getActiveIdx(N);
+        const twinIdx = activeIdx !== null ? N - 1 - activeIdx : null;
+
+        if (rodState.isInfinite) {
+          ctx.beginPath(); ctx.moveTo(mapX(-L), yBot);
+          for (let k = 0; k <= 160; k++) { const x = -L + (k / 160) * 2 * L; ctx.lineTo(mapX(x), mapY(fDensity(x, rodState.a))); }
+          ctx.lineTo(mapX(L), yBot); ctx.closePath();
+          ctx.fillStyle = 'rgba(16,185,129,0.42)'; ctx.fill();
+        } else {
+          for (let i = 0; i < N; i++) {
+            const s = data.slices[i], rx1 = mapX(s.xLeft), rx2 = mapX(s.xRight), ry = mapY(s.height);
+            const isAct = i === activeIdx, isTwin = rodState.showTwin && i === twinIdx && twinIdx !== activeIdx;
+            ctx.fillStyle = isAct ? 'rgba(217,119,6,0.72)' : isTwin ? 'rgba(14,165,233,0.58)' : 'rgba(0,119,182,0.34)';
+            ctx.strokeStyle = isAct ? '#b45309' : isTwin ? '#0284c7' : '#0077b6';
+            ctx.lineWidth = isAct ? 1.8 : N <= 25 ? 1.0 : 0.5;
+            ctx.fillRect(rx1, ry, Math.max(1, rx2 - rx1), yBot - ry);
+            ctx.strokeRect(rx1, ry, Math.max(1, rx2 - rx1), yBot - ry);
+          }
+        }
+
+        if (rodState.showCurve || rodState.isInfinite) {
+          ctx.beginPath();
+          for (let k = 0; k <= 160; k++) {
+            const x = -L + (k / 160) * 2 * L;
+            if (k === 0) ctx.moveTo(mapX(x), mapY(fDensity(x, rodState.a)));
+            else ctx.lineTo(mapX(x), mapY(fDensity(x, rodState.a)));
+          }
+          ctx.strokeStyle = rodState.isInfinite ? '#065f46' : '#1b365d'; ctx.lineWidth = 2.4; ctx.stroke();
+        }
+
+        drawArrow(ctx, padL, yBot, padL + plotW + 8, yBot, '#334155', 1.4);
+        drawArrow(ctx, padL, yBot, padL, padT - 10, '#334155', 1.4);
+        ctx.fillStyle = '#334155'; ctx.font = '600 10px Inter, sans-serif'; ctx.textAlign = 'center';
+        [-1, -0.5, 0, 0.5, 1].forEach((xt) => ctx.fillText(String(xt).replace('.', ','), mapX(xt), yBot + 15));
+      }
+
+      function renderRodSim() {
+        const data = computeSlices();
+        const exact = exactIntegral(rodState.a);
+        const relErr = rodState.isInfinite ? 0 : (Math.abs(data.sum - exact) / exact) * 100;
+        document.getElementById('n-badge').textContent = rodState.isInfinite ? 'N = ∞' : 'N = ' + rodState.N;
+        document.getElementById('a-badge').textContent = 'a = ' + fmt(rodState.a, 2) + ' м';
+        document.getElementById('sum-n-label').textContent = rodState.isInfinite ? 'N = ∞' : 'N = ' + rodState.N;
+        document.getElementById('sum-val').textContent = fmt(rodState.isInfinite ? exact : data.sum, 3) + ' Н/Кл';
+        document.getElementById('exact-val').textContent = fmt(exact, 3) + ' Н/Кл';
+        document.getElementById('err-val').textContent = (rodState.isInfinite || relErr < 0.05) ? '0,00%' : fmt(relErr, 2) + '%';
+        drawRod(data); drawGraph(data);
+      }
+
+      function pickSlice(clientX, canvas, metrics) {
+        const rect = canvas.getBoundingClientRect(), lx = clientX - rect.left;
+        if (lx < metrics.xMin - 8 || lx > metrics.xMax + 8) return null;
+        const t = Math.max(0, Math.min(0.9999, (lx - metrics.xMin) / (metrics.xMax - metrics.xMin)));
+        return Math.floor(t * (rodState.isInfinite ? 240 : rodState.N));
+      }
+      [ [rodCanvas, () => rodMetrics], [graphCanvas, () => graphMetrics] ].forEach(([c, gm]) => {
+        c.addEventListener('mousemove', (e) => { const i = pickSlice(e.clientX, c, gm()); if (i !== rodState.hoveredIdx) { rodState.hoveredIdx = i; renderRodSim(); } });
+        c.addEventListener('touchstart', (e) => { if (e.touches[0]) { const i = pickSlice(e.touches[0].clientX, c, gm()); if (i !== null) { rodState.hoveredIdx = i; renderRodSim(); } } }, { passive: true });
+      });
+
+      function stopRodAnim() { if (rodState.animTimer) { clearInterval(rodState.animTimer); rodState.animTimer = null; animateBtn.textContent = '▶ Превратить сумму в интеграл'; } }
+      nSlider.addEventListener('input', () => { stopRodAnim(); rodState.isInfinite = false; rodState.N = parseInt(nSlider.value, 10); rodState.hoveredIdx = Math.min(rodState.N - 1, Math.floor(rodState.N * 0.7)); renderRodSim(); });
+      aSlider.addEventListener('input', () => { rodState.a = parseFloat(aSlider.value); renderRodSim(); });
+      toggleCurve.addEventListener('change', () => { rodState.showCurve = toggleCurve.checked; renderRodSim(); });
+      toggleTwin.addEventListener('change', () => { rodState.showTwin = toggleTwin.checked; renderRodSim(); });
+      document.querySelectorAll('.n-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          stopRodAnim();
+          if (b.dataset.n === 'inf') { rodState.isInfinite = true; nSlider.value = '80'; }
+          else { rodState.isInfinite = false; rodState.N = parseInt(b.dataset.n, 10); nSlider.value = String(rodState.N); }
+          rodState.hoveredIdx = Math.floor((rodState.isInfinite ? 240 : rodState.N) * 0.7);
+          renderRodSim();
+        });
+      });
+      animateBtn.addEventListener('click', () => {
+        if (rodState.animTimer) { stopRodAnim(); return; }
+        rodState.isInfinite = false; rodState.N = 2; nSlider.value = '2'; animateBtn.textContent = '⏹ Остановить'; renderRodSim();
+        const seq = [3, 4, 6, 9, 13, 19, 28, 42, 65, 'inf']; let idx = 0;
+        rodState.animTimer = setInterval(() => {
+          if (idx >= seq.length) { stopRodAnim(); return; }
+          const v = seq[idx++];
+          if (v === 'inf') rodState.isInfinite = true; else { rodState.N = v; nSlider.value = String(v); }
+          rodState.hoveredIdx = Math.floor((rodState.isInfinite ? 240 : rodState.N) * 0.7);
+          renderRodSim();
+        }, 360);
+      });
+
+      // ==================== 3. ПОТОК (САЧОК) ====================
+      const fluxCanvas = document.getElementById('flux-canvas');
+      const fluxAngle = document.getElementById('flux-angle');
+      const fluxE = document.getElementById('flux-e');
+      const fluxS = document.getElementById('flux-s');
+      const fluxState = { betaDeg: 30, E: 3.0, S: 1.0, phase: 0 };
+
+      function updateFluxUI() {
+        const c = Math.cos((fluxState.betaDeg * Math.PI) / 180);
+        const phi = fluxState.E * fluxState.S * c;
+        document.getElementById('flux-angle-badge').textContent = fluxState.betaDeg + '°';
+        document.getElementById('flux-e-badge').textContent = fmt(fluxState.E, 1);
+        document.getElementById('flux-s-badge').textContent = fmt(fluxState.S, 1);
+        document.getElementById('flux-formula-live').textContent = `${fmt(fluxState.E, 1)} × ${fmt(fluxState.S, 1)} × cos(${fluxState.betaDeg}°) = ${fmt(phi, 2)} Н·м²/Кл`;
+        const msg = document.getElementById('flux-state-msg');
+        if (fluxState.betaDeg <= 5) msg.innerHTML = '<strong>0° (лицом к ветру):</strong> проходит 100% линий!';
+        else if (fluxState.betaDeg >= 87) msg.innerHTML = '<strong>90° (ребром):</strong> линии скользят мимо — поток = <strong>0</strong>! (Так работают торцы цилиндра!)';
+        else msg.innerHTML = `<strong>Угол ${fluxState.betaDeg}°:</strong> лобовое окно сжалось до ${Math.round(c * 100)}% от максимума.`;
+      }
+
+      function drawFluxScene() {
+        const { w, h, ctx } = fitCanvas(fluxCanvas, 0.52, 200, 270);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.52, cy = h * 0.52, rad = (fluxState.betaDeg * Math.PI) / 180;
+        const halfH = (40 + (fluxState.S - 0.5) * 38) * Math.min(1, h / 245);
+        const cosB = Math.cos(rad), sinB = Math.sin(rad), projHalfH = halfH * cosB;
+
+        const lines = Math.round(4 + fluxState.E * 2.4), pad = 22, span = h - pad * 2;
+        for (let i = 0; i < lines; i++) {
+          const y = pad + (i / (lines - 1)) * span;
+          const hit = Math.abs(y - cy) <= projHalfH + 1.5;
+          ctx.strokeStyle = hit ? 'rgba(5,150,105,0.85)' : 'rgba(148,163,184,0.4)';
+          ctx.lineWidth = hit ? 2 : 1.3;
+          ctx.beginPath(); ctx.moveTo(14, y); ctx.lineTo(w - 16, y); ctx.stroke();
+          const off = (fluxState.phase * (0.65 + fluxState.E * 0.14) + i * 11) % 44;
+          for (let px = 16 + off; px < w - 20; px += 44) {
+            ctx.fillStyle = hit ? '#059669' : 'rgba(148,163,184,0.5)';
+            ctx.beginPath(); ctx.arc(px, y, hit ? 2.2 : 1.5, 0, Math.PI * 2); ctx.fill();
+          }
+          drawArrow(ctx, w - 30, y, w - 12, y, hit ? '#059669' : 'rgba(148,163,184,0.5)', hit ? 1.8 : 1.2);
+        }
+
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(-rad);
+        ctx.fillStyle = 'rgba(27,54,93,0.16)'; ctx.strokeStyle = '#1b365d'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.ellipse(0, 0, 12 + fluxState.S * 4, halfH, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        const vl = Math.min(82, w * 0.18);
+        drawArrow(ctx, cx, cy, cx + vl, cy, '#0077b6', 2.4, true);
+        drawArrow(ctx, cx, cy, cx + cosB * vl * 0.92, cy - sinB * vl * 0.92, '#d97706', 3);
+      }
+
+      fluxAngle.addEventListener('input', () => { fluxState.betaDeg = parseInt(fluxAngle.value, 10); updateFluxUI(); });
+      fluxE.addEventListener('input', () => { fluxState.E = parseFloat(fluxE.value); updateFluxUI(); });
+      fluxS.addEventListener('input', () => { fluxState.S = parseFloat(fluxS.value); updateFluxUI(); });
+      document.querySelectorAll('.angle-preset').forEach((b) => {
+        b.addEventListener('click', () => { fluxState.betaDeg = parseInt(b.dataset.angle, 10); fluxAngle.value = String(fluxState.betaDeg); updateFluxUI(); });
+      });
+
+      // ==================== 4. НЕВИДИМЫЙ МЕШОК ГАУССА ====================
+      const bagCanvas = document.getElementById('bag-canvas');
+      const bagTabs = document.querySelectorAll('.bag-tab');
+      const bagSignBtn = document.getElementById('bag-sign-btn');
+      const bagRadiusSlider = document.getElementById('bag-radius-slider');
+      const bagMorphSlider = document.getElementById('bag-morph-slider');
+      const bagState = { mode: 'sphere', chargeSign: 1, radiusFactor: 1.1, morph: 0.75, qxNorm: 0, qyNorm: 0, dragging: false };
+
+      function getBagPoly(w, h) {
+        const cx = w / 2, cy = h / 2, baseR = Math.min(w, h) * 0.28, pts = [];
+        if (bagState.mode === 'sphere') {
+          const r = Math.min(w, h) * 0.2 * bagState.radiusFactor;
+          for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2; pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }); }
+        } else if (bagState.mode === 'lumpy') {
+          const m = bagState.morph;
+          for (let i = 0; i < 96; i++) {
+            const a = (i / 96) * Math.PI * 2;
+            const wave = 1 + m * (0.34 * Math.cos(2 * a - 0.5) - 0.42 * Math.pow(Math.max(0, Math.cos(a - 0.7)), 3) + 0.24 * Math.sin(3 * a + 0.8));
+            const r = baseR * 1.05 * wave;
+            pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
+          }
+        } else if (bagState.mode === 'outside') {
+          const r = baseR * 0.92;
+          for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2; pts.push({ x: cx + w * 0.12 + r * Math.cos(a), y: cy + r * Math.sin(a) }); }
+        } else {
+          const r = Math.min(w, h) * 0.30;
+          for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }); }
+        }
+        return pts;
+      }
+
+      function rayHitsPoly(qx, qy, dx, dy, poly) {
+        const hits = [];
+        for (let i = 0; i < poly.length; i++) {
+          const p1 = poly[i], p2 = poly[(i + 1) % poly.length], ex = p2.x - p1.x, ey = p2.y - p1.y;
+          const denom = dx * ey - dy * ex; if (Math.abs(denom) < 1e-9) continue;
+          const sx = p1.x - qx, sy = p1.y - qy, t = (sx * ey - sy * ex) / denom, u = (sx * dy - sy * dx) / denom;
+          if (t > 2 && u >= 0 && u < 1) hits.push({ t, x: qx + t * dx, y: qy + t * dy, isExit: (dx * ey - dy * ex) > 0 });
+        }
+        hits.sort((a, b) => a.t - b.t); return hits;
+      }
+
+      function drawChargeBall(ctx, x, y, r, label, color) {
+        ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 0.5); ctx.restore();
+      }
+      function drawHitDot(ctx, x, y, isExit) {
+        ctx.save(); ctx.beginPath(); ctx.arc(x, y, 4.8, 0, Math.PI * 2);
+        ctx.fillStyle = isExit ? '#10b981' : '#e11d48'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+      }
+
+      function setBagMode(mode) {
+        bagState.mode = mode;
+        bagTabs.forEach((b) => { b.classList.toggle('tab-btn-active', b.dataset.bag === mode); if (b.dataset.bag !== mode) b.classList.add('bg-white', 'text-slate-700', 'border-slate-300'); });
+        document.getElementById('bag-controls-sphere').classList.toggle('hidden', mode !== 'sphere');
+        document.getElementById('bag-controls-lumpy').classList.toggle('hidden', mode !== 'lumpy');
+        bagSignBtn.classList.toggle('hidden', mode === 'dipole');
+        const hint = document.getElementById('bag-hint'), exp = document.getElementById('bag-explain');
+        if (mode === 'sphere') { bagState.qxNorm = 0; bagState.qyNorm = 0; hint.textContent = 'Крути радиус сферы r — смотри, как E падает, а поток застыл!'; exp.innerHTML = '<strong>4<i>πr</i>² сокращается!</strong> Поле падает как 1/<i>r</i>², площадь растёт как <i>r</i>² — поток постоянен!'; }
+        else if (mode === 'lumpy') { bagState.qxNorm = 0; bagState.qyNorm = 0; hint.textContent = 'Таскай заряд внутрь/наружу + меняй вмятину!'; exp.innerHTML = '<strong>Форма не важна!</strong> Даже если луч проткнёт вмятину 3 раза (+1 −1 +1), итог всё равно +1!'; }
+        else if (mode === 'outside') { bagState.qxNorm = -0.32; bagState.qyNorm = 0.02; hint.textContent = 'Таскай заряд вокруг мешка — и затащи внутрь!'; exp.innerHTML = '<strong>Внешние заряды дают 0!</strong> Сколько лучей вошло (−1), столько же вышло (+1).'; }
+        else { hint.textContent = 'Поток = 0, но оранжевые стрелки поля E на стенке ≠ 0!'; exp.innerHTML = '<strong>Главная ловушка жюри!</strong> Полный заряд внутри +Q−Q = 0 ⇒ поток 0, но поле на стенке явно ненулевое!'; }
+      }
+
+      function drawBagScene() {
+        const { w, h, ctx } = fitCanvas(bagCanvas, 0.68, 240, 320);
+        ctx.clearRect(0, 0, w, h);
+        const poly = getBagPoly(w, h), cx = w / 2, cy = h / 2;
+
+        ctx.save(); ctx.beginPath(); poly.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.closePath(); ctx.fillStyle = 'rgba(254,243,199,0.36)'; ctx.fill(); ctx.restore();
+
+        let outCount = 0, inCount = 0;
+
+        if (bagState.mode === 'dipole') {
+          const sphereR = Math.min(w, h) * 0.30, a = sphereR * 0.56;
+          const pPos = { x: cx - a, y: cy }, pNeg = { x: cx + a, y: cy };
+          function trace(points) {
+            ctx.save(); ctx.strokeStyle = 'rgba(0,119,182,0.6)'; ctx.lineWidth = 1.8; ctx.beginPath();
+            points.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y))); ctx.stroke(); ctx.restore();
+            for (let i = 1; i < points.length; i++) {
+              const dP = Math.hypot(points[i - 1].x - cx, points[i - 1].y - cy) - sphereR;
+              const dC = Math.hypot(points[i].x - cx, points[i].y - cy) - sphereR;
+              if ((dP <= 0 && dC > 0) || (dP >= 0 && dC < 0)) {
+                const t = dP / (dP - dC), ix = points[i - 1].x + t * (points[i].x - points[i - 1].x), iy = points[i - 1].y + t * (points[i].y - points[i - 1].y);
+                if (dC > 0) outCount++; else inCount++;
+                drawHitDot(ctx, ix, iy, dC > 0);
+              }
+            }
+          }
+          trace([pPos, { x: cx, y: cy }, pNeg]); trace([pPos, { x: 8, y: cy }]); trace([{ x: w - 8, y: cy }, pNeg]);
+          [32, 70, 108, 140].forEach((deg) => {
+            const al = (deg * Math.PI) / 180, yc = -a / Math.tan(al), rc = a / Math.sin(al);
+            let s = Math.atan2(-yc, -a), e = Math.atan2(-yc, a); while (e > s) e -= Math.PI * 2;
+            const up = [], lo = [];
+            for (let k = 0; k <= 90; k++) { const ph = s + (k / 90) * (e - s), mx = rc * Math.cos(ph), my = yc + rc * Math.sin(ph); up.push({ x: cx + mx, y: cy - my }); lo.push({ x: cx + mx, y: cy + my }); }
+            trace(up); trace(lo);
+          });
+          ctx.save(); ctx.beginPath(); poly.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.closePath();
+          ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]); ctx.stroke(); ctx.restore();
+          [0, 45, 90, 135, 180, 225, 270, 315].forEach((deg) => {
+            const ang = (deg * Math.PI) / 180, sx = cx + sphereR * Math.cos(ang), sy = cy + sphereR * Math.sin(ang);
+            const r1x = sx - pPos.x, r1y = sy - pPos.y, r2x = sx - pNeg.x, r2y = sy - pNeg.y;
+            const d1 = Math.pow(r1x * r1x + r1y * r1y, 1.5), d2 = Math.pow(r2x * r2x + r2y * r2y, 1.5);
+            const ex = r1x / d1 - r2x / d2, ey = r1y / d1 - r2y / d2, m = Math.hypot(ex, ey);
+            if (m > 1e-6) drawArrow(ctx, sx, sy, sx + (ex / m) * 20, sy + (ey / m) * 20, '#d97706', 2.2);
+          });
+          drawChargeBall(ctx, pPos.x, pPos.y, 14, '+Q', '#d97706');
+          drawChargeBall(ctx, pNeg.x, pNeg.y, 14, '−Q', '#0077b6');
+        } else {
+          const qx = cx + bagState.qxNorm * w, qy = cy + bagState.qyNorm * h, maxL = Math.hypot(w, h) * 1.1, hitsAll = [];
+          for (let i = 0; i < 12; i++) {
+            const ang = (i / 12) * Math.PI * 2 + 0.13, dx = Math.cos(ang), dy = Math.sin(ang);
+            const hits = rayHitsPoly(qx, qy, dx, dy, poly);
+            ctx.strokeStyle = bagState.chargeSign > 0 ? 'rgba(0,119,182,0.52)' : 'rgba(217,119,6,0.52)'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(qx + dx * maxL, qy + dy * maxL); ctx.stroke();
+            hits.forEach((ht) => { const ex = bagState.chargeSign > 0 ? ht.isExit : !ht.isExit; if (ex) outCount++; else inCount++; hitsAll.push({ x: ht.x, y: ht.y, ex }); });
+          }
+          ctx.save(); ctx.beginPath(); poly.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.closePath();
+          ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]); ctx.stroke(); ctx.restore();
+          hitsAll.forEach((d) => drawHitDot(ctx, d.x, d.y, d.ex));
+          drawChargeBall(ctx, qx, qy, 15, bagState.chargeSign > 0 ? '+Q' : '−Q', bagState.chargeSign > 0 ? '#d97706' : '#0077b6');
+        }
+
+        const net = outCount - inCount;
+        document.getElementById('bag-out-cnt').textContent = String(outCount);
+        document.getElementById('bag-in-cnt').textContent = String(inCount);
+        document.getElementById('bag-net-cnt').textContent = net > 0 ? '+' + net : String(net);
+
+        if (bagState.mode === 'sphere') {
+          const rf = bagState.radiusFactor;
+          document.getElementById('bag-radius-badge').textContent = fmt(rf, 2) + ' R';
+          document.getElementById('bag-e-ratio').innerHTML = fmt(1 / (rf * rf), 2) + ' · E₀';
+          document.getElementById('bag-s-ratio').innerHTML = fmt(rf * rf, 2) + ' · S₀';
+          document.getElementById('bag-prod').textContent = fmt(bagState.chargeSign, 2);
+        }
+      }
+
+      function moveBagQ(cxClient, cyClient) {
+        if (bagState.mode !== 'lumpy' && bagState.mode !== 'outside') return;
+        const r = bagCanvas.getBoundingClientRect();
+        bagState.qxNorm = (Math.max(20, Math.min(r.width - 20, cxClient - r.left)) - r.width / 2) / r.width;
+        bagState.qyNorm = (Math.max(20, Math.min(r.height - 20, cyClient - r.top)) - r.height / 2) / r.height;
+        drawBagScene();
+      }
+      bagCanvas.addEventListener('pointerdown', (e) => { if (bagState.mode === 'lumpy' || bagState.mode === 'outside') { bagState.dragging = true; bagCanvas.setPointerCapture && bagCanvas.setPointerCapture(e.pointerId); moveBagQ(e.clientX, e.clientY); } });
+      bagCanvas.addEventListener('pointermove', (e) => { if (bagState.dragging) moveBagQ(e.clientX, e.clientY); });
+      bagCanvas.addEventListener('pointerup', () => { bagState.dragging = false; });
+      bagCanvas.addEventListener('pointercancel', () => { bagState.dragging = false; });
+      bagTabs.forEach((b) => b.addEventListener('click', () => { setBagMode(b.dataset.bag); drawBagScene(); }));
+      bagSignBtn.addEventListener('click', () => { bagState.chargeSign *= -1; bagSignBtn.textContent = bagState.chargeSign > 0 ? 'Знак: +Q' : 'Знак: −Q'; drawBagScene(); });
+      bagRadiusSlider.addEventListener('input', () => { bagState.radiusFactor = parseFloat(bagRadiusSlider.value); drawBagScene(); });
+      bagMorphSlider.addEventListener('input', () => { bagState.morph = parseFloat(bagMorphSlider.value); document.getElementById('bag-morph-badge').textContent = bagState.morph < 0.2 ? 'Шар' : bagState.morph < 0.6 ? 'Помятый' : 'Сильно!'; drawBagScene(); });
+
+      // ==================== 5. 4 КЛАССИЧЕСКИЕ ФОРМЫ + ГРАФИК E(r) ====================
+      const shapeCanvas = document.getElementById('shape-canvas');
+      const shapeGraphCanvas = document.getElementById('shape-graph-canvas');
+      const shapeRSlider = document.getElementById('shape-r-slider');
+      const shapeExtraSlider = document.getElementById('shape-extra-slider');
+      const shapeState = { type: 'shell', r: 1.4, extra: 1.0 };
+
+      const SHAPE_INFO = {
+        shell: {
+          title: '1. Полая сферическая оболочка (радиус R)',
+          why: 'Идеальная симметрия во все стороны → берём концентрическую <strong>сферу радиуса r</strong>. Поток через всю её поверхность: <i>Φ = E · 4πr²</i>.',
+          steps: '<strong>Внутри (r &lt; R):</strong> <i>Q</i><sub>внутр</sub> = 0 ⇒ <strong><i>E</i> = 0</strong>!<br /><strong>Снаружи (r &gt; R):</strong> <i>Q</i><sub>внутр</sub> = <i>Q</i> ⇒ <strong><i>E = kQ / r²</i></strong> (как точка в центре!).',
+          insight: 'Внутри оболочки близкая стенка тянет слабо (мало заряда), а дальняя — огромная, но далеко. Из-за 1/<i>r</i>² они гасят друг друга в строгий ноль!'
+        },
+        solid: {
+          title: '2. Сплошной однородный шар (плотность ρ)',
+          why: 'Снова сфера радиуса <i>r</i>. Но зайдя внутрь (<i>r &lt; R</i>), мы захватываем часть начинки: объём растёт как куб радиуса, поэтому <strong><i>Q</i><sub>внутр</sub> = <i>Q</i>·(<i>r/R</i>)³</strong>!',
+          steps: '<i>E · 4πr² = (Q·r³)/(ε₀R³)</i> ⇒ <strong><i>E = kQr / R³ = ρr / (3ε₀)</i></strong> (растёт по прямой!).<br />Снаружи (<i>r &gt; R</i>) снова <strong><i>E = kQ / r²</i></strong>.',
+          insight: 'Внешние слои шара (от <i>r</i> до <i>R</i>) ведут себя как пустые оболочки и дают внутри ровно 0! Точно так же гравитация внутри Земли линейно падает к центру.'
+        },
+        wire: {
+          title: '3. Бесконечная нить (плотность λ Кл/м)',
+          why: 'Линии торчат строго вбок, как <strong>щетина ёршика</strong> → надеваем <strong>цилиндр</strong> радиуса <i>r</i> и длины <i>L</i>. Через торцы поток = 0 (линии скользят мимо!), работает только бок <i>2πrL</i>.',
+          steps: '<i>Q</i><sub>внутр</sub> = <i>λL</i> ⇒ <i>E · 2πrL = λL / ε₀</i> ⇒ <strong><i>E = λ / (2πε₀r) = 2kλ / r</i></strong>.',
+          insight: 'Покрути длину <i>L</i> — она сокращается! Поле падает как <strong>1/<i>r</i></strong> (не 1/<i>r</i>²), потому что линии расходятся только в 2D-плоскости поперёк нити.'
+        },
+        plane: {
+          title: '4. Бесконечная плоскость (плотность σ Кл/м²)',
+          why: 'Линии идут строго перпендикулярно листу с обеих сторон → протыкаем плоскость <strong>«таблеткой»</strong> с двумя крышками площади <i>S</i>. Бок даёт 0, обе крышки дают <strong>2<i>ES</i></strong>!',
+          steps: '<i>Q</i><sub>внутр</sub> = <i>σS</i> ⇒ <i>2ES = σS / ε₀</i> ⇒ <strong><i>E = σ / (2ε₀)</i> = const</strong>!',
+          insight: 'Поле вообще <strong>не зависит от расстояния <i>d</i></strong>! Линии параллельны, как струи душа — они не расходятся! И не забывай <strong>двойку</strong> в знаменателе (две крышки!).'
+        }
+      };
+
+      function drawShapeAll() {
+        const t = shapeState.type;
+        const info = SHAPE_INFO[t];
+        document.getElementById('shape-text-panel').innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h4 class="text-base font-extrabold text-navy">${info.title}</h4>
+            <div><strong class="text-ocean">Какой мешок?</strong> ${info.why}</div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-navy">${info.steps}</div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3"><strong>💡 Суть:</strong> ${info.insight}</div>
+          </div>`;
+
+        // Схема
+        const { w, h, ctx } = fitCanvas(shapeCanvas, 0.65, 220, 290);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2, unitR = Math.min(w, h) * 0.21, rPx = unitR * shapeState.r;
+
+        if (t === 'shell' || t === 'solid') {
+          const R = unitR, inside = shapeState.r < 1;
+          if (t === 'solid') {
+            ctx.fillStyle = inside ? 'rgba(148,163,184,0.28)' : 'rgba(251,191,36,0.48)';
+            ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.stroke();
+            if (inside) { ctx.fillStyle = 'rgba(245,158,11,0.65)'; ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.fill(); }
+          } else {
+            ctx.fillStyle = 'rgba(241,245,249,0.8)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5; ctx.stroke();
+          }
+          const eRat = t === 'shell' ? (inside ? 0 : 1 / (shapeState.r * shapeState.r)) : (inside ? shapeState.r : 1 / (shapeState.r * shapeState.r));
+          if (eRat > 0.04) {
+            const al = 14 + eRat * 30;
+            for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.3; drawArrow(ctx, cx + rPx * Math.cos(a), cy + rPx * Math.sin(a), cx + (rPx + al) * Math.cos(a), cy + (rPx + al) * Math.sin(a), '#059669', 2.2); }
+          }
+          ctx.save(); ctx.strokeStyle = '#0077b6'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        } else if (t === 'wire') {
+          const cylR = Math.max(24, Math.min(w * 0.34, shapeState.r * 50)), halfH = (42 + shapeState.extra * 26), ry = Math.max(10, cylR * 0.24);
+          ctx.fillStyle = 'rgba(0,119,182,0.1)'; ctx.fillRect(cx - cylR, cy - halfH, cylR * 2, halfH * 2);
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(cx, 12); ctx.lineTo(cx, h - 12); ctx.stroke();
+          const al = 14 + Math.min(1.5, 1 / shapeState.r) * 22;
+          [-0.55, 0, 0.55].forEach((f) => { const y = cy + f * halfH; drawArrow(ctx, cx + cylR, y, cx + cylR + al, y, '#059669', 2.2); drawArrow(ctx, cx - cylR, y, cx - cylR - al, y, '#059669', 2.2); });
+          ctx.save(); ctx.strokeStyle = '#0077b6'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.ellipse(cx, cy - halfH, cylR, ry, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, cy + halfH, cylR, ry, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx - cylR, cy - halfH); ctx.lineTo(cx - cylR, cy + halfH); ctx.moveTo(cx + cylR, cy - halfH); ctx.lineTo(cx + cylR, cy + halfH); ctx.stroke(); ctx.restore();
+        } else {
+          const dPx = 22 + shapeState.r * 36, lidH = 38 + shapeState.extra * 26;
+          ctx.beginPath(); ctx.moveTo(cx - 16, 20); ctx.lineTo(cx + 16, 38); ctx.lineTo(cx + 16, h - 20); ctx.lineTo(cx - 16, h - 38); ctx.closePath();
+          ctx.fillStyle = 'rgba(251,191,36,0.34)'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.4; ctx.fill(); ctx.stroke();
+          [-0.65, 0, 0.65].forEach((f) => { const y = cy + f * lidH; drawArrow(ctx, cx + dPx, y, cx + dPx + 28, y, '#059669', 2.2); drawArrow(ctx, cx - dPx, y, cx - dPx - 28, y, '#059669', 2.2); });
+          ctx.fillStyle = 'rgba(0,119,182,0.12)'; ctx.fillRect(cx - dPx, cy - lidH, dPx * 2, lidH * 2);
+          ctx.fillStyle = 'rgba(16,185,129,0.25)'; ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.ellipse(cx - dPx, cy, 10, lidH, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx + dPx, cy, 10, lidH, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.save(); ctx.strokeStyle = '#64748b'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(cx - dPx, cy - lidH); ctx.lineTo(cx + dPx, cy - lidH); ctx.moveTo(cx - dPx, cy + lidH); ctx.lineTo(cx + dPx, cy + lidH); ctx.stroke(); ctx.restore();
+        }
+
+        // График E(r)
+        const g = fitCanvas(shapeGraphCanvas, 0.44, 155, 200);
+        g.ctx.clearRect(0, 0, g.w, g.h);
+        const padL = 38, padR = 16, padT = 18, padB = 26, pw = g.w - padL - padR, ph = g.h - padT - padB;
+        const rMax = 2.2, eMax = t === 'wire' ? 2.4 : 1.25;
+        const mx = (r) => padL + (r / rMax) * pw, my = (e) => padT + ph - (Math.min(e, eMax) / eMax) * ph;
+        const ef = (r) => t === 'shell' ? (r < 1 ? 0 : 1 / (r * r)) : t === 'solid' ? (r < 1 ? r : 1 / (r * r)) : t === 'wire' ? 1 / Math.max(0.28, r) : 0.65;
+
+        drawArrow(g.ctx, padL, padT + ph, padL + pw + 6, padT + ph, '#334155', 1.4);
+        drawArrow(g.ctx, padL, padT + ph, padL, padT - 8, '#334155', 1.4);
+        if (t === 'shell' || t === 'solid') {
+          g.ctx.save(); g.ctx.strokeStyle = '#cbd5e1'; g.ctx.setLineDash([4, 4]);
+          g.ctx.beginPath(); g.ctx.moveTo(mx(1), padT); g.ctx.lineTo(mx(1), padT + ph); g.ctx.stroke(); g.ctx.restore();
+          g.ctx.fillStyle = '#475569'; g.ctx.font = '700 10px Inter, sans-serif'; g.ctx.textAlign = 'center'; g.ctx.fillText('R', mx(1), padT + ph + 13);
+        }
+        g.ctx.strokeStyle = '#0077b6'; g.ctx.lineWidth = 2.6; g.ctx.beginPath();
+        const sr = t === 'wire' ? 0.35 : 0;
+        for (let i = 0; i <= 140; i++) {
+          const r = sr + (i / 140) * (rMax - sr);
+          if (i === 0) g.ctx.moveTo(mx(r), my(ef(r)));
+          else {
+            if (t === 'shell' && (sr + ((i - 1) / 140) * (rMax - sr)) < 1 && r >= 1) { g.ctx.stroke(); g.ctx.beginPath(); g.ctx.moveTo(mx(r), my(ef(r))); continue; }
+            g.ctx.lineTo(mx(r), my(ef(r)));
+          }
+        }
+        g.ctx.stroke();
+        const cr = t === 'wire' ? Math.max(0.35, shapeState.r) : shapeState.r;
+        g.ctx.beginPath(); g.ctx.arc(mx(cr), my(ef(cr)), 5.5, 0, Math.PI * 2); g.ctx.fillStyle = '#e11d48'; g.ctx.fill(); g.ctx.lineWidth = 1.8; g.ctx.strokeStyle = '#fff'; g.ctx.stroke();
+
+        // Подписи контролов
+        const extra = document.getElementById('shape-extra-ctrl');
+        if (t === 'shell' || t === 'solid') {
+          extra.classList.add('hidden');
+          document.getElementById('shape-r-label').innerHTML = 'Радиус сферы <i>r</i>:';
+          document.getElementById('shape-r-badge').textContent = `r = ${fmt(shapeState.r, 2)} R`;
+          const inside = shapeState.r < 1;
+          document.getElementById('shape-q-out').textContent = t === 'shell' ? (inside ? '0' : '1,00 · Q') : `${fmt(inside ? Math.pow(shapeState.r, 3) : 1, 2)} · Q`;
+          document.getElementById('shape-e-out').innerHTML = t === 'shell' ? (inside ? '0' : `${fmt(1 / (shapeState.r * shapeState.r), 2)} · E<sub>R</sub>`) : `${fmt(inside ? shapeState.r : 1 / (shapeState.r * shapeState.r), 2)} · E<sub>R</sub>`;
+        } else if (t === 'wire') {
+          extra.classList.remove('hidden');
+          document.getElementById('shape-r-label').innerHTML = 'Радиус цилиндра <i>r</i>:';
+          document.getElementById('shape-r-badge').textContent = `r = ${fmt(shapeState.r, 2)} r₀`;
+          document.getElementById('shape-extra-label').innerHTML = 'Длина <i>L</i> (сокращается!):';
+          document.getElementById('shape-extra-badge').textContent = `L = ${fmt(shapeState.extra, 1)}`;
+          document.getElementById('shape-q-out').textContent = `${fmt(shapeState.extra, 1)} · λL₀`;
+          document.getElementById('shape-e-out').textContent = `${fmt(1 / Math.max(0.35, shapeState.r), 2)} · E₀`;
+        } else {
+          extra.classList.remove('hidden');
+          document.getElementById('shape-r-label').innerHTML = 'Расстояние <i>d</i> до крышек:';
+          document.getElementById('shape-r-badge').textContent = `d = ${fmt(shapeState.r, 2)} d₀`;
+          document.getElementById('shape-extra-label').innerHTML = 'Площадь крышки <i>S</i>:';
+          document.getElementById('shape-extra-badge').textContent = `S = ${fmt(shapeState.extra, 1)}`;
+          document.getElementById('shape-q-out').textContent = `${fmt(shapeState.extra, 1)} · σS₀`;
+          document.getElementById('shape-e-out').textContent = 'σ / (2ε₀) = const!';
+        }
+      }
+
+      document.querySelectorAll('.shape-tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          shapeState.type = b.dataset.shape;
+          shapeState.r = shapeState.type === 'shell' ? 0.7 : shapeState.type === 'solid' ? 0.65 : 1.0;
+          shapeRSlider.value = String(shapeState.r);
+          document.querySelectorAll('.shape-tab').forEach((x) => { x.classList.toggle('tab-btn-active', x === b); if (x !== b) x.classList.add('bg-white', 'text-slate-700', 'border-slate-300'); });
+          drawShapeAll();
+        });
+      });
+      shapeRSlider.addEventListener('input', () => { shapeState.r = parseFloat(shapeRSlider.value); drawShapeAll(); });
+      shapeExtraSlider.addEventListener('input', () => { shapeState.extra = parseFloat(shapeExtraSlider.value); drawShapeAll(); });
+
+      // ==================== 6. ДВЕ ПЛАСТИНЫ ====================
+      const platesCanvas = document.getElementById('plates-canvas');
+      const platesState = { s1: 1, s2: -1, showSep: true };
+      function drawPlates() {
+        const { w, h, ctx } = fitCanvas(platesCanvas, 0.38, 175, 225);
+        ctx.clearRect(0, 0, w, h);
+        const p1x = w * 0.34, p2x = w * 0.66, topY = 22, botY = h - 22;
+        const eL = -platesState.s1 - platesState.s2, eM = platesState.s1 - platesState.s2, eR = platesState.s1 + platesState.s2;
+        if (eL !== 0) { ctx.fillStyle = 'rgba(16,185,129,0.08)'; ctx.fillRect(0, 0, p1x, h); }
+        if (eM !== 0) { ctx.fillStyle = 'rgba(16,185,129,0.12)'; ctx.fillRect(p1x, 0, p2x - p1x, h); }
+        if (eR !== 0) { ctx.fillStyle = 'rgba(16,185,129,0.08)'; ctx.fillRect(p2x, 0, w - p2x, h); }
+
+        [[p1x, platesState.s1, '#0077b6'], [p2x, platesState.s2, '#d97706']].forEach(([x, s, c]) => {
+          ctx.fillStyle = c; ctx.fillRect(x - 5, topY, 10, botY - topY);
+          ctx.fillStyle = '#fff'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
+          for (let yy = topY + 16; yy < botY - 6; yy += 24) ctx.fillText(s > 0 ? '+' : '−', x, yy + 3);
+        });
+
+        const unitL = Math.min(32, (p2x - p1x) * 0.19);
+        [
+          { cx: p1x / 2, e1: -platesState.s1, e2: -platesState.s2, eT: eL, el: 'plate-res-left' },
+          { cx: (p1x + p2x) / 2, e1: platesState.s1, e2: -platesState.s2, eT: eM, el: 'plate-res-mid' },
+          { cx: (p2x + w) / 2, e1: platesState.s1, e2: platesState.s2, eT: eR, el: 'plate-res-right' }
+        ].forEach((z) => {
+          if (platesState.showSep) {
+            drawArrow(ctx, z.cx - (z.e1 * unitL) / 2, h * 0.34, z.cx + (z.e1 * unitL) / 2, h * 0.34, '#0077b6', 2.2);
+            drawArrow(ctx, z.cx - (z.e2 * unitL) / 2, h * 0.48, z.cx + (z.e2 * unitL) / 2, h * 0.48, '#d97706', 2.2);
+          }
+          const yT = platesState.showSep ? h * 0.72 : h * 0.52;
+          if (z.eT === 0) {
+            ctx.fillStyle = '#64748b'; ctx.font = '800 13px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Eрез = 0', z.cx, yT + 4);
+            document.getElementById(z.el).textContent = '0';
+          } else {
+            const half = (z.eT * unitL * 0.85) / 2;
+            drawArrow(ctx, z.cx - half, yT, z.cx + half, yT, '#059669', 3.4);
+            document.getElementById(z.el).textContent = z.eT > 0 ? 'σ / ε₀ (→)' : 'σ / ε₀ (←)';
+          }
+        });
+      }
+      document.getElementById('plate1-toggle').addEventListener('click', (e) => { platesState.s1 *= -1; e.target.textContent = 'Левая: ' + (platesState.s1 > 0 ? '+σ' : '−σ'); drawPlates(); });
+      document.getElementById('plate2-toggle').addEventListener('click', (e) => { platesState.s2 *= -1; e.target.textContent = 'Правая: ' + (platesState.s2 > 0 ? '+σ' : '−σ'); drawPlates(); });
+      document.getElementById('plates-show-sep').addEventListener('change', (e) => { platesState.showSep = e.target.checked; drawPlates(); });
+
+      // ==================== 7. ВЫРЕЗАННАЯ ПОЛОСТЬ ====================
+      const cavityCanvas = document.getElementById('cavity-canvas');
+      const cavState = { pxRel: 0.25, pyRel: -0.18, dragging: false };
+
+      function drawCavity() {
+        const { w, h, ctx } = fitCanvas(cavityCanvas, 0.62, 220, 280);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.46, cy = h * 0.52, R = Math.min(w, h) * 0.40;
+        const ax = R * 0.38, ay = -R * 0.08, rc = R * 0.48;
+        const ox = cx + ax, oy = cy + ay;
+
+        // Большой шар (+ρ)
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.34)'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Полость (белая дырка с синим контуром)
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0077b6'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(ox, oy, rc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Вектор a от O к O'
+        drawArrow(ctx, cx, cy, ox, oy, '#1b365d', 2.2, true);
+        ctx.fillStyle = '#1b365d'; ctx.font = '800 11px Inter, sans-serif';
+        ctx.fillText('O', cx - 14, cy + 4); ctx.fillText("O'", ox + 6, oy + 12); ctx.fillText('a', (cx + ox) / 2, (cy + oy) / 2 - 7);
+
+        // Положение пробной точки P внутри полости
+        const px = ox + cavState.pxRel * rc, py = oy + cavState.pyRel * rc;
+        const scale = 0.85;
+        // E1 пропорционален (P - O), E2 пропорционален -(P - O') => сумма = (O' - O) = a!
+        const e1x = (px - cx) * scale, e1y = (py - cy) * scale;
+        const e2x = -(px - ox) * scale, e2y = -(py - oy) * scale;
+        const sumX = e1x + e2x, sumY = e1y + e2y;
+
+        drawArrow(ctx, px, py, px + e1x, py + e1y, '#d97706', 2.2);
+        drawArrow(ctx, px, py, px + e2x, py + e2y, '#0077b6', 2.2);
+        drawArrow(ctx, px, py, px + sumX, py + sumY, '#059669', 3.6);
+
+        ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fillStyle = '#059669'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.fillStyle = '#065f46'; ctx.font = '800 11px Inter, sans-serif'; ctx.fillText('Eрез = const!', px + sumX + 5, py + sumY + 4);
+      }
+
+      function moveCavityP(clientX, clientY) {
+        const rect = cavityCanvas.getBoundingClientRect();
+        const w = rect.width, h = rect.height, cx = w * 0.46, cy = h * 0.52, R = Math.min(w, h) * 0.40;
+        const ox = cx + R * 0.38, oy = cy - R * 0.08, rc = R * 0.48;
+        let dx = (clientX - rect.left - ox) / rc, dy = (clientY - rect.top - oy) / rc;
+        const d = Math.hypot(dx, dy);
+        if (d > 0.82) { dx = (dx / d) * 0.82; dy = (dy / d) * 0.82; }
+        cavState.pxRel = dx; cavState.pyRel = dy; drawCavity();
+      }
+      cavityCanvas.addEventListener('pointerdown', (e) => { cavState.dragging = true; cavityCanvas.setPointerCapture && cavityCanvas.setPointerCapture(e.pointerId); moveCavityP(e.clientX, e.clientY); });
+      cavityCanvas.addEventListener('pointermove', (e) => { if (cavState.dragging) moveCavityP(e.clientX, e.clientY); });
+      cavityCanvas.addEventListener('pointerup', () => { cavState.dragging = false; });
+      cavityCanvas.addEventListener('pointercancel', () => { cavState.dragging = false; });
+
+      // ==================== ЗАПУСК И АНИМАЦИЯ ====================
+      function redrawAll() { renderRodSim(); drawBagScene(); drawShapeAll(); drawPlates(); drawCavity(); drawFluxScene(); }
+      let lastT = 0;
+      function animLoop(ts) {
+        if (!lastT) lastT = ts;
+        const dt = Math.min(0.05, (ts - lastT) / 1000); lastT = ts;
+        fluxState.phase += dt * 46;
+        drawFluxScene();
+        requestAnimationFrame(animLoop);
+      }
+      window.addEventListener('resize', () => requestAnimationFrame(redrawAll));
+      document.addEventListener('DOMContentLoaded', () => {
+        updateFluxUI(); setBagMode('sphere'); redrawAll(); requestAnimationFrame(animLoop);
+      });
+    })();
+  </script>
+</body>
+</html>

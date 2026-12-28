@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Физика без магии — Интерактивный учебник к олимпиаде «Росатом»</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { navy: '#1B365D', ocean: '#0077B6', amberfx: '#D97706', tealsoft: '#0F766E' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="index" class="font-sans antialiased">
+
+  <!-- HERO -->
+  <header class="bg-gradient-to-br from-navy via-[#1d4578] to-ocean text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full mb-5">
+        <span>⚡ Олимпиада «Росатом» • 10 класс</span>
+        <span class="opacity-60">•</span>
+        <span>30-дневный интерактивный учебник</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
+        Электричество без магии и зубрёжки: понимаем суть до атомов
+      </h1>
+      <p class="mt-4 text-sm sm:text-lg text-sky-100 max-w-3xl leading-relaxed">
+        Никаких формул «с потолка» и сухих определений. Каждая тема собрана как живая история:
+        сначала — понятная аналогия и микромир, затем — интерактивный эксперимент прямо на странице,
+        и только потом — олимпиадные задачи уровня финала МИФИ.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="math-toolkit.html"
+          class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-md transition">
+          <span>📐 Шаг 0: Математика на пальцах</span>
+        </a>
+        <a href="day01.html"
+          class="inline-flex items-center gap-2 bg-white text-navy hover:bg-sky-50 font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-md transition">
+          <span>⚡ Начать с Дня 1 →</span>
+        </a>
+        <a href="day02.html"
+          class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm sm:text-base px-5 py-3 rounded-2xl transition">
+          <span>Перейти ко Дню 2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+    <!-- КАК УСТРОЕН ЭТОТ УЧЕБНИК -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center text-lg mb-3">1</div>
+        <h2 class="font-extrabold text-navy text-base mb-1.5">Ни одного «чёрного ящика»</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Для каждой буквы (<i class="font-semibold">k, ε₀, ε, λ, Φ</i>) честно объясняем, что это в природе, зачем её придумали люди и какой образ держать в голове.
+        </p>
+      </div>
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center text-lg mb-3">2</div>
+        <h2 class="font-extrabold text-navy text-base mb-1.5">Интерактивная лаборатория</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Крути ползунки, перетаскивай заряды мышкой и пальцем, смотри, как диэлектрик строит «шубу», а сумма столбиков превращается в интеграл.
+        </p>
+      </div>
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center text-lg mb-3">3</div>
+        <h2 class="font-extrabold text-navy text-base mb-1.5">Математика вынесена отдельно</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Забыл, что такое проекция, производная или интеграл? Загляни в <a href="math-toolkit.html" class="text-ocean font-bold underline">Главу 0</a> — там всё на пальцах, чтобы в главах по физике не отвлекаться.
+        </p>
+      </div>
+    </section>
+
+    <!-- БЛОК ПРОГРЕССА -->
+    <section id="progress-banner" class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-ocean">Твой прогресс по доступным главам</div>
+        <div id="progress-label" class="text-lg sm:text-xl font-extrabold text-navy mt-0.5">Пройдено 0 из 3 глав</div>
+      </div>
+      <div class="w-full sm:w-64">
+        <div class="h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progress-fill" class="h-full bg-gradient-to-r from-ocean to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАРТА КУРСА (РЕНДЕРИТСЯ ИЗ course-data.js) -->
+    <section id="course-map" class="space-y-8"></section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-12 text-center text-xs text-slate-500">
+    Учебник растёт вместе с тобой: новые дни легко добавляются отдельными HTML-файлами в этот же репозиторий.
+  </footer>
+
+  <script src="course-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const progress = window.COURSE_APP ? window.COURSE_APP.loadProgress() : {};
+      const container = document.getElementById('course-map');
+      let readyCount = 0;
+      let doneCount = 0;
+
+      const colorMap = {
+        indigo: { badge: 'bg-indigo-100 text-indigo-800', border: 'border-indigo-200 hover:border-indigo-400', btn: 'bg-indigo-600 hover:bg-indigo-700 text-white' },
+        ocean:  { badge: 'bg-sky-100 text-ocean', border: 'border-sky-200 hover:border-ocean', btn: 'bg-navy hover:bg-ocean text-white' },
+        amber:  { badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200 hover:border-amber-500', btn: 'bg-amber-600 hover:bg-amber-700 text-white' },
+        emerald:{ badge: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-200 hover:border-emerald-500', btn: 'bg-emerald-600 hover:bg-emerald-700 text-white' },
+        slate:  { badge: 'bg-slate-200 text-slate-700', border: 'border-slate-200', btn: 'bg-slate-700 text-white' }
+      };
+
+      window.COURSE_DATA.weeks.forEach((week) => {
+        const theme = colorMap[week.color] || colorMap.ocean;
+        const sec = document.createElement('div');
+        sec.className = 'space-y-4';
+
+        let cardsHtml = '';
+        week.lessons.forEach((l) => {
+          if (l.ready) {
+            readyCount++;
+            if (progress[l.id]) doneCount++;
+          }
+          const isDone = !!progress[l.id];
+          const tagsHtml = (l.tags || []).map((t) =>
+            `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${t}</span>`
+          ).join('');
+
+          if (l.ready) {
+            cardsHtml += `
+              <a href="${l.file}" class="group bg-white rounded-3xl p-5 border-2 ${theme.border} shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${theme.badge}">${l.short}</span>
+                    <span class="text-xs font-semibold ${isDone ? 'text-emerald-600' : 'text-slate-400'}">
+                      ${isDone ? '✅ Пройдено' : '⏱ ' + l.time}
+                    </span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-navy group-hover:text-ocean transition leading-snug">
+                    ${l.title}
+                  </h3>
+                  <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    ${l.summary}
+                  </p>
+                </div>
+                <div class="space-y-3 pt-2 border-t border-slate-100">
+                  <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                  <div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl ${theme.btn} transition">
+                    <span>Открыть главу</span><span>→</span>
+                  </div>
+                </div>
+              </a>`;
+          } else {
+            cardsHtml += `
+              <div class="bg-slate-50/80 rounded-3xl p-5 border border-slate-200/80 flex flex-col justify-between gap-3 opacity-80">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200/80 text-slate-600">${l.short}</span>
+                    <span class="text-[11px] font-semibold text-slate-400">🔒 В разработке</span>
+                  </div>
+                  <h3 class="text-base font-bold text-slate-700 leading-snug">${l.title}</h3>
+                  <p class="mt-1.5 text-xs text-slate-500 leading-relaxed">${l.summary}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">${tagsHtml}</div>
+              </div>`;
+          }
+        });
+
+        sec.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${theme.badge}">${week.badge}</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-2">${week.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${week.desc}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cardsHtml}
+          </div>
+        `;
+        container.appendChild(sec);
+      });
+
+      const pct = readyCount > 0 ? Math.round((doneCount / readyCount) * 100) : 0;
+      document.getElementById('progress-label').textContent = `Пройдено ${doneCount} из ${readyCount} готовых глав (${pct}%)`;
+      document.getElementById('progress-fill').style.width = pct + '%';
+    });
+  </script>
+</body>
+</html>

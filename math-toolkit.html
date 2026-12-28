@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Глава 0. Математика на пальцах — Физика без магии</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { navy: '#1B365D', ocean: '#0077B6', amberfx: '#D97706', tealsoft: '#0F766E' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="math-toolkit" class="font-sans antialiased">
+
+  <!-- HERO -->
+  <header class="bg-gradient-to-br from-indigo-950 via-navy to-ocean text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-11">
+      <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full mb-4">
+        <span>📐 Глава 0 • Справочник-тренажёр</span>
+        <span class="opacity-60">•</span>
+        <span>Читается один раз, выручает весь курс</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        Математика на пальцах: векторы, буква <i>d</i>, производная и интеграл
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed">
+        В учебниках по физике математика часто выглядит как заклинания. Здесь мы снимем всю магию за 25 минут:
+        разберём 4 главных инструмента так, чтобы ты видел их глазами. В остальных главах курса мы будем просто
+        ссылаться сюда и спокойно заниматься самой физикой.
+      </p>
+      <nav class="mt-6 flex flex-wrap gap-2">
+        <a href="#sec-vectors" class="text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 transition px-3.5 py-2 rounded-xl">1. Векторы и тени-проекции</a>
+        <a href="#sec-deriv" class="text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition px-3.5 py-2 rounded-xl shadow">2. Буква d и производная</a>
+        <a href="#sec-integral" class="text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 transition px-3.5 py-2 rounded-xl">3. Интеграл (∫) = площадь</a>
+        <a href="#sec-checks" class="text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 transition px-3.5 py-2 rounded-xl">4. Степень 3/2 и детектор лжи</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-8 sm:space-y-10">
+
+    <!-- ==================== 1. ВЕКТОРЫ И ПРОЕКЦИИ ==================== -->
+    <section id="sec-vectors" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-sky-100 text-ocean font-extrabold flex items-center justify-center shrink-0">1</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Векторы и проекции: почему 5 + 5 не всегда 10</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Самый первый навык для Дня 1 и Дня 2</p>
+        </div>
+      </div>
+
+      <p class="text-slate-700 leading-relaxed mb-3">
+        Если я положу тебе в карман 5 яблок и ещё 5 яблок, станет ровно 10. У яблок нет направления — это обычное число (<strong>скаляр</strong>).
+        А теперь представь, что мы тянем санки с двух сторон: я тяну на 5 ньютонов вправо, а ты — на 5 ньютонов влево.
+        Сколько получилось в сумме? <strong>Ноль!</strong> Санки даже не сдвинулись.
+      </p>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        Величины, у которых важны и <strong>длина (сила)</strong>, и <strong>направление</strong>, называют <strong>векторами</strong> (пишут со стрелкой: <span class="vec">F</span>, <span class="vec">E</span>).
+        Чтобы складывать косые стрелки без путаницы, физики придумали гениальный трюк — <strong>проекции (тени от фонарика)</strong>:
+      </p>
+
+      <div class="callout callout-hood">
+        <div class="callout-title">💡 Образ в голове: две тени от фонарика</div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Посвети фонариком сверху вниз на косую стрелку <span class="vec">F</span> — на горизонтальном полу (оси <i>x</i>) появится тень длиной
+          <strong><i>F<sub>x</sub></i> = <i>F</i> · cos <i>α</i></strong> (рядом с углом <i>α</i> — косинус!).
+          Посвети сбоку — на вертикальной стене (оси <i>y</i>) появится тень длиной
+          <strong><i>F<sub>y</sub></i> = <i>F</i> · sin <i>α</i></strong> (напротив угла <i>α</i> — синус!).
+          Вся магия в том, что <strong>тени вдоль одной стены уже складываются как обычные числа со знаками + и −</strong>!
+        </p>
+      </div>
+
+      <!-- ИНТЕРАКТИВ 1: СЛОЖЕНИЕ ВЕКТОРОВ -->
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <canvas id="vec-canvas" class="sim-canvas border border-slate-200"></canvas>
+          <div class="flex flex-wrap gap-3 mt-2.5 px-1 text-[11px] sm:text-xs text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-[#0077B6] inline-block"></span>Вектор F₁</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-[#D97706] inline-block"></span>Вектор F₂</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-[#059669] inline-block"></span>Сумма F₁ + F₂</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-bold text-navy mb-1">
+                <label for="vec-a1">Угол синей стрелки F₁:</label>
+                <span id="vec-a1-val" class="text-ocean">45°</span>
+              </div>
+              <input id="vec-a1" type="range" min="0" max="360" value="45" class="nice-range w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-bold text-navy mb-1">
+                <label for="vec-a2">Угол оранжевой стрелки F₂:</label>
+                <span id="vec-a2-val" class="text-amber-700">135°</span>
+              </div>
+              <input id="vec-a2" type="range" min="0" max="360" value="135" class="nice-range amber w-full" />
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-vec-preset="sym" class="vec-preset text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-ocean transition">Симметрия (45° и 135°)</button>
+              <button type="button" data-vec-preset="90" class="vec-preset text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-ocean transition">90° (F√2)</button>
+              <button type="button" data-vec-preset="120" class="vec-preset text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-ocean transition">120° (равно F!)</button>
+              <button type="button" data-vec-preset="180" class="vec-preset text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-ocean transition">180° (ноль!)</button>
+            </div>
+          </div>
+
+          <div class="bg-navy text-white rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+            <div class="flex justify-between"><span class="text-sky-200">Длина каждой стрелки:</span><strong>F₁ = F₂ = 10 Н</strong></div>
+            <div class="flex justify-between"><span class="text-sky-200">Сумма теней по X:</span><strong id="vec-rx">0,0 Н</strong></div>
+            <div class="flex justify-between"><span class="text-sky-200">Сумма теней по Y:</span><strong id="vec-ry">14,1 Н</strong></div>
+            <div class="pt-2 border-t border-white/15 flex justify-between text-base">
+              <span class="text-amber-300 font-bold">Итоговая сила |Fрез|:</span>
+              <strong id="vec-rmag" class="text-emerald-300">14,1 Н</strong>
+            </div>
+          </div>
+          <p id="vec-comment" class="text-xs text-slate-600 bg-emerald-50 border border-emerald-200 rounded-xl p-3 leading-relaxed">
+            <strong>Симметрия в действии!</strong> Горизонтальные тени смотрят в разные стороны и гасят друг друга в ноль, а вертикальные сложились. Именно так мы считаем поле кольца и стержня в Дне 2!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. БУКВА d И ПРОИЗВОДНАЯ ==================== -->
+    <section id="sec-deriv" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center shrink-0">2</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Что значит буква <i>d</i> и что такое производная?</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Забудь про страшные пределы — подумай про спидометр и крутизну горки</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-ocean mb-1">Загадка 1: приставка «d»</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Буква <strong><i>d</i></strong> перед любой величиной (<i>dx</i>, <i>dt</i>, <i>dq</i>, <i>dE</i>) — это НЕ множитель и не отдельная переменная!
+            Это просто приставка, которая читается как <strong>«микроскопический кусочек от...»</strong>:
+          </p>
+          <ul class="mt-2 space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>• <strong><i>dt</i></strong> — крошечное мгновение времени (как один кадр видео).</li>
+            <li>• <strong><i>dx</i></strong> — крошечный шажочек длины (срез стержня толщиной с волос).</li>
+            <li>• <strong><i>dq</i></strong> — крошечная порция заряда внутри этого среза.</li>
+          </ul>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-1">Загадка 2: производная dy/dx</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Разделили маленький сдвиг высоты <strong><i>dy</i></strong> на маленький шажок вправо <strong><i>dx</i></strong> — и узнали
+            <strong>насколько круто график идёт вверх или вниз прямо в этой точке</strong>!
+          </p>
+          <ul class="mt-2 space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>• <strong><i>y′ &gt; 0</i></strong> — лезем в горку (функция растёт).</li>
+            <li>• <strong><i>y′ &lt; 0</i></strong> — катимся с горки (функция падает).</li>
+            <li>• <strong><i>y′ = 0</i></strong> — мы на самой вершине или на самом дне (<strong>экстремум</strong>!).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ИНТЕРАКТИВ 2: КАСАТЕЛЬНАЯ И НАКЛОН ГОРКИ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <canvas id="deriv-canvas" class="sim-canvas border border-slate-200"></canvas>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-dfunc="parabola" class="dfunc-btn text-xs font-bold px-3 py-2 rounded-xl border transition tab-btn-active">Горка (парабола)</button>
+            <button type="button" data-dfunc="ring" class="dfunc-btn text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">Поле кольца E(z)!</button>
+            <button type="button" data-dfunc="wave" class="dfunc-btn text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">Волна sin(x)</button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+            <div class="flex justify-between text-sm font-bold text-navy">
+              <label for="deriv-x">Позиция лыжника <i>x</i>:</label>
+              <span id="deriv-x-val" class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">x = 0,40</span>
+            </div>
+            <input id="deriv-x" type="range" min="0" max="3" step="0.02" value="0.4" class="nice-range amber w-full" />
+            <p class="text-xs text-slate-500">Попробуй поймать точку, где оранжевая линейка-касательная ляжет строго горизонтально (<i>y′ = 0</i>)!</p>
+          </div>
+
+          <div class="bg-navy text-white rounded-2xl p-4 text-xs sm:text-sm space-y-2">
+            <div class="flex justify-between"><span class="text-sky-200">Высота в этой точке y(x):</span><strong id="deriv-y-val">0,64</strong></div>
+            <div class="flex justify-between text-base pt-1.5 border-t border-white/15">
+              <span class="text-amber-300 font-bold">Наклон (производная y′):</span>
+              <strong id="deriv-slope-val" class="text-emerald-300">+1,20</strong>
+            </div>
+          </div>
+
+          <div id="deriv-msg" class="text-xs sm:text-sm bg-sky-50 border border-sky-200 text-slate-700 rounded-2xl p-3.5 leading-relaxed">
+            Наклон положительный — график ползёт вверх!
+          </div>
+        </div>
+      </div>
+
+      <!-- Мини-таблица 4 главных производных -->
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-navy mb-2">Шпаргалка: 4 производные, которые закрывают 95% школьной физики</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs sm:text-sm">
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <div class="text-slate-500 text-[11px]">Константа (ровный пол)</div>
+            <div class="font-extrabold text-navy mt-0.5">(<i>C</i>)′ = 0</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <div class="text-slate-500 text-[11px]">Степень (выносим вперёд!)</div>
+            <div class="font-extrabold text-ocean mt-0.5">(<i>x<sup>n</sup></i>)′ = <i>n·x<sup>n−1</sup></i></div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <div class="text-slate-500 text-[11px]">Синус</div>
+            <div class="font-extrabold text-navy mt-0.5">(sin <i>x</i>)′ = cos <i>x</i></div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <div class="text-slate-500 text-[11px]">Косинус</div>
+            <div class="font-extrabold text-navy mt-0.5">(cos <i>x</i>)′ = −sin <i>x</i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ИНТЕГРАЛ КАК ПЛОЩАДЬ И СУММА ==================== -->
+    <section id="sec-integral" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0">3</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Интеграл (<span class="text-ocean">∫</span>): просто сумма бесчисленных столбиков</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Зачем резать мир на кусочки и как их потом склеивают обратно</p>
+        </div>
+      </div>
+
+      <p class="text-slate-700 leading-relaxed mb-3">
+        Если машина едет с постоянной скоростью 60 км/ч целых 2 часа, путь найти легко: 60 × 2 = 120 км (это площадь обычного прямоугольника на графике скорости!).
+        А если машина то разгоняется, то тормозит? Или если стержень заряжен, но ближние кусочки толкают сильно, а дальние — слабо?
+      </p>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        Тогда физики <strong>режут задачу на <i>N</i> тонких полосок шириной Δ<i>x</i></strong>. Внутри одной тонкой полоски величина почти не успевает поменяться — можно считать её прямоугольником площадью <strong>высота × ширина</strong> и сложить все полоски: <strong>Σ <i>f</i>(<i>x</i>)·Δ<i>x</i></strong>.
+        А когда число полосок устремляют к бесконечности (<i>N</i> → ∞, Δ<i>x</i> → <i>dx</i>), ступеньки исчезают, и вместо знака суммы <strong>Σ</strong> пишут вытянутую латинскую букву <strong>S</strong> (от слова <em>Summa</em>) — значок <strong class="text-ocean text-lg">∫</strong>!
+      </p>
+
+      <!-- ИНТЕРАКТИВ 3: СУММА СТОЛБИКОВ -> ИНТЕГРАЛ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <canvas id="int-canvas" class="sim-canvas border border-slate-200"></canvas>
+        </div>
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-ifunc="line" class="ifunc-btn text-xs font-bold px-3 py-2 rounded-xl border transition tab-btn-active">Прямая y = x (треугольник!)</button>
+            <button type="button" data-ifunc="sq" class="ifunc-btn text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">Парабола y = x²</button>
+            <button type="button" data-ifunc="bell" class="ifunc-btn text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:border-ocean transition">Колокол (как в Дне 2)</button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex justify-between text-sm font-bold text-navy">
+              <label for="int-n">Число столбиков <i>N</i>:</label>
+              <span id="int-n-val" class="bg-navy text-white px-2.5 py-0.5 rounded-lg">N = 4</span>
+            </div>
+            <input id="int-n" type="range" min="2" max="60" step="1" value="4" class="nice-range emerald w-full" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-in="3" class="in-preset text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300">3 шт</button>
+              <button type="button" data-in="10" class="in-preset text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300">10 шт</button>
+              <button type="button" data-in="40" class="in-preset text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300">40 шт</button>
+              <button type="button" data-in="inf" class="in-preset text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">∞ (Интеграл)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+              <div class="text-[11px] font-semibold text-ocean">Сумма столбиков Σ</div>
+              <div id="int-sum-out" class="text-xl font-extrabold text-navy mt-0.5">2,000</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+              <div class="text-[11px] font-semibold text-emerald-700">Точный интеграл ∫</div>
+              <div id="int-exact-out" class="text-xl font-extrabold text-emerald-800 mt-0.5">2,000</div>
+            </div>
+          </div>
+
+          <div id="int-explain" class="text-xs sm:text-sm bg-indigo-50 border border-indigo-200 text-slate-700 rounded-2xl p-3.5 leading-relaxed">
+            <strong>Спойлер к Дню 6 (конденсаторы):</strong> интеграл от прямой <i>y = x</i> — это просто площадь треугольника <strong>½ · основание · высоту</strong>! Вот откуда в энергии конденсатора <i>W = ½CU²</i> берётся та самая половинка!
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip mt-5">
+        <div class="callout-title">🔑 Главный секрет вычисления (теорема Ньютона–Лейбница)</div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Не надо складывать миллион столбиков вручную! <strong>Производная и интеграл — это две обратные кнопки</strong> (как возведение в квадрат и извлечение корня).
+          Чтобы посчитать площадь под кривой <i>f</i>(<i>x</i>) от <i>a</i> до <i>b</i>, достаточно угадать такую функцию <i>F</i>(<i>x</i>), чья производная равна <i>f</i>(<i>x</i>) (её зовут <em>первообразной</em>),
+          и просто вычесть значения на краях: <strong><i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>)</strong>. Например, для <i>x</i>² первообразная — <i>x</i>³/3, потому что (<i>x</i>³/3)′ = <i>x</i>²!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. СТЕПЕНЬ 3/2 И ДЕТЕКТОР ЛЖИ ДЛЯ ФОРМУЛ ==================== -->
+    <section id="sec-checks" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center shrink-0">4</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy">Степень 3/2 и «детектор лжи» для олимпиадных ответов</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Два приёма, которые спасают на «Росатоме» чаще всего</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-ocean">Откуда в физике степень 3/2?</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Пугающая запись <strong>(<i>R</i>² + <i>z</i>²)<sup>3/2</sup></strong> появляется в электростатике постоянно. На самом деле это просто:
+          </p>
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-center text-sm font-bold text-navy">
+            <i>r</i> = √(<i>R</i>² + <i>z</i>²) = (<i>R</i>² + <i>z</i>²)<sup>1/2</sup> &nbsp;⇒&nbsp; <i>r</i>³ = (<i>R</i>² + <i>z</i>²)<sup>3/2</sup>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Почему в знаменателе вдруг оказался <strong>куб <i>r</i>³</strong> вместо квадрата <i>r</i>²? Потому что в законе Кулона уже было <i>1/r²</i>,
+            а потом мы умножили на косинус угла проекции <strong>cos <i>α</i> = <i>z/r</i></strong>. Квадрат умножили на ещё одно <i>r</i> — вышел куб!
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Детектор лжи: 2 проверки любого ответа</div>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700 leading-relaxed">
+            <li><strong>Проверка размерности:</strong> подставь единицы измерения (м, кг, Кл, Н) вместо букв. Если ищешь радиус, а в ответе вышли метры в квадрате — ты точно потерял корень или степень!</li>
+            <li><strong>Предельные случаи:</strong> представь крайность! Если отойти от заряженного кольца очень далеко (<i>z</i> ≫ <i>R</i>), оно должно выглядеть как обычная точка <i>kQ/z</i>². Если сделать угол нитей <i>α</i> → 0, заряд обязан уйти в 0. Если твоя формула на крайностях ведёт себя абсурдно — ищи ошибку до сдачи работы!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ (заполняется из app.js) -->
+    <div id="lesson-footer-nav"></div>
+  </main>
+
+  <script src="course-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function fmt(n, d = 1) { return n.toFixed(d).replace('.', ','); }
+
+      function fitCanvas(canvas, aspect, minH = 220, maxH = 310) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const pw = canvas.parentElement ? canvas.parentElement.getBoundingClientRect().width - 2 : 300;
+        const w = Math.max(250, Math.floor(pw));
+        const h = Math.max(minH, Math.min(maxH, Math.round(w * aspect)));
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h, ctx };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.4, dashed = false) {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+        if (len < 3) return;
+        const a = Math.atan2(dy, dx), hl = Math.min(10, Math.max(5.5, len * 0.25));
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - hl * Math.cos(a - Math.PI / 6), y2 - hl * Math.sin(a - Math.PI / 6));
+        ctx.lineTo(x2 - hl * Math.cos(a + Math.PI / 6), y2 - hl * Math.sin(a + Math.PI / 6));
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+
+      // -------------------- 1. ИНТЕРАКТИВ ВЕКТОРОВ --------------------
+      const vecCanvas = document.getElementById('vec-canvas');
+      const vecA1 = document.getElementById('vec-a1');
+      const vecA2 = document.getElementById('vec-a2');
+      const vecA1Val = document.getElementById('vec-a1-val');
+      const vecA2Val = document.getElementById('vec-a2-val');
+      const vecRx = document.getElementById('vec-rx');
+      const vecRy = document.getElementById('vec-ry');
+      const vecRmag = document.getElementById('vec-rmag');
+      const vecComment = document.getElementById('vec-comment');
+
+      function drawVectors() {
+        const { w, h, ctx } = fitCanvas(vecCanvas, 0.7, 250, 320);
+        ctx.clearRect(0, 0, w, h);
+
+        const a1 = parseInt(vecA1.value, 10);
+        const a2 = parseInt(vecA2.value, 10);
+        const r1 = (a1 * Math.PI) / 180;
+        const r2 = (a2 * Math.PI) / 180;
+        const F = 10;
+        const fx1 = F * Math.cos(r1), fy1 = F * Math.sin(r1);
+        const fx2 = F * Math.cos(r2), fy2 = F * Math.sin(r2);
+        const rx = fx1 + fx2, ry = fy1 + fy2;
+        const rmag = Math.hypot(rx, ry);
+
+        vecA1Val.textContent = a1 + '°';
+        vecA2Val.textContent = a2 + '°';
+        vecRx.textContent = fmt(rx, 1) + ' Н';
+        vecRy.textContent = fmt(ry, 1) + ' Н';
+        vecRmag.textContent = fmt(rmag, 1) + ' Н';
+
+        let diff = Math.abs(a1 - a2) % 360;
+        if (diff > 180) diff = 360 - diff;
+        if (rmag < 0.4) {
+          vecComment.innerHTML = '<strong>Полный баланс (180°)!</strong> Стрелки одинаковы и смотрят точно навстречу — сумма ровно <strong>0 Н</strong>.';
+        } else if (Math.abs(diff - 120) <= 3) {
+          vecComment.innerHTML = '<strong>Олимпиадная классика (120°)!</strong> Две равные силы по 10 Н под углом 120° дают в сумме ровно <strong>10 Н</strong> (не ноль и не 20!).';
+        } else if (Math.abs(rx) < 0.4) {
+          vecComment.innerHTML = '<strong>Симметрия сработала!</strong> Горизонтальные тени полностью погасились (Fₓ = 0), остались только вертикальные!';
+        } else {
+          vecComment.innerHTML = `Угол между стрелками <strong>${diff}°</strong>. Обычная сумма модулей была бы 20 Н, но из-за угла реальная сила — <strong>${fmt(rmag, 1)} Н</strong>.`;
+        }
+
+        const cx = w / 2, cy = h / 2;
+        const scale = Math.min(w, h) * 0.022;
+
+        // Сетка и оси
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy); ctx.moveTo(cx, 16); ctx.lineTo(cx, h - 16); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText('x', w - 22, cy - 6); ctx.fillText('y', cx + 7, 24);
+
+        const x1 = cx + fx1 * scale, y1 = cy - fy1 * scale;
+        const x2 = cx + fx2 * scale, y2 = cy - fy2 * scale;
+        const xr = cx + rx * scale, yr = cy - ry * scale;
+
+        // Параллелограмм сложения
+        ctx.save(); ctx.strokeStyle = 'rgba(100,116,139,0.35)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(xr, yr); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+
+        // Тени (проекции) для F1 и F2 на ось x
+        ctx.save(); ctx.strokeStyle = 'rgba(0,119,182,0.35)'; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1, cy); ctx.stroke();
+        ctx.strokeStyle = 'rgba(217,119,6,0.35)';
+        ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2, cy); ctx.stroke(); ctx.restore();
+
+        drawArrow(ctx, cx, cy, x1, cy, 'rgba(0,119,182,0.5)', 2);
+        drawArrow(ctx, cx, cy, x2, cy, 'rgba(217,119,6,0.5)', 2);
+
+        // Основные векторы
+        drawArrow(ctx, cx, cy, x1, y1, '#0077B6', 3);
+        drawArrow(ctx, cx, cy, x2, y2, '#D97706', 3);
+        if (rmag > 0.3) drawArrow(ctx, cx, cy, xr, yr, '#059669', 3.8);
+
+        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#1B365D'; ctx.fill();
+      }
+
+      vecA1.addEventListener('input', drawVectors);
+      vecA2.addEventListener('input', drawVectors);
+      document.querySelectorAll('.vec-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = b.dataset.vecPreset;
+          if (p === 'sym') { vecA1.value = 45; vecA2.value = 135; }
+          if (p === '90') { vecA1.value = 0; vecA2.value = 90; }
+          if (p === '120') { vecA1.value = 30; vecA2.value = 150; }
+          if (p === '180') { vecA1.value = 0; vecA2.value = 180; }
+          drawVectors();
+        });
+      });
+
+      // -------------------- 2. ИНТЕРАКТИВ ПРОИЗВОДНОЙ --------------------
+      const derivCanvas = document.getElementById('deriv-canvas');
+      const derivX = document.getElementById('deriv-x');
+      const derivXVal = document.getElementById('deriv-x-val');
+      const derivYVal = document.getElementById('deriv-y-val');
+      const derivSlopeVal = document.getElementById('deriv-slope-val');
+      const derivMsg = document.getElementById('deriv-msg');
+      let derivMode = 'parabola';
+
+      const DERIV_FUNCS = {
+        parabola: {
+          f: (x) => -(x - 1.5) * (x - 1.5) + 2.4,
+          df: (x) => -2 * (x - 1.5),
+          yMin: -0.2, yMax: 2.8, xPeak: 1.5,
+          peakHint: 'Точно на вершине горки (x = 1,50)! Наклон равен нулю!'
+        },
+        ring: {
+          f: (x) => (2.6 * x) / Math.pow(1 + x * x, 1.5),
+          df: (x) => (2.6 * (1 - 2 * x * x)) / Math.pow(1 + x * x, 2.5),
+          yMin: -0.1, yMax: 1.3, xPeak: 1 / Math.sqrt(2),
+          peakHint: 'Ты нашёл максимум поля кольца! z = R/√2 ≈ 0,71 — классика олимпиад!'
+        },
+        wave: {
+          f: (x) => Math.sin(x * 1.4) + 1.2,
+          df: (x) => 1.4 * Math.cos(x * 1.4),
+          yMin: 0, yMax: 2.5, xPeak: Math.PI / 2.8,
+          peakHint: 'Гребень волны! Здесь cos = 0, наклон стал горизонтальным!'
+        }
+      };
+
+      function drawDeriv() {
+        const { w, h, ctx } = fitCanvas(derivCanvas, 0.65, 240, 300);
+        ctx.clearRect(0, 0, w, h);
+
+        const cfg = DERIV_FUNCS[derivMode];
+        const x0 = parseFloat(derivX.value);
+        const y0 = cfg.f(x0);
+        const slope = cfg.df(x0);
+
+        derivXVal.textContent = 'x = ' + fmt(x0, 2);
+        derivYVal.textContent = fmt(y0, 2);
+        derivSlopeVal.textContent = (slope >= 0 ? '+' : '') + fmt(slope, 2);
+        derivSlopeVal.className = Math.abs(slope) < 0.08 ? 'text-amber-300' : slope > 0 ? 'text-emerald-300' : 'text-rose-300';
+
+        if (Math.abs(slope) < 0.08) {
+          derivMsg.innerHTML = '<strong>🎯 Поймал экстремум (y′ ≈ 0)!</strong> ' + cfg.peakHint;
+          derivMsg.className = 'text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-2xl p-3.5 leading-relaxed';
+        } else if (slope > 0) {
+          derivMsg.innerHTML = '<strong>Лезем в горку (y′ &gt; 0):</strong> чем круче вверх, тем больше производная.';
+          derivMsg.className = 'text-xs sm:text-sm bg-sky-50 border border-sky-200 text-slate-700 rounded-2xl p-3.5 leading-relaxed';
+        } else {
+          derivMsg.innerHTML = '<strong>Катимся вниз (y′ &lt; 0):</strong> функция убывает, поэтому наклон со знаком минус.';
+          derivMsg.className = 'text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-950 rounded-2xl p-3.5 leading-relaxed';
+        }
+
+        const padL = 38, padR = 18, padT = 22, padB = 30;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const mapX = (x) => padL + (x / 3) * pw;
+        const mapY = (y) => padT + ph - ((y - cfg.yMin) / (cfg.yMax - cfg.yMin)) * ph;
+
+        // Оси
+        drawArrow(ctx, padL, padT + ph, padL + pw + 6, padT + ph, '#475569', 1.4);
+        drawArrow(ctx, padL, padT + ph, padL, padT - 8, '#475569', 1.4);
+
+        // Кривая
+        ctx.strokeStyle = '#0077B6'; ctx.lineWidth = 3; ctx.beginPath();
+        for (let i = 0; i <= 150; i++) {
+          const x = (i / 150) * 3;
+          const px = mapX(x), py = mapY(cfg.f(x));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Касательная линейка в точке x0
+        const span = 0.65;
+        const lx1 = x0 - span, ly1 = y0 - slope * span;
+        const lx2 = x0 + span, ly2 = y0 + slope * span;
+        ctx.save();
+        ctx.strokeStyle = Math.abs(slope) < 0.08 ? '#059669' : '#D97706';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(mapX(lx1), mapY(ly1)); ctx.lineTo(mapX(lx2), mapY(ly2)); ctx.stroke();
+        ctx.restore();
+
+        // Треугольник шага dx и dy
+        const stepX = 0.35;
+        const px0 = mapX(x0), py0 = mapY(y0);
+        const px1 = mapX(x0 + stepX), py1 = mapY(y0 + slope * stepX);
+        ctx.save(); ctx.strokeStyle = 'rgba(27,54,93,0.45)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(px1, py0); ctx.lineTo(px1, py1); ctx.stroke(); ctx.restore();
+
+        // Точка
+        ctx.beginPath(); ctx.arc(px0, py0, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = Math.abs(slope) < 0.08 ? '#059669' : '#D97706'; ctx.fill();
+        ctx.lineWidth = 2.2; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+        ctx.fillStyle = '#1B365D'; ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText('x', padL + pw, padT + ph + 18);
+        ctx.fillText('y(x)', padL + 6, padT - 4);
+      }
+
+      derivX.addEventListener('input', drawDeriv);
+      document.querySelectorAll('.dfunc-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          derivMode = b.dataset.dfunc;
+          document.querySelectorAll('.dfunc-btn').forEach((x) => {
+            x.classList.toggle('tab-btn-active', x === b);
+            if (x !== b) x.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+          });
+          drawDeriv();
+        });
+      });
+
+      // -------------------- 3. ИНТЕРАКТИВ ИНТЕГРАЛА --------------------
+      const intCanvas = document.getElementById('int-canvas');
+      const intN = document.getElementById('int-n');
+      const intNVal = document.getElementById('int-n-val');
+      const intSumOut = document.getElementById('int-sum-out');
+      const intExactOut = document.getElementById('int-exact-out');
+      const intExplain = document.getElementById('int-explain');
+      let intMode = 'line';
+      let intInf = false;
+
+      const INT_FUNCS = {
+        line: {
+          f: (x) => x, exact: 2.0, yMax: 2.3,
+          note: '<strong>Спойлер к Дню 6 (конденсаторы):</strong> площадь под прямой <i>y = x</i> от 0 до 2 — это треугольник <strong>½ · 2 · 2 = 2</strong>! Именно так появляется ½ в энергии конденсатора.'
+        },
+        sq: {
+          f: (x) => 0.5 * x * x, exact: 4 / 3, yMax: 2.3,
+          note: '<strong>Парабола y = ½x²:</strong> точная площадь равна <i>x³</i>/6 от 0 до 2 = <strong>1,333</strong>. Смотри, как при росте N ступеньки сглаживаются к этому числу!'
+        },
+        bell: {
+          f: (x) => 1.8 / (1 + (x - 1) * (x - 1) * 2.5), exact: 1.8 * (2 / Math.sqrt(2.5)) * Math.atan(Math.sqrt(2.5)), yMax: 2.1,
+          note: '<strong>Колокол (как в Дне 2 для стержня!):</strong> здесь нет простой школьной формулы площади, как у треугольника — зато сумма тонких столбиков даёт ответ моментально!'
+        }
+      };
+
+      function drawIntegral() {
+        const { w, h, ctx } = fitCanvas(intCanvas, 0.65, 240, 300);
+        ctx.clearRect(0, 0, w, h);
+
+        const cfg = INT_FUNCS[intMode];
+        const N = intInf ? 180 : parseInt(intN.value, 10);
+        const dx = 2 / N;
+        let sum = 0;
+
+        const padL = 38, padR = 18, padT = 22, padB = 30;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const mapX = (x) => padL + (x / 2) * pw;
+        const mapY = (y) => padT + ph - (y / cfg.yMax) * ph;
+        const y0 = mapY(0);
+
+        if (intInf) {
+          ctx.beginPath(); ctx.moveTo(mapX(0), y0);
+          for (let i = 0; i <= 160; i++) {
+            const x = (i / 160) * 2;
+            ctx.lineTo(mapX(x), mapY(cfg.f(x)));
+          }
+          ctx.lineTo(mapX(2), y0); ctx.closePath();
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.42)'; ctx.fill();
+          sum = cfg.exact;
+        } else {
+          // Левые прямоугольники (нагляднее видна ступенчатая ошибка!)
+          for (let i = 0; i < N; i++) {
+            const xl = i * dx;
+            const xm = xl + dx * 0.5;
+            // Для прямой и колокола покажем правые/левые чтобы ошибка была видна при малом N
+            const hVal = cfg.f(xl + dx * 0.85);
+            sum += hVal * dx;
+            const rx1 = mapX(xl), rx2 = mapX(xl + dx), ry = mapY(hVal);
+            ctx.fillStyle = 'rgba(0, 119, 182, 0.32)';
+            ctx.strokeStyle = '#0077B6';
+            ctx.lineWidth = N <= 25 ? 1.2 : 0.5;
+            ctx.fillRect(rx1, ry, Math.max(1, rx2 - rx1), y0 - ry);
+            ctx.strokeRect(rx1, ry, Math.max(1, rx2 - rx1), y0 - ry);
+          }
+        }
+
+        // Кривая сверху
+        ctx.strokeStyle = '#1B365D'; ctx.lineWidth = 2.8; ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const x = (i / 140) * 2;
+          if (i === 0) ctx.moveTo(mapX(x), mapY(cfg.f(x)));
+          else ctx.lineTo(mapX(x), mapY(cfg.f(x)));
+        }
+        ctx.stroke();
+
+        // Оси
+        drawArrow(ctx, padL, y0, padL + pw + 6, y0, '#334155', 1.4);
+        drawArrow(ctx, padL, y0, padL, padT - 8, '#334155', 1.4);
+        ctx.fillStyle = '#475569'; ctx.font = '600 10px Inter, sans-serif'; ctx.textAlign = 'center';
+        [0, 0.5, 1, 1.5, 2].forEach((t) => ctx.fillText(fmt(t, 1), mapX(t), y0 + 15));
+
+        intNVal.textContent = intInf ? 'N = ∞' : 'N = ' + N;
+        intSumOut.textContent = fmt(sum, 3);
+        intExactOut.textContent = fmt(cfg.exact, 3);
+        intExplain.innerHTML = cfg.note;
+      }
+
+      intN.addEventListener('input', () => { intInf = false; drawIntegral(); });
+      document.querySelectorAll('.ifunc-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          intMode = b.dataset.ifunc;
+          document.querySelectorAll('.ifunc-btn').forEach((x) => {
+            x.classList.toggle('tab-btn-active', x === b);
+            if (x !== b) x.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+          });
+          drawIntegral();
+        });
+      });
+      document.querySelectorAll('.in-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (b.dataset.in === 'inf') { intInf = true; intN.value = 60; }
+          else { intInf = false; intN.value = b.dataset.in; }
+          drawIntegral();
+        });
+      });
+
+      function redrawAll() { drawVectors(); drawDeriv(); drawIntegral(); }
+      window.addEventListener('resize', () => requestAnimationFrame(redrawAll));
+      window.addEventListener('load', redrawAll);
+      redrawAll();
+    })();
+  </script>
+</body>
+</html>
